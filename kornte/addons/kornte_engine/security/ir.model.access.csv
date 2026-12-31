@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_kornte_engine_layout_profile_system,kornte_engine.layout.profile system,model_kornte_engine_layout_profile,base.group_system,1,1,1,1
+access_kornte_engine_layout_rule_system,kornte_engine.layout.rule system,model_kornte_engine_layout_rule,base.group_system,1,1,1,1
+access_kornte_engine_extension_platform,kornte_engine.extension platform,model_kornte_engine_extension,base.group_system,1,1,1,1
+access_kornte_chatter_policy_user,kornte.chatter.policy user read,model_kornte_chatter_policy,base.group_user,1,0,0,0
+access_kornte_chatter_policy_system,kornte.chatter.policy admin,model_kornte_chatter_policy,base.group_system,1,1,1,1
+access_kornte_ui_layout_user,kornte.ui.layout user read,model_kornte_ui_layout,base.group_user,1,0,0,0
+access_kornte_ui_layout_system,kornte.ui.layout admin,model_kornte_ui_layout,base.group_system,1,1,1,1
+access_kornte_acl_registration_system,kornte.acl.registration system,model_kornte_acl_registration,base.group_system,1,1,1,1

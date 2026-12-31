@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <record id="view_kornte_ui_layout_list" model="ir.ui.view">
+        <field name="name">kornte.ui.layout.list</field>
+        <field name="model">kornte.ui.layout</field>
+        <field name="arch" type="xml">
+            <list string="Interface layouts" create="0" delete="0">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="family" widget="badge"/>
+                <field name="is_premium"/>
+                <field name="available"/>
+                <field name="usage_count"/>
+                <field name="active" column_invisible="True"/>
+                <button name="action_apply_to_me" type="object" string="Use for me" class="btn-link"/>
+                <button name="action_apply_to_users" type="object" string="Use for everyone"
+                        class="btn-link" groups="base.group_system"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_kornte_ui_layout_form" model="ir.ui.view">
+        <field name="name">kornte.ui.layout.form</field>
+        <field name="model">kornte.ui.layout</field>
+        <field name="arch" type="xml">
+            <form string="Interface layout" create="0" delete="0">
+                <header>
+                    <button name="action_apply_to_me" type="object" string="Use for me" class="btn-primary"/>
+                    <button name="action_apply_to_users" type="object" string="Use for everyone"
+                            groups="base.group_system"/>
+                    <button name="action_reset_to_default" type="object" string="Reset my layout to default"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identity">
+                            <field name="code"/>
+                            <field name="family"/>
+                            <field name="is_premium"/>
+                            <field name="available"/>
+                            <field name="usage_count"/>
+                        </group>
+                        <group string="Description">
+                            <field name="summary" colspan="2" nolabel="1"/>
+                            <field name="description" colspan="2" nolabel="1"/>
+                        </group>
+                    </group>
+                    <group string="Preview">
+                        <field name="preview_html" nolabel="1" colspan="2"/>
+                    </group>
+                    <div class="alert alert-info" role="status">
+                        The preview shows where navigation, the application header and content sit.
+                        It is drawn with the same stylesheet the workspace uses, in the current
+                        light or dark theme.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_kornte_ui_layouts" model="ir.actions.act_window">
+        <field name="name">Interface layouts</field>
+        <field name="res_model">kornte.ui.layout</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No layout available</p>
+            <p>Layouts are seeded by Kornte Engine. Retired layouts stay in the database for auditing
+               but are never offered for selection.</p>
+        </field>
+    </record>
+
+    <record id="res_config_settings_view_form_layouts" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.layouts</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="priority" eval="95"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Interface" string="Interface" name="kornte_interface">
+                    <block title="Interface layouts" name="kornte_interface_layouts">
+                        <setting id="kornte_default_layout_setting"
+                                 string="Default interface layout"
+                                 help="The layout a user starts on. Each user can change it in the appearance dialog, and retired layouts are never offered.">
+                            <field name="kornte_default_layout"/>
+                        </setting>
+                        <setting id="kornte_manage_layouts" string="All layouts"
+                                 help="Every layout this installation offers, with a structural preview.">
+                            <button type="action" name="%(action_kornte_ui_layouts)d"
+                                    string="Open the layout catalogue" class="btn-link"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem id="menu_kornte_ui_layouts"
+              name="Interface layouts"
+              parent="base.menu_administration"
+              action="action_kornte_ui_layouts"
+              sequence="95"/>
+</kornte>

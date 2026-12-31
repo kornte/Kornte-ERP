@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Navigation menus sit between the top bar and the page. Each one renders only for its layout.
+         The top navigation is rendered inside the navbar (see navbar/navbar.xml), on the same line. -->
+    <t t-name="kornte_engine.WebClientShell" t-inherit="web.WebClient" t-inherit-mode="extension">
+        <xpath expr="//ActionContainer" position="before">
+            <ShellSidebar t-if="showSidebar"/>
+            <ShellDual t-if="showDual"/>
+            <ShellFloating t-if="showFloating"/>
+        </xpath>
+    </t>
+
+</templates>

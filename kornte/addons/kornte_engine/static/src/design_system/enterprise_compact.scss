@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Track 19 §6/§7 — Kornte enterprise compactness & restrained radii.
+   Central design-system layer (kornte_engine). Extends tokens.scss; theme-aware
+   via design tokens and light-dark(). Roundness budget:
+     buttons/inputs/badges 3px · controls/panels 5px · cards/dialogs 6px.
+   Pill shapes survive ONLY where functionally circular.
+   ========================================================================== */
+
+.o_web_client {
+    /* ---- Controls ---- */
+    .btn,
+    .o_button,
+    button.btn {
+        border-radius: var(--kornte-ui-radius-sm);
+        padding-block: 0.28rem;
+    }
+    .btn.btn-sm,
+    .o_button.btn-sm { padding-block: 0.16rem; }
+    .dropdown-menu,
+    .o-dropdown--menu,
+    .popover {
+        border-radius: var(--kornte-ui-radius-md);
+    }
+    .o_input,
+    input.form-control,
+    select.form-select,
+    textarea.form-control,
+    .o_field_widget .form-control {
+        border-radius: var(--kornte-ui-radius-sm);
+    }
+    .badge,
+    .o_tag {
+        border-radius: var(--kornte-ui-radius-sm);
+    }
+    .badge.rounded-pill,
+    .o_tag.rounded-pill {
+        border-radius: var(--kornte-ui-radius-sm); /* tags stay tags */
+    }
+
+    /* ---- Cards, panels, sheets, dialogs ---- */
+    .o_form_sheet,
+    .card,
+    .o_kanban_record,
+    .o_panel,
+    .o_notebook .tab-pane .card {
+        border-radius: var(--kornte-ui-radius-lg);
+    }
+    .modal-content,
+    .o_modal_full,
+    .o_dialog .modal-content {
+        border-radius: var(--kornte-ui-radius-lg);
+        max-width: #{"min(96vw, 100%)"};
+    }
+    .o_searchview,
+    .o_control_panel_breadcrumbs,
+    .o_cp_searchview {
+        border-radius: var(--kornte-ui-radius-sm);
+    }
+
+    /* ---- Functional circles preserved ---- */
+    .o_avatar,
+    .o_m2o_avatar,
+    img.o_avatar,
+    .rounded-circle,
+    .o_status,
+    .o_status_bubble,
+    .btn.o_icon_button.rounded-circle,
+    .o_kanban_record img.o_avatar {
+        border-radius: var(--kornte-ui-radius-circle);
+    }
+
+    /* ---- Typography moderation on operational pages ---- */
+    .o_form_view .o_form_sheet .o_group .o_group_name,
+    .o_form_view .o_group_name {
+        font-size: var(--kornte-ui-font-size-lg);
+        font-weight: var(--kornte-ui-font-weight-bold);
+    }
+    .o_list_view table,
+    .o_list_table {
+        font-size: var(--kornte-ui-font-size-sm);
+    }
+
+    /* ---- Compact kanban / dashboard cards ---- */
+    .o_kanban_record {
+        min-height: 0;
+    }
+    /* ---- Spacing normalization ---- */
+    .o_form_sheet {
+        padding: var(--kornte-ui-space-6) var(--kornte-ui-space-8);
+        @media (max-width: 767.98px) {
+            padding: var(--kornte-ui-space-4);
+        }
+    }
+}
+
+/* Buttons never become pills by utility class alone; circles come from the
+   functional-circle rules above (rounded-circle explicitly still wins). */
+.o_web_client .btn:not(.rounded-circle) {
+    border-radius: var(--kornte-ui-radius-sm) !important;
+}

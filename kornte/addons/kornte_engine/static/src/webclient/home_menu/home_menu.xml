@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+<t t-name="kornte_engine.HomeMenu">
+    <div t-ref="root" class="o_home_menu h-100 overflow-auto" t-attf-class="kornte_home--{{homeStyle}}" t-att-class="{ o_ios_app: state.isIosApp }" t-att-data-home-style="homeStyle">
+        <div class="container">
+            <input t-ref="input" type="text" class="o_search_hidden visually-hidden w-auto" data-allow-hotkeys="true" t-on-input="_onInputSearch" t-on-blur="_onInputBlur" t-on-compositionstart="_onCompositionStart"
+                role="combobox"
+                t-att-aria-activedescendant="'result_app_' + state.focusedIndex"
+                t-att-aria-expanded="displayedApps.length ? 'true' : 'false'"
+                aria-autocomplete="list"
+                aria-haspopup="listbox"
+                autocomplete="off"
+            />
+
+            <!-- =================================================================
+                 LAUNCHER: Elevated command launchpad with quick search, pinned
+                 favourites, recent records, and icon-backed app grid.
+                 ================================================================= -->
+            <div t-if="homeStyle === 'launcher'" class="kornte_launcher mt-4 pb-5">
+                <div class="kornte_launcher__bar">
+                    <i class="fa fa-search kornte_launcher__bar-icon" aria-hidden="true"/>
+                    <input t-ref="launcher" type="search" class="kornte_launcher__search"
+                           t-att-placeholder="launcherPlaceholder" t-att-aria-label="launcherPlaceholder"
+                           t-model="state.query" t-on-keydown="onLauncherKeydown" autocomplete="off"/>
+                    <button t-if="state.query" type="button" class="kornte_launcher__clear" t-on-click="clearQuery" aria-label="Clear search">
+                        <i class="fa fa-times" aria-hidden="true"/>
+                    </button>
+                    <kbd class="kornte_launcher__kbd d-none d-sm-inline">Enter</kbd>
+                </div>
+
+                <t t-if="state.query.trim()">
+                    <div class="kornte_launcher__section mt-3">
+                        <div class="kornte_launcher__head">
+                            <h2 class="kornte_launcher__heading mb-0">Matching Pages</h2>
+                            <span class="kornte_launcher__meta" t-esc="searchResults.length + ' found'"/>
+                        </div>
+                        <ul t-if="searchResults.length" class="kornte_launcher__list list-unstyled m-0" role="listbox">
+                            <t t-foreach="searchResults" t-as="hit" t-key="hit.key">
+                                <li>
+                                    <button type="button" class="kornte_launcher__row" role="option" t-on-click="() => this.openPage(hit.menu)">
+                                        <span class="kornte_launcher__row-main">
+                                            <i class="fa fa-arrow-right kornte_launcher__row-arrow" aria-hidden="true"/>
+                                            <span class="kornte_launcher__row-name" t-esc="hit.name"/>
+                                        </span>
+                                        <small class="kornte_launcher__row-app" t-esc="hit.appName"/>
+                                    </button>
+                                </li>
+                            </t>
+                        </ul>
+                        <p t-else="" class="kornte_launcher__empty" role="status">No app or page matches your search.</p>
+                    </div>
+                </t>
+
+                <t t-else="">
+                    <div class="kornte_launcher__duo mt-3">
+                        <section class="kornte_launcher__section">
+                            <div class="kornte_launcher__head">
+                                <h2 class="kornte_launcher__heading mb-0"><i class="fa fa-star me-1 text-warning" aria-hidden="true"/>Favourites</h2>
+                                <span t-if="favourites.length" class="kornte_launcher__meta" t-esc="favourites.length"/>
+                            </div>
+                            <ul t-if="favourites.length" class="kornte_launcher__chips list-unstyled m-0">
+                                <t t-foreach="favourites" t-as="fav" t-key="'fav' + fav.id">
+                                    <li>
+                                        <button type="button" class="kornte_launcher__chip" t-att-title="fav.name" t-on-click="() => this.openFavourite(fav)">
+                                            <i class="fa fa-bookmark-o opacity-75 me-1" aria-hidden="true"/>
+                                            <span t-esc="fav.name"/>
+                                        </button>
+                                    </li>
+                                </t>
+                            </ul>
+                            <p t-else="" class="kornte_launcher__empty">Star any page in the app menu to pin it here.</p>
+                        </section>
+
+                        <section class="kornte_launcher__section">
+                            <div class="kornte_launcher__head">
+                                <h2 class="kornte_launcher__heading mb-0"><i class="fa fa-clock-o me-1 opacity-75" aria-hidden="true"/>Recent</h2>
+                                <span t-if="recents.length" class="kornte_launcher__meta" t-esc="recents.length"/>
+                            </div>
+                            <ul t-if="recents.length" class="kornte_launcher__chips list-unstyled m-0">
+                                <t t-foreach="recents" t-as="rec" t-key="'rec' + rec.model + rec.res_id">
+                                    <li>
+                                        <button type="button" class="kornte_launcher__chip" t-att-title="rec.name" t-on-click="() => this.openRecord(rec)">
+                                            <i class="fa fa-file-text-o opacity-75 me-1" aria-hidden="true"/>
+                                            <span t-esc="rec.name"/>
+                                        </button>
+                                    </li>
+                                </t>
+                            </ul>
+                            <p t-else="" class="kornte_launcher__empty">Records you open recently appear here.</p>
+                        </section>
+                    </div>
+
+                    <section class="kornte_launcher__section mt-3">
+                        <div class="kornte_launcher__head">
+                            <h2 class="kornte_launcher__heading mb-0">Applications</h2>
+                            <span class="kornte_launcher__meta" t-esc="displayedApps.length + ' apps'"/>
+                        </div>
+                        <div class="kornte_launcher__apps">
+                            <t t-foreach="displayedApps" t-as="app" t-key="app.id">
+                                <button type="button" class="kornte_launcher__app" t-att-title="app.label or app.name" t-on-click="() => this._onAppClick(app)">
+                                    <img t-if="app.webIconData" class="kornte_launcher__app-icon" t-att-src="app.webIconData" alt=""/>
+                                    <span t-else="" class="kornte_launcher__app-fallback" t-attf-style="background-color: {{app.webIcon?.backgroundColor || '#04965d'}};">
+                                        <i t-attf-class="{{app.webIcon?.iconClass || 'fa fa-th-large'}}" t-attf-style="color: {{app.webIcon?.color || '#ffffff'}};" aria-hidden="true"/>
+                                    </span>
+                                    <span class="kornte_launcher__app-text">
+                                        <span class="kornte_launcher__app-name" t-esc="this.getLauncherLabel(app)"/>
+                                        <small class="kornte_launcher__app-cat" t-esc="this.getAppCategory(app)"/>
+                                    </span>
+                                </button>
+                            </t>
+                        </div>
+                    </section>
+                </t>
+            </div>
+
+            <!-- =================================================================
+                 DIRECTORY: Polished A–Z index with sticky letter jump strip,
+                 inline filter, and multi-column structured app cards.
+                 ================================================================= -->
+            <div t-elif="homeStyle === 'directory'" class="kornte_directory mt-4 pb-5">
+                <div class="kornte_directory__toolbar">
+                    <div class="kornte_directory__search-wrap">
+                        <i class="fa fa-search" aria-hidden="true"/>
+                        <input type="search" class="kornte_directory__search"
+                               placeholder="Filter apps and pages…"
+                               aria-label="Filter directory"
+                               t-model="state.query" autocomplete="off"/>
+                        <button t-if="state.query" type="button" class="kornte_launcher__clear" t-on-click="clearQuery" aria-label="Clear filter">
+                            <i class="fa fa-times" aria-hidden="true"/>
+                        </button>
+                    </div>
+                    <nav class="kornte_directory__az" aria-label="Jump to letter">
+                        <t t-foreach="directoryLetters" t-as="ltr" t-key="ltr">
+                            <button type="button"
+                                    class="kornte_directory__az-btn"
+                                    t-att-class="{'is-active': state.activeLetter === ltr}"
+                                    t-on-click="() => this.jumpToLetter(ltr)"
+                                    t-esc="ltr"/>
+                        </t>
+                    </nav>
+                </div>
+
+                <div t-if="filteredDirectoryGroups.length" class="kornte_directory__groups">
+                    <t t-foreach="filteredDirectoryGroups" t-as="group" t-key="group.letter">
+                        <section class="kornte_directory__group" t-att-data-dir-letter="group.letter">
+                            <h2 class="kornte_directory__letter" t-esc="group.letter"/>
+                            <div class="kornte_directory__cards">
+                                <t t-foreach="group.sections" t-as="section" t-key="section.id">
+                                    <article class="kornte_directory__app">
+                                        <button type="button" class="kornte_directory__title" t-on-click="() => this._onAppClick(section.app)">
+                                            <img t-if="section.webIconData" class="kornte_directory__icon" t-att-src="section.webIconData" alt=""/>
+                                            <span t-else="" class="kornte_directory__icon-fallback">
+                                                <i class="fa fa-th-large" aria-hidden="true"/>
+                                            </span>
+                                            <span class="kornte_directory__title-name" t-esc="section.name"/>
+                                            <span class="kornte_directory__count" t-esc="section.pages.length"/>
+                                        </button>
+                                        <ul class="kornte_directory__pages list-unstyled m-0">
+                                            <t t-foreach="section.pages" t-as="page" t-key="page.key">
+                                                <li t-if="page.isGroup" class="kornte_directory__group-label" t-att-style="'padding-inline-start: ' + (0.35 + page.depth * 0.65) + 'rem'" t-esc="page.name"/>
+                                                <li t-else="">
+                                                    <button type="button" class="kornte_directory__page" t-att-style="'padding-inline-start: ' + (0.35 + page.depth * 0.65) + 'rem'" t-on-click="() => this.openPage(page.menu)">
+                                                        <span class="kornte_directory__page-name" t-esc="page.name"/>
+                                                    </button>
+                                                </li>
+                                            </t>
+                                        </ul>
+                                    </article>
+                                </t>
+                            </div>
+                        </section>
+                    </t>
+                </div>
+                <div t-else="" class="kornte_directory__empty" role="status">No matching apps or pages in directory.</div>
+            </div>
+
+            <!-- =================================================================
+                 TILES: Elevated executive card tiles with category filter pills,
+                 search input, category badge, page count, and crisp icon artwork.
+                 ================================================================= -->
+            <div t-elif="homeStyle === 'tiles'" class="kornte_tiles mt-4 pb-5">
+                <div class="kornte_tiles__toolbar">
+                    <div class="kornte_tiles__cats" role="tablist" aria-label="Application categories">
+                        <t t-foreach="tileCategories" t-as="cat" t-key="cat">
+                            <button type="button"
+                                    role="tab"
+                                    t-att-aria-selected="state.tileCategory === cat ? 'true' : 'false'"
+                                    class="kornte_tiles__cat"
+                                    t-att-class="{'is-active': state.tileCategory === cat}"
+                                    t-on-click="() => this.setTileCategory(cat)"
+                                    t-esc="cat"/>
+                        </t>
+                    </div>
+                    <div class="kornte_tiles__search-wrap">
+                        <i class="fa fa-search" aria-hidden="true"/>
+                        <input type="search" class="kornte_tiles__search" placeholder="Filter apps…" t-model="state.query" autocomplete="off"/>
+                    </div>
+                </div>
+
+                <div t-if="filteredTileApps.length" role="listbox" class="kornte_tiles__grid user-select-none">
+                    <div t-foreach="filteredTileApps" t-as="app" t-key="app.id" class="o_draggable">
+                        <a t-att-id="'result_app_' + app_index"
+                           role="option"
+                           t-att-aria-selected="state.focusedIndex === app_index ? 'true' : 'false'"
+                           t-att-title="app.label or app.name"
+                           class="o_app o_menuitem kornte_tile_card"
+                           t-att-class="{o_focused: state.focusedIndex === app_index}"
+                           t-att-data-menu-xmlid="app.xmlid"
+                           t-att-data-category="this.getAppCategory(app)"
+                           t-att-href="app.href"
+                           t-on-click.prevent="() => this._onAppClick(app)">
+                            <img t-if="app.webIconData" class="o_app_icon kornte_tile_card__icon" t-att-src="app.webIconData" t-att-alt="app.label or app.name"/>
+                            <div t-else="" class="o_app_icon kornte_tile_card__icon kornte_tile_card__icon--fa"
+                                 t-attf-style="background-color: {{app.webIcon?.backgroundColor || '#04965d'}};">
+                                <i t-attf-class="{{app.webIcon?.iconClass || 'fa fa-th-large'}}" t-attf-style="color: {{app.webIcon?.color || '#ffffff'}};" aria-hidden="true"/>
+                            </div>
+                            <div class="kornte_tile_card__body">
+                                <span class="o_caption kornte_tile_card__title" t-esc="app.label or app.name"/>
+                                <span class="kornte_tile_card__meta">
+                                    <span class="kornte_tile_card__badge" t-esc="this.getAppCategory(app)"/>
+                                    <span class="kornte_tile_card__pages" t-esc="this.getAppPageCount(app) + ' views'"/>
+                                </span>
+                            </div>
+                            <i class="fa fa-angle-right kornte_tile_card__chev" aria-hidden="true"/>
+                        </a>
+                    </div>
+                </div>
+                <div t-else="" id="result_menu_0" role="option" aria-selected="true" class="o_no_result">
+                    No applications match this filter.
+                </div>
+            </div>
+
+            <!-- =================================================================
+                 GRID: Gold-standard reference benchmark — preserved intact.
+                 ================================================================= -->
+            <t t-else="">
+                <div t-if="displayedApps.length" role="listbox" class="o_apps user-select-none mt-4 mt-lg-5 mx-0 kornte_apps_grid">
+                    <div t-foreach="displayedApps" t-as="app" t-key="app.id" class="o_draggable kornte_app_cell">
+                        <a t-att-id="'result_app_' + app_index"
+                            role="option"
+                            t-att-aria-selected="state.focusedIndex === app_index ? 'true' : 'false'"
+                            t-att-title="app.label or app.name"
+                            t-att-aria-label="app.label or app.name"
+                            class="o_app o_menuitem d-flex flex-column rounded-3 justify-content-start align-items-center w-100 p-1"
+                            t-att-class="{o_focused: state.focusedIndex === app_index}"
+                            t-att-data-menu-xmlid="app.xmlid"
+                            t-att-href="app.href"
+                            t-on-click.prevent="() => this._onAppClick(app)"
+                            >
+                            <img t-if="app.webIconData" class="o_app_icon rounded-3"
+                                t-attf-src="{{app.webIconData}}"
+                                t-att-alt="app.label or app.name"
+                            />
+                            <div t-else="" class="o_app_icon position-relative d-flex justify-content-center align-items-center p-2 rounded-3 ratio ratio-1x1"
+                                t-attf-style="background-color: {{app.webIcon.backgroundColor}};"
+                            >
+                                <i t-attf-class="{{app.webIcon.iconClass}} position-relative w-auto h-auto" t-attf-style="color: {{app.webIcon.color}};"/>
+                            </div>
+                            <div class="o_caption w-100 text-center mt-2" t-esc="this.getLauncherLabel(app)"/>
+                        </a>
+                    </div>
+                </div>
+                <div t-elif="!displayedApps.length" id="result_menu_0" role="option" aria-selected="true" class="o_no_result">
+                    No result
+                </div>
+            </t>
+        </div>
+    </div>
+</t>
+
+<t t-name="kornte_engine.HomeMenu.CommandPalette.Footer">
+    <span>
+        <span class='fw-bolder text-primary'>TIP</span> — open me anywhere with <span t-esc="controlKey" class='fw-bolder text-primary'/> + <span class='fw-bolder text-primary'>K</span>
+    </span>
+</t>
+
+</templates>

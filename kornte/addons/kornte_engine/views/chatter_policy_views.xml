@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <record id="view_kornte_chatter_policy_list" model="ir.ui.view">
+        <field name="name">kornte.chatter.policy.list</field>
+        <field name="model">kornte.chatter.policy</field>
+        <field name="arch" type="xml">
+            <list string="Chatter Policies">
+                <field name="model_name" string="Technical Name"/>
+                <field name="model_id" string="Model"/>
+                <field name="enabled"/>
+                <field name="allow_tracking"/>
+                <field name="allow_auto_subscribe"/>
+                <field name="allow_activities"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_kornte_chatter_policy_form" model="ir.ui.view">
+        <field name="name">kornte.chatter.policy.form</field>
+        <field name="model">kornte.chatter.policy</field>
+        <field name="arch" type="xml">
+            <form string="Chatter Policy">
+                <sheet>
+                    <group>
+                        <group string="Target Model">
+                            <field name="model_id"/>
+                            <field name="model_name"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Opt-In Controls">
+                            <field name="enabled"/>
+                            <field name="allow_tracking"/>
+                            <field name="allow_auto_subscribe"/>
+                            <field name="allow_activities"/>
+                        </group>
+                    </group>
+                    <group string="Business Justification">
+                        <field name="reason" nolabel="1" placeholder="Why does this model need chatter, tracking, followers, or activities enabled?"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_kornte_chatter_policy" model="ir.actions.act_window">
+        <field name="name">Chatter Policies</field>
+        <field name="res_model">kornte.chatter.policy</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Chatter is OFF by default across Kornte.</p>
+            <p>Add an explicit policy row here only for models that genuinely require collaboration threads, field tracking, automatic followers, or activities. Existing historical messages and attachments are always preserved.</p>
+        </field>
+    </record>
+</kornte>

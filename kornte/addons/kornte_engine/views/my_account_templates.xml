@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <!--
+        Kornte My Account.
+
+        The portal keeps its own pages and controllers; these templates add the navigation strip and
+        the pages the portal does not have. Nothing here replaces portal behaviour, so address
+        editing, password change and two-factor enrolment keep working as the platform implements
+        them.
+    -->
+
+    <template id="my_account_shell" name="My Account shell">
+        <t t-call="portal.portal_layout">
+            <t t-set="no_breadcrumbs" t-value="True"/>
+            <div class="kornte-account container my-4">
+                <header class="kornte-account-hero">
+                    <div>
+                        <p class="kornte-account-eyebrow" t-esc="kornte_brand"/>
+                        <h1>My Account</h1>
+                        <p class="kornte-account-sub">
+                            <span t-esc="kornte_user.name"/>
+                            <t t-if="kornte_user.email"> · <span t-esc="kornte_user.email"/></t>
+                        </p>
+                    </div>
+                    <a class="btn btn-outline-secondary btn-sm" href="/my">Portal home</a>
+                </header>
+                <nav class="kornte-account-tabs" aria-label="My account">
+                    <a t-foreach="kornte_pages" t-as="tab" t-key="tab[0]" t-att-href="tab[2]"
+                       t-attf-class="kornte-account-tab {{ 'is-active' if tab[0] == page_name else '' }}"
+                       t-attf-aria-current="{{ 'page' if tab[0] == page_name else 'false' }}"
+                       t-esc="tab[1]"/>
+                </nav>
+                <div class="kornte-account-body">
+                    <t t-out="0"/>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- The entry point on the portal home page: the account area is one click from where the
+         user menu lands, instead of an undocumented URL. -->
+    <template id="my_account_entry_on_portal_home" name="My Account · portal home entry"
+              inherit_id="portal.portal_my_home" priority="45">
+        <xpath expr="//div[hasclass('o_portal_my_home')]" position="inside">
+            <div class="kornte-account-entry card mb-3">
+                <div class="card-body d-flex flex-wrap align-items-center gap-2">
+                    <div class="me-auto">
+                        <h2 class="h6 mb-1">My Account</h2>
+                        <p class="mb-0 text-muted">Your profile, security, documents, orders and sign-in history.</p>
+                    </div>
+                    <a class="btn btn-primary" href="/my/account">Open my account</a>
+                    <a class="btn btn-outline-secondary" href="/my/security">Security</a>
+                    <a class="btn btn-outline-secondary" href="/my/kornte/orders">Orders &amp; invoices</a>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="my_account_documents" name="My Account · Documents">
+        <t t-call="kornte_engine.my_account_shell">
+            <h2 class="kornte-account-h2">Documents</h2>
+            <p class="kornte-account-note">Files attached to your own contact record.</p>
+            <ul class="kornte-account-list" t-if="documents">
+                <li t-foreach="documents" t-as="document" t-key="document.id">
+                    <a t-attf-href="/web/content/{{ document.id }}?download=true" t-esc="document.name"/>
+                    <span class="kornte-account-meta" t-esc="document.create_date"/>
+                </li>
+            </ul>
+            <p t-else="" class="kornte-account-empty">No documents are attached to your account.</p>
+        </t>
+    </template>
+
+    <template id="my_account_orders" name="My Account · Orders">
+        <t t-call="kornte_engine.my_account_shell">
+            <h2 class="kornte-account-h2">Orders &amp; invoices</h2>
+            <t t-if="orders">
+                <h3 class="kornte-account-h3">Orders</h3>
+                <table class="table table-sm kornte-account-table">
+                    <thead><tr><th>Reference</th><th>Date</th><th class="text-end">Total</th><th>Status</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="orders" t-as="order" t-key="order.id">
+                            <td t-esc="order.name"/>
+                            <td t-esc="order.date_order"/>
+                            <td class="text-end" t-esc="order.amount_total"/>
+                            <td t-esc="order.state"/>
+                        </tr>
+                    </tbody>
+                </table>
+            </t>
+            <p t-elif="not has_sales" class="kornte-account-empty">
+                Sales is not installed on this platform, so there are no orders to show.
+            </p>
+            <p t-else="" class="kornte-account-empty">No orders are recorded for your account.</p>
+
+            <t t-if="invoices">
+                <h3 class="kornte-account-h3">Invoices</h3>
+                <table class="table table-sm kornte-account-table">
+                    <thead><tr><th>Number</th><th>Date</th><th class="text-end">Total</th><th>Status</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="invoices" t-as="invoice" t-key="invoice.id">
+                            <td t-esc="invoice.name"/>
+                            <td t-esc="invoice.invoice_date"/>
+                            <td class="text-end" t-esc="invoice.amount_total"/>
+                            <td t-esc="invoice.payment_state"/>
+                        </tr>
+                    </tbody>
+                </table>
+            </t>
+            <p t-elif="not has_invoices" class="kornte-account-empty">
+                Invoicing is not installed on this platform, so there are no invoices to show.
+            </p>
+            <p t-else="" class="kornte-account-empty">No invoices are recorded for your account.</p>
+
+            <t t-if="subscriptions">
+                <h3 class="kornte-account-h3">Subscriptions</h3>
+                <ul class="kornte-account-list">
+                    <li t-foreach="subscriptions" t-as="subscription" t-key="subscription.id"
+                        t-esc="subscription.name"/>
+                </ul>
+            </t>
+        </t>
+    </template>
+
+    <template id="my_account_notifications" name="My Account · Notifications">
+        <t t-call="kornte_engine.my_account_shell">
+            <h2 class="kornte-account-h2">Notifications</h2>
+            <ul class="kornte-account-list" t-if="notifications">
+                <li t-foreach="notifications" t-as="notification" t-key="notification.id">
+                    <span class="kornte-account-meta" t-esc="notification.date"/>
+                    <strong t-esc="notification.subject or 'Notification'"/>
+                </li>
+            </ul>
+            <p t-else="" class="kornte-account-empty">Nothing new.</p>
+        </t>
+    </template>
+
+    <template id="my_account_sessions" name="My Account · Sign-in history">
+        <t t-call="kornte_engine.my_account_shell">
+            <h2 class="kornte-account-h2">Sign-in history</h2>
+            <table class="table table-sm kornte-account-table" t-if="sign_ins">
+                <thead><tr><th>Signed in</th></tr></thead>
+                <tbody>
+                    <tr t-foreach="sign_ins" t-as="entry" t-key="entry.id">
+                        <td t-esc="entry.create_date"/>
+                    </tr>
+                </tbody>
+            </table>
+            <p t-elif="sign_ins is None" class="kornte-account-empty">
+                Sign-in logging is not installed on this platform, so no history is kept.
+            </p>
+            <p t-else="" class="kornte-account-empty">No sign-ins are recorded for this account.</p>
+        </t>
+    </template>
+</kornte>

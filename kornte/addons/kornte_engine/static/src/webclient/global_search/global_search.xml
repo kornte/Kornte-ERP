@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+<t t-name="kornte_engine.GlobalSearchTrigger">
+    <div class="kgs_root d-flex align-items-center me-1">
+        <button type="button"
+                class="kgs_trigger"
+                t-on-click="openSearch"
+                title="Global Search (Ctrl+Shift+F)"
+                aria-label="Open global search">
+            <i class="fa fa-search kgs_trigger__icon" aria-hidden="true"/>
+            <span class="kgs_trigger__label d-none d-xl-inline">Search</span>
+            <kbd class="kgs_trigger__kbd d-none d-xxl-inline">Ctrl+/</kbd>
+        </button>
+
+        <div t-if="state.open"
+             class="kgs_backdrop"
+             role="dialog"
+             aria-modal="true"
+             aria-label="Kornte Global Search"
+             t-on-click="onBackdropClick">
+            <div class="kgs_modal">
+                <div class="kgs_header">
+                    <i class="fa fa-search kgs_header__icon" aria-hidden="true"/>
+                    <input t-ref="input"
+                           type="search"
+                           class="kgs_input"
+                           placeholder="Search apps, employees, customers, vendors, products, documents…"
+                           aria-label="Search across authorized workspace records"
+                           t-att-value="state.query"
+                           t-on-input="onInput"
+                           t-on-keydown="onInputKeydown"
+                           autocomplete="off"/>
+                    <span t-if="state.loading" class="kgs_spinner fa fa-circle-o-notch fa-spin" aria-label="Searching"/>
+                    <button type="button" class="kgs_close" t-on-click="closeSearch" aria-label="Close search">Esc</button>
+                </div>
+
+                <div class="kgs_cats" role="tablist" aria-label="Search categories">
+                    <t t-foreach="categories" t-as="cat" t-key="cat.id">
+                        <button type="button"
+                                role="tab"
+                                t-att-aria-selected="state.category === cat.id ? 'true' : 'false'"
+                                class="kgs_cat_pill"
+                                t-att-class="{'is-active': state.category === cat.id}"
+                                t-on-click="() => this.setCategory(cat.id)">
+                            <span t-esc="cat.label"/>
+                            <span t-if="state.query.trim() and this.getCategoryCount(cat.id) > 0"
+                                  class="kgs_cat_count"
+                                  t-esc="this.getCategoryCount(cat.id)"/>
+                        </button>
+                    </t>
+                </div>
+
+                <div t-ref="list" class="kgs_body">
+                    <div t-if="state.error" class="kgs_state kgs_state--error" role="alert">
+                        <i class="fa fa-exclamation-triangle me-2" aria-hidden="true"/>
+                        <span t-esc="state.error"/>
+                    </div>
+
+                    <t t-elif="!state.query.trim()">
+                        <div t-if="state.recents.length" class="kgs_section">
+                            <div class="kgs_section__head">
+                                <span>Recent Searches</span>
+                                <button type="button" class="kgs_link_btn" t-on-click="clearRecents">Clear</button>
+                            </div>
+                            <div class="kgs_recents">
+                                <t t-foreach="state.recents" t-as="term" t-key="term">
+                                    <button type="button" class="kgs_recent_chip" t-on-click="() => this.useRecent(term)">
+                                        <i class="fa fa-history me-1 opacity-75" aria-hidden="true"/>
+                                        <span t-esc="term"/>
+                                    </button>
+                                </t>
+                            </div>
+                        </div>
+                        <div class="kgs_state kgs_state--hint">
+                            <i class="fa fa-compass kgs_state__icon" aria-hidden="true"/>
+                            <p class="mb-1 fw-semibold">Search across your authorized workspace</p>
+                            <small>Results strictly respect your role permissions and company access rules.</small>
+                        </div>
+                    </t>
+
+                    <div t-elif="state.loading and !allItems.length" class="kgs_state">
+                        <i class="fa fa-circle-o-notch fa-spin kgs_state__icon" aria-hidden="true"/>
+                        <p class="mb-0">Searching authorized records…</p>
+                    </div>
+
+                    <t t-elif="allItems.length">
+                        <t t-foreach="groupedSections" t-as="grp" t-key="grp.category">
+                            <div class="kgs_section">
+                                <div class="kgs_section__head">
+                                    <span t-esc="grp.label"/>
+                                    <span class="kgs_section__count" t-esc="grp.items.length"/>
+                                </div>
+                                <ul class="kgs_list list-unstyled mb-0" role="listbox">
+                                    <t t-foreach="grp.items" t-as="item" t-key="item.key">
+                                        <li>
+                                            <button type="button"
+                                                    role="option"
+                                                    class="kgs_item"
+                                                    t-att-class="{'is-active': this.isActiveItem(item.key)}"
+                                                    t-on-click="() => this.selectItem(item)">
+                                                <span class="kgs_item__icon">
+                                                    <i t-attf-class="fa {{item.icon || 'fa-file-o'}}" aria-hidden="true"/>
+                                                </span>
+                                                <span class="kgs_item__meta">
+                                                    <span class="kgs_item__title">
+                                                        <t t-foreach="this.highlight(item.title)" t-as="seg" t-key="seg_index">
+                                                            <mark t-if="seg.match" class="kgs_hl" t-esc="seg.text"/>
+                                                            <t t-else="" t-esc="seg.text"/>
+                                                        </t>
+                                                    </span>
+                                                    <span t-if="item.subtitle" class="kgs_item__sub" t-esc="item.subtitle"/>
+                                                </span>
+                                                <span class="kgs_item__badge" t-esc="item.category_label"/>
+                                            </button>
+                                        </li>
+                                    </t>
+                                </ul>
+                            </div>
+                        </t>
+                    </t>
+
+                    <div t-else="" class="kgs_state" role="status">
+                        <i class="fa fa-search kgs_state__icon opacity-50" aria-hidden="true"/>
+                        <p class="mb-1 fw-semibold">No matching results</p>
+                        <small>Try a broader keyword or switch to <strong>All</strong> categories.</small>
+                    </div>
+                </div>
+
+                <div class="kgs_footer">
+                    <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+                    <span><kbd>Enter</kbd> Open</span>
+                    <span><kbd>Esc</kbd> Close</span>
+                    <span class="ms-auto opacity-75">ACL-filtered search</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</t>
+
+</templates>

@@ -1,0 +1,214 @@
+// =============================================================================
+// Elevated Design System Polish for All 8 Kornte Workspace Layouts
+// Targets: html[data-obs-layout="classic|compact|wide|minimal|sidebar|topnav|dual|floating"]
+// Preserves Classic Enterprise & Modern Sidebar as benchmarks while elevating
+// the remaining 6 layouts to distinct, cohesive, production-grade experiences.
+// =============================================================================
+
+// 1. Classic Enterprise — subtle baseline polish
+html[data-obs-layout="classic"] {
+    .o_main_navbar {
+        box-shadow: 0 1px 0 rgba(15, 23, 42, 0.08);
+    }
+}
+
+// 2. Modern Sidebar — refined separation & crisp active accent
+html[data-obs-layout="sidebar"] {
+    .kornte_sidebar {
+        box-shadow: 1px 0 0 rgba(15, 23, 42, 0.12);
+    }
+
+    .kornte_shell_link.o_active,
+    .kornte_shell_group.o_active {
+        box-shadow: inset 3px 0 0 #10b981;
+    }
+}
+
+// 3. Compact Workspace — crisp, high-density executive workspace (zero clipping)
+html[data-obs-layout="compact"] {
+    --kh-ctrl-h: 28px;
+    --obs-navbar-height: 40px;
+
+    .o_main_navbar {
+        min-height: 40px !important;
+        height: 40px !important;
+        padding-inline: 0.5rem;
+        font-size: 0.84rem;
+    }
+
+    .o_control_panel {
+        padding: 0.35rem 0.75rem !important;
+    }
+
+    .o_list_renderer .o_list_table {
+        font-size: 0.8125rem;
+
+        > thead > tr > th,
+        > tbody > tr > td {
+            padding-block: 0.32rem !important;
+            padding-inline: 0.48rem !important;
+        }
+    }
+
+    .o_form_view .o_form_sheet_bg {
+        padding: 0.625rem !important;
+    }
+
+    .o_form_view .o_form_sheet {
+        padding: 0.875rem 1.125rem !important;
+    }
+}
+
+// 4. Wide Workspace — generous fluid enterprise canvas with balanced rhythm
+html[data-obs-layout="wide"] {
+    .o_form_view .o_form_sheet_bg {
+        padding-inline: clamp(0.75rem, 1.5vw, 1.5rem) !important;
+    }
+
+    .o_form_view .o_form_sheet {
+        max-width: MIN(1680px, 100%) !important;
+        width: 100% !important;
+        margin-inline: auto !important;
+        border-radius: 12px;
+        box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .o_content .o_kanban_renderer {
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    }
+
+    .o_home_menu .container {
+        max-width: MIN(1480px, 96vw) !important;
+    }
+}
+
+// 5. Minimal Workspace — ultra-clean distraction-free executive shell
+html[data-obs-layout="minimal"] {
+    .o_main_navbar {
+        min-height: 44px !important;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+        box-shadow: none !important;
+    }
+
+    .o_control_panel {
+        border-bottom: 1px solid rgba(15, 23, 42, 0.06) !important;
+        background: transparent !important;
+    }
+
+    .o_form_view .o_form_sheet {
+        border: 1px solid rgba(15, 23, 42, 0.08) !important;
+        border-radius: 14px !important;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04) !important;
+        max-width: 1120px !important;
+        margin-inline: auto !important;
+    }
+}
+
+// 6. Top Navigation — sleek two-tier horizontal bar with elevated mega-panels
+html[data-obs-layout="topnav"] {
+    .o_main_navbar .kornte_topmenu {
+        gap: 0.2rem;
+    }
+
+    .kornte_topmenu__app,
+    .kornte_topmenu__more-btn {
+        border-radius: 7px !important;
+        padding-inline: 0.65rem !important;
+        font-weight: 500;
+        transition: background-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .kornte_topmenu__item.o_active > .kornte_topmenu__app {
+        background: rgba(255, 255, 255, 0.16) !important;
+        box-shadow: inset 0 -2px 0 #34d399;
+        font-weight: 600;
+    }
+
+    .kornte_topmenu__panel {
+        border-radius: 14px !important;
+        border: 1px solid rgba(15, 23, 42, 0.10) !important;
+        box-shadow: 0 20px 48px rgba(15, 23, 42, 0.18), 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+    }
+}
+
+// 7. Dual Sidebar — crisp Linear-grade icon rail + contextual menu pane
+html[data-obs-layout="dual"] {
+    .kornte_dual_rail {
+        width: 56px;
+        border-inline-end: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 1px 0 0 rgba(15, 23, 42, 0.14);
+    }
+
+    .kornte_dual_rail__app {
+        border-radius: 10px !important;
+        transition: background-color 130ms ease, transform 130ms ease;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        &.o_active {
+            box-shadow: inset 3px 0 0 #34d399;
+            background: rgba(255, 255, 255, 0.18);
+        }
+    }
+
+    .kornte_dual_panel {
+        border-inline-end: 1px solid rgba(15, 23, 42, 0.09);
+        backdrop-filter: blur(8px);
+    }
+
+    .kornte_dual_panel__search {
+        border-radius: 8px !important;
+    }
+}
+
+// 8. Floating Navigation — refined floating glass-pill dock & drawer
+html[data-obs-layout="floating"] {
+    .kornte_rail__bar {
+        border-radius: 18px !important;
+        margin: 0.6rem 0.55rem 0.6rem 0 !important;
+        padding: 0.5rem 0.3rem !important;
+        box-shadow: 0 16px 38px rgba(15, 23, 42, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.12) inset !important;
+        backdrop-filter: blur(12px);
+    }
+
+    .kornte_rail__item {
+        border-radius: 12px !important;
+        overflow: hidden;
+        transition: background-color 130ms ease, transform 130ms ease;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateX(-2px);
+        }
+
+        &.o_active {
+            background: rgba(255, 255, 255, 0.18);
+            box-shadow: inset 0 0 0 1.5px #34d399;
+        }
+    }
+
+    .kornte_rail__drawer {
+        border-radius: 16px 0 0 16px !important;
+        box-shadow: -12px 0 40px rgba(15, 23, 42, 0.22) !important;
+    }
+}
+
+// Dark Mode Parity Across All 8 Layouts
+html[data-color-scheme="dark"] {
+    &[data-obs-layout="minimal"] .o_form_view .o_form_sheet,
+    &[data-obs-layout="wide"] .o_form_view .o_form_sheet {
+        border-color: #30363d !important;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    &[data-obs-layout="topnav"] .kornte_topmenu__panel {
+        border-color: #30363d !important;
+        background: #161b22 !important;
+    }
+
+    &[data-obs-layout="dual"] .kornte_dual_panel {
+        border-inline-end-color: #30363d;
+    }
+}

@@ -1,0 +1,34 @@
+// = Search Bar (Dark Scheme)
+// ============================================================================
+
+.o_searchview_facet {
+    --SearchBar-facet-background: #{$o-gray-200};
+    background-color: #{$o-gray-200};
+    color: #f8fafc;
+
+    .o_searchview_facet_label {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+    }
+
+    .o_facet_values,
+    .o_facet_value {
+        color: #f8fafc;
+    }
+
+    .shadow {
+        box-shadow: none !important;
+    }
+}
+
+.o_searchview,
+.o_cp_searchview,
+.o_searchview_input {
+    box-shadow: none !important;
+
+    &:focus,
+    &:focus-within {
+        box-shadow: none !important;
+        outline: none !important;
+    }
+}

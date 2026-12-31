@@ -1,0 +1,10 @@
+// = Search Panel
+// ============================================================================
+// No CSS hacks, variables overrides only
+
+.o_search_panel_section {
+    .o_bottom_sheet & .list-group {
+        --list-group-active-bg: #{$o-gray-400};
+        --bs-list-group-active-bg: #{$o-gray-400};
+    }
+}

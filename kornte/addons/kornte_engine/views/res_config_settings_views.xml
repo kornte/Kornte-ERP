@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kornte>
+    <record id="res_config_settings_view_form_kornte" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.kornte_engine</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Kornte Experience" name="kornte_engine" data-string="Kornte Experience">
+
+                    <!-- Each block uses one field grid (kornte_fields), so long sections stay compact. -->
+                    <block title="Productivity" name="enterprise_experience_block" class="kornte_settings_block">
+                        <setting string="Focus and shortcuts" help="Shared productivity behaviour. Application workflows are not changed.">
+                            <div class="kornte_fields">
+                                <div class="kornte_field"><field name="enterprise_focus_mode"/><label for="enterprise_focus_mode"/></div>
+                                <div class="kornte_field"><field name="enterprise_keyboard_shortcuts"/><label for="enterprise_keyboard_shortcuts"/></div>
+                            </div>
+                        </setting>
+                        <setting string="Density" help="Spacing of list rows and cards for every user who keeps the company default.">
+                            <field name="enterprise_density"/>
+                        </setting>
+                    </block>
+
+                    <block title="Chatter" name="enterprise_chatter_block" class="kornte_settings_block">
+                        <setting string="Disable chatter system-wide" help="Hide chatter across all backend form pages for every user. Existing messages, notes and activities remain stored safely.">
+                            <div class="kornte_fields">
+                                <div class="kornte_field"><field name="kornte_disable_chatter"/><label for="kornte_disable_chatter"/></div>
+                            </div>
+                        </setting>
+                    </block>
+
+                    <block title="Framework services" name="enterprise_services_block" class="kornte_settings_block">
+                        <setting string="Extension and search services" help="Stable registries used by extensions and industry applications.">
+                            <div class="kornte_fields">
+                                <div class="kornte_field"><field name="enterprise_extension_sdk"/><label for="enterprise_extension_sdk"/></div>
+                                <div class="kornte_field"><field name="enterprise_workspace_engine"/><label for="enterprise_workspace_engine"/></div>
+                                <div class="kornte_field"><field name="enterprise_unified_search"/><label for="enterprise_unified_search"/></div>
+                                <div class="kornte_field"><field name="enterprise_notification_center"/><label for="enterprise_notification_center"/></div>
+                                <div class="kornte_field"><field name="enterprise_context_actions"/><label for="enterprise_context_actions"/></div>
+                            </div>
+                        </setting>
+                    </block>
+
+                    <block title="Design and Administration" name="enterprise_design_tools_block" class="kornte_settings_block">
+                        <setting string="Layout designer" help="Reversible, role-aware field layouts. Application source views are not edited.">
+                            <div class="kornte_fields">
+                                <div class="kornte_field"><field name="enterprise_layout_designer"/><label for="enterprise_layout_designer"/></div>
+                                <div class="kornte_field" invisible="not enterprise_layout_designer">
+                                    <button name="%(action_kornte_engine_layout_profiles)d" type="action" string="Manage layout profiles" class="btn-secondary" icon="fa-columns"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+
+                    <block title="Security and Session" name="kornte_screen_lock_block" class="kornte_settings_block">
+                        <setting string="Screen lock" help="Lets users lock the current backend session with a local four-digit PIN.">
+                            <field name="kornte_screen_lock_enabled"/>
+                        </setting>
+                        <setting string="Automatic lock" help="Locks after inactivity. Zero turns automatic locking off." invisible="not kornte_screen_lock_enabled">
+                            <div class="kornte_fields kornte_fields--single">
+                                <div class="kornte_field"><label for="kornte_screen_lock_timeout"/><field name="kornte_screen_lock_timeout"/><span class="text-muted">seconds</span></div>
+                            </div>
+                        </setting>
+                    </block>
+
+                </app>
+            </xpath>
+        </field>
+    </record>
+</kornte>

@@ -1,0 +1,183 @@
+// =============================================================================
+// My Account (portal). Frontend bundle.
+//
+// The account pages sit inside the portal layout, so this is a skin, not a second page frame: it
+// styles the account header, the navigation strip and the lists, and it leaves the portal's own
+// cards and forms alone.
+// =============================================================================
+
+.kornte-account {
+    max-width: 1040px;
+
+    &-hero {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 1.25rem 1.5rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, #142641 0%, #1e3a5f 100%);
+        border-radius: 14px;
+        color: #ffffff;
+
+        h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+    }
+
+    &-eyebrow {
+        margin: 0 0 0.25rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #b9cbe3;
+    }
+
+    &-sub {
+        margin: 0.25rem 0 0;
+        color: #d7e3f2;
+        font-size: 0.9375rem;
+    }
+
+    &-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        margin-bottom: 1.25rem;
+        border-bottom: 1px solid #dce4ee;
+    }
+
+    &-tab {
+        display: inline-block;
+        padding: 0.5rem 0.85rem;
+        color: #475569;
+        text-decoration: none;
+        border-bottom: 2px solid transparent;
+        font-size: 0.9375rem;
+
+        &:hover {
+            color: #0f172a;
+            text-decoration: none;
+            border-bottom-color: #cbd5e1;
+        }
+
+        &.is-active {
+            color: #0f172a;
+            font-weight: 600;
+            border-bottom-color: #00b394;
+        }
+
+        &:focus-visible {
+            outline: 2px solid #00b394;
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+    }
+
+    &-body {
+        background: #ffffff;
+        border: 1px solid #dce4ee;
+        border-radius: 12px;
+        padding: 1.5rem;
+    }
+
+    &-h2 {
+        margin-top: 0;
+        font-size: 1.125rem;
+        font-weight: 600;
+    }
+
+    &-h3 {
+        margin-top: 1.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+    &-note {
+        color: #475569;
+        font-size: 0.9375rem;
+    }
+
+    &-empty {
+        color: #475569;
+        background: #f3f6fa;
+        border: 1px dashed #dce4ee;
+        border-radius: 8px;
+        padding: 0.85rem 1rem;
+        margin: 0.75rem 0 0;
+    }
+
+    &-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        li {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: baseline;
+            justify-content: space-between;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #edf1f6;
+        }
+    }
+
+    &-meta {
+        color: #64748b;
+        font-size: 0.8125rem;
+        white-space: nowrap;
+    }
+
+    &-entry .card-body {
+        border-radius: 12px;
+    }
+
+    &-table {
+        margin: 0.75rem 0 0;
+
+        th {
+            font-weight: 600;
+            color: #475569;
+        }
+    }
+}
+
+html[data-color-scheme="dark"] .kornte-account {
+    &-body {
+        background: #0f172a;
+        border-color: #243349;
+    }
+
+    &-tabs {
+        border-bottom-color: #243349;
+    }
+
+    &-tab {
+        color: #a9b8cc;
+
+        &.is-active,
+        &:hover {
+            color: #f1f5f9;
+        }
+    }
+
+    &-note,
+    &-empty,
+    &-meta {
+        color: #a9b8cc;
+    }
+
+    &-empty {
+        background: #111c31;
+        border-color: #243349;
+    }
+
+    &-list li {
+        border-bottom-color: #1b2c47;
+    }
+}

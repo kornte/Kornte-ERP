@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kornte>
+    <record id="kornte_engine_layout_profile_view_list" model="ir.ui.view">
+        <field name="name">kornte_engine.layout.profile.list</field>
+        <field name="model">kornte_engine.layout.profile</field>
+        <field name="arch" type="xml">
+            <list string="Layout Profiles" decoration-success="state == 'applied'" decoration-muted="not active">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="base_view_id" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'applied'" decoration-info="state == 'draft'"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="kornte_engine_layout_profile_view_search" model="ir.ui.view">
+        <field name="name">kornte_engine.layout.profile.search</field>
+        <field name="model">kornte_engine.layout.profile</field>
+        <field name="arch" type="xml">
+            <search string="Layout Profiles">
+                <field name="name"/>
+                <field name="model_id"/>
+                <filter name="applied" string="Applied" domain="[('state', '=', 'applied')]"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <separator/>
+                <filter name="group_model" string="Business object" context="{'group_by': 'model_id'}"/>
+                <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="kornte_engine_layout_profile_view_form" model="ir.ui.view">
+        <field name="name">kornte_engine.layout.profile.form</field>
+        <field name="model">kornte_engine.layout.profile</field>
+        <field name="arch" type="xml">
+            <form string="Layout Profile">
+                <header>
+                    <button name="action_apply" type="object" string="Apply Layout" class="btn-primary" invisible="state == 'applied'"/>
+                    <button name="action_apply" type="object" string="Regenerate" class="btn-primary" invisible="state != 'applied'"/>
+                    <button name="action_reset_to_draft" type="object" string="Deactivate" invisible="state != 'applied'"/>
+                    <button name="action_open_generated_view" type="object" string="Technical View" groups="base.group_no_one" invisible="not generated_view_id"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,applied"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Example: Compact sales order form"/></h1>
+                    </div>
+                    <group>
+                        <group string="Target">
+                            <field name="model_id" options="{'no_create': True, 'no_open': True}" readonly="state == 'applied'"/>
+                            <field name="model_name" invisible="1"/>
+                            <field name="base_view_id" options="{'no_create': True}" readonly="state == 'applied'"/>
+                            <field name="priority"/>
+                        </group>
+                        <group string="Application">
+                            <field name="active"/>
+                            <field name="generated_view_id" invisible="1"/>
+                            <div class="text-muted">Profiles apply wherever the selected base view is used.</div>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Layout Rules" name="rules">
+                            <field name="line_ids" context="{'default_profile_id': id}">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="model_id" column_invisible="True"/>
+                                    <field name="field_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="operation"/>
+                                    <field name="label" invisible="operation != 'relabel'" required="operation == 'relabel'"/>
+                                </list>
+                            </field>
+                            <div class="alert alert-info mt16" role="alert">
+                                Profiles generate ordinary inherited views. Base application views are never edited, and deactivating a profile immediately restores the original layout.
+                            </div>
+                        </page>
+                        <page string="Preview" name="preview">
+                            <field name="generated_arch" widget="text" nolabel="1" readonly="1"/>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Document why this layout exists and who should use it." nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_kornte_engine_layout_profiles" model="ir.actions.act_window">
+        <field name="name">Layout Profiles</field>
+        <field name="res_model">kornte_engine.layout.profile</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="kornte_engine_layout_profile_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first reversible layout profile</p>
+            <p>Choose a business object and base form, then hide, relabel, require, protect or widen fields without changing application source code.</p>
+        </field>
+    </record>
+</kornte>

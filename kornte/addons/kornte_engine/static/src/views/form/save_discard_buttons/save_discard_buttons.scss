@@ -1,0 +1,120 @@
+// =============================================================================
+// Kornte Pro — Compact, Restrained Save & Discard Controls for All Backend Forms
+// Respects Kornte theme tokens & restrained enterprise corner radii (no pills).
+// =============================================================================
+
+.o_kornte_save_discard_group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0;
+
+    &.o_kornte_sd_clean,
+    &.invisible {
+        display: none !important;
+    }
+}
+
+.o_kornte_form_action {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    height: 2rem;
+    min-height: 2rem;
+    width: auto;
+    padding: 0 0.7rem !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--kornte-ui-radius-sm, 3px) !important;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.005em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 110ms ease, border-color 110ms ease, color 110ms ease, box-shadow 110ms ease;
+
+    .fa {
+        font-size: 0.78rem;
+        line-height: 1;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--kornte-ui-accent, #16335e);
+        outline-offset: 2px;
+    }
+
+    &:disabled {
+        opacity: 0.42;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+}
+
+// Primary action — prominent only when creating or holding unsaved changes
+.o_kornte_form_action_save {
+    color: #ffffff !important;
+    background-color: var(--kornte-ui-accent, var(--o-brand-primary, #16335e)) !important;
+    border-color: var(--kornte-ui-accent, var(--o-brand-primary, #16335e)) !important;
+    box-shadow: 0 1px 1px rgba(15, 23, 42, 0.08);
+
+    &:hover:not(:disabled) {
+        filter: brightness(0.92);
+    }
+
+    &:active:not(:disabled) {
+        filter: brightness(0.86);
+    }
+}
+
+// Restrained secondary/cancel action — calm border, subtle hover, never loud
+.o_kornte_form_action_discard {
+    color: var(--kornte-ui-text-muted, #475569) !important;
+    background-color: var(--kornte-ui-surface, #ffffff) !important;
+    border-color: var(--kornte-ui-border, #cbd5e1) !important;
+
+    &:hover:not(:disabled) {
+        color: var(--kornte-ui-text, #0f172a) !important;
+        background-color: var(--kornte-ui-surface-subtle, #f1f5f9) !important;
+        border-color: color-mix(in srgb, var(--kornte-ui-text-muted, #64748b) 55%, var(--kornte-ui-border, #cbd5e1)) !important;
+    }
+}
+
+// Modal / wizard footers — crisp consistent height
+.modal-footer .o_kornte_form_action,
+.o_form_view footer .o_kornte_form_action {
+    height: 2.0625rem;
+    min-height: 2.0625rem;
+    padding-inline: 0.875rem !important;
+}
+
+// Mobile compact icon-only action buttons (tooltips & aria-labels remain set)
+@media (max-width: 575.98px) {
+    .o_kornte_form_action {
+        min-width: 2rem;
+        padding-inline: 0.5rem !important;
+    }
+
+    .o_kornte_form_action_label {
+        display: none;
+    }
+
+    // Keep text labels inside spacious modal footers
+    .modal-footer .o_kornte_form_action_label {
+        display: inline;
+    }
+}
+
+html[data-color-scheme="dark"] {
+    .o_kornte_form_action_discard {
+        color: #cbd5e1 !important;
+        background-color: rgba(255, 255, 255, 0.04) !important;
+        border-color: rgba(255, 255, 255, 0.18) !important;
+
+        &:hover:not(:disabled) {
+            color: #f8fafc !important;
+            background-color: rgba(255, 255, 255, 0.1) !important;
+            border-color: rgba(255, 255, 255, 0.32) !important;
+        }
+    }
+}

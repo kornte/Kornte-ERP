@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<kornte>
+    <template id="webclient_bootstrap" inherit_id="web.webclient_bootstrap">
+        <xpath expr="//meta[@name='theme-color']" position="replace">
+            <meta name="theme-color" t-att-content="'#242733' if color_scheme == 'dark' else '#0B1D3A'"/>
+        </xpath>
+    </template>
+
+    <!--
+        Tell Bootstrap which colour scheme it is painting.
+
+        Kornte serves web.assets_web_dark when the user's scheme is dark, but it never sets the
+        attribute Bootstrap 5 uses to switch its own CSS variables. Every Bootstrap-built surface
+        therefore stayed light inside a dark screen: the dropdown menus, the selects, the cards,
+        the modals, the form controls. The attribute is written on the html element here, before
+        the first paint, so a dark screen is dark from the first frame.
+
+        It is scoped to the back end (web.webclient_bootstrap): the portal and the website keep
+        their own look, so a dark back end never leaks into a public page.
+    -->
+    <template id="kornte_engine_color_scheme" inherit_id="web.webclient_bootstrap">
+        <xpath expr="//t[@t-call='web.layout']" position="before">
+            <t t-set="kornte_resolved_scheme" t-value="color_scheme or (request.env['ir.http'].color_scheme() if (request and (request and request.env) and 'ir.http' in request.env) else 'light')"/>
+            <t t-set="is_dark" t-value="kornte_resolved_scheme == 'dark'"/>
+            <t t-set="html_data" t-value="{
+                'style': 'height: 100%; color-scheme: ' + ('dark' if is_dark else 'light') + ';',
+                'class': 'o_dark' if is_dark else '',
+                'data-bs-theme': 'dark' if is_dark else 'light',
+                'data-color-scheme': 'dark' if is_dark else 'light',
+            }"/>
+            <t t-set="body_classname" t-value="'o_web_client o_dark o_dark_theme' if is_dark else 'o_web_client'"/>
+        </xpath>
+    </template>
+
+    <template id="kornte_engine_layout_color_scheme" inherit_id="web.layout">
+        <xpath expr="//html" position="attributes">
+            <attribute name="t-att-data-bs-theme">'dark' if (color_scheme or (request.env['ir.http'].color_scheme() if (request and (request and request.env) and 'ir.http' in request.env) else 'light')) == 'dark' else (html_data.get('data-bs-theme') if html_data else 'light')</attribute>
+            <attribute name="t-att-data-color-scheme">'dark' if (color_scheme or (request.env['ir.http'].color_scheme() if (request and (request and request.env) and 'ir.http' in request.env) else 'light')) == 'dark' else (html_data.get('data-color-scheme') if html_data else 'light')</attribute>
+            <attribute name="t-att-class">(html_data.get('class', '') if html_data else '') + (' o_dark' if (color_scheme or (request.env['ir.http'].color_scheme() if (request and (request and request.env) and 'ir.http' in request.env) else 'light')) == 'dark' else '')</attribute>
+        </xpath>
+        <xpath expr="//body" position="attributes">
+            <attribute name="t-att-class">(body_classname or '') + (' o_dark o_dark_theme' if (color_scheme or (request.env['ir.http'].color_scheme() if (request and (request and request.env) and 'ir.http' in request.env) else 'light')) == 'dark' else '')</attribute>
+        </xpath>
+    </template>
+
+    <template id="kornte_engine_brand_promotion" inherit_id="web.brand_promotion">
+        <xpath expr="//div[hasclass('o_brand_promotion')]" position="attributes">
+            <attribute name="class" add="d-none" separator=" "/>
+            <attribute name="style">display: none !important;</attribute>
+        </xpath>
+    </template>
+</kornte>

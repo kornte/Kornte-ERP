@@ -1,0 +1,20 @@
+// Kornte ERP - Enterprise Field Experience, calm edition (dark mode)
+
+.o_web_client.o_dark,
+.o_web_client[data-color-scheme='dark'],
+html[data-color-scheme='dark'] .o_web_client,
+body.o_dark .o_web_client,
+.o_dark .o_web_client {
+    --kornte-field-label: rgba(243, 246, 250, 0.78);
+    --kornte-field-label-muted: rgba(243, 246, 250, 0.54);
+    --kornte-field-border-soft: rgba(226, 232, 240, 0.12);
+    --kornte-field-accent: #48c7b0;
+    --kornte-field-accent-soft: rgba(72, 199, 176, 0.12);
+
+    .o_form_view {
+        .o_field_widget.o_readonly_modifier:not(.o_field_empty):not(.o_field_boolean):not(.o_field_image):not(.o_field_binary_file):not(.o_field_html) {
+            background: transparent !important;
+            border-color: transparent !important;
+        }
+    }
+}

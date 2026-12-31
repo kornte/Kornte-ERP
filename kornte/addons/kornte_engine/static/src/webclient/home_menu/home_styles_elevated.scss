@@ -1,0 +1,618 @@
+// =============================================================================
+// Elevated Home Screen Styles: Tiles, Launcher & Directory
+// Grid (.kornte_apps_grid) stays untouched as the gold-standard benchmark.
+// =============================================================================
+
+// ---------------- TILES: Modern Executive Card Grid ----------------
+.o_home_menu.kornte_home--tiles {
+    .container {
+        max-width: MIN(1240px, 95vw);
+    }
+
+    .kornte_tiles__toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+        padding: 0.65rem 0.85rem;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    .kornte_tiles__cats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.375rem;
+    }
+
+    .kornte_tiles__cat {
+        padding: 0.3rem 0.75rem;
+        border-radius: 999px;
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        background: #ffffff;
+        color: #334155;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 140ms ease;
+
+        &:hover {
+            border-color: #04965d;
+            color: #047857;
+        }
+
+        &.is-active {
+            background: #04965d;
+            border-color: #04965d;
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(4, 150, 93, 0.28);
+        }
+    }
+
+    .kornte_tiles__search-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-width: 190px;
+        padding: 0.3rem 0.7rem;
+        border-radius: 999px;
+        border: 1px solid rgba(15, 23, 42, 0.14);
+        background: #ffffff;
+        color: #64748b;
+    }
+
+    .kornte_tiles__search {
+        border: 0;
+        outline: none;
+        background: transparent;
+        font-size: 0.82rem;
+        width: 100%;
+        color: #0f172a;
+    }
+
+    .kornte_tiles__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+        gap: 0.9rem;
+    }
+
+    .kornte_tile_card {
+        position: relative;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 0.85rem;
+        padding: 0.9rem 1rem !important;
+        border-radius: 14px !important;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        background: rgba(255, 255, 255, 0.94);
+        color: #0f172a;
+        text-decoration: none;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+        transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset-block: 12px;
+            inset-inline-start: 0;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+            background: #04965d;
+            opacity: 0.8;
+        }
+
+        &[data-category="Finance"]::before { background: #0284c7; }
+        &[data-category="Growth"]::before { background: #7c3aed; }
+        &[data-category="People"]::before { background: #db2777; }
+        &[data-category="Operations"]::before { background: #d97706; }
+        &[data-category="Platform"]::before { background: #334155; }
+
+        &:hover,
+        &.o_focused {
+            transform: translateY(-2px);
+            border-color: rgba(4, 150, 93, 0.42);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+        }
+
+        &__icon {
+            width: 48px !important;
+            height: 48px !important;
+            flex: 0 0 48px;
+            border-radius: 12px !important;
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+
+            &--fa {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.35rem;
+            }
+        }
+
+        &__body {
+            flex: 1 1 auto;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        &__title {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0 !important;
+            text-align: start !important;
+            text-shadow: none !important;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        &__meta {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.72rem;
+        }
+
+        &__badge {
+            padding: 0.1rem 0.45rem;
+            border-radius: 999px;
+            background: rgba(4, 150, 93, 0.10);
+            color: #047857;
+            font-weight: 600;
+        }
+
+        &__pages {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        &__chev {
+            color: #94a3b8;
+            font-size: 1rem;
+            flex: 0 0 auto;
+            transition: transform 140ms ease, color 140ms ease;
+        }
+
+        &:hover &__chev {
+            color: #04965d;
+            transform: translateX(2px);
+        }
+    }
+}
+
+// ---------------- LAUNCHER: Focused Command Launchpad ----------------
+.o_home_menu.kornte_home--launcher {
+    .kornte_launcher {
+        max-width: 960px;
+        margin-inline: auto;
+
+        &__bar {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.65rem 1rem;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+
+            &:focus-within {
+                border-color: #04965d;
+                box-shadow: 0 12px 34px rgba(4, 150, 93, 0.18);
+            }
+        }
+
+        &__bar-icon {
+            color: #04965d;
+            font-size: 1.05rem;
+        }
+
+        &__search {
+            flex: 1 1 auto;
+            min-width: 0;
+            border: 0 !important;
+            box-shadow: none !important;
+            background: transparent !important;
+            font-size: 1.02rem;
+            font-weight: 500;
+            padding: 0.15rem 0;
+            color: #0f172a;
+            outline: none;
+        }
+
+        &__clear {
+            border: 0;
+            background: rgba(15, 23, 42, 0.08);
+            color: #475569;
+            width: 24px;
+            height: 24px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        &__kbd {
+            padding: 0.15rem 0.5rem;
+            border-radius: 6px;
+            background: rgba(15, 23, 42, 0.06);
+            color: #475569;
+            font-size: 0.72rem;
+            font-weight: 600;
+            font-family: inherit;
+        }
+
+        &__duo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 0.9rem;
+        }
+
+        &__section {
+            padding: 1rem 1.15rem;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.93);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+            margin-top: 0;
+        }
+
+        &__head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+
+        &__meta {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        &__chip {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 999px;
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            background: #f8fafc;
+            color: #1e293b;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.32rem 0.75rem;
+
+            &:hover {
+                border-color: #04965d;
+                color: #047857;
+            }
+        }
+
+        &__row-main {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            min-width: 0;
+        }
+
+        &__row-arrow {
+            color: #04965d;
+            font-size: 0.75rem;
+        }
+
+        &__apps {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+            gap: 0.65rem;
+        }
+
+        &__app {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.6rem 0.7rem;
+            border-radius: 12px;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            background: #f8fafc;
+            text-align: start;
+            cursor: pointer;
+            transition: all 140ms ease;
+
+            &:hover {
+                background: #ffffff;
+                border-color: rgba(4, 150, 93, 0.4);
+                transform: translateY(-1px);
+                box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
+            }
+        }
+
+        &__app-icon,
+        &__app-fallback {
+            width: 38px !important;
+            height: 38px !important;
+            flex: 0 0 38px;
+            border-radius: 10px !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            object-fit: cover;
+        }
+
+        &__app-text {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        &__app-name {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #0f172a;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        &__app-cat {
+            font-size: 0.7rem;
+            color: #64748b;
+        }
+    }
+}
+
+// ---------------- DIRECTORY: Clean A–Z Enterprise Index ----------------
+.o_home_menu.kornte_home--directory {
+    .kornte_directory {
+        columns: unset !important;
+        column-count: unset !important;
+        display: block !important;
+    }
+
+    .container {
+        max-width: MIN(1280px, 95vw);
+    }
+
+    .kornte_directory__toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 4;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.7rem 0.9rem;
+        margin-bottom: 1.25rem;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.09);
+    }
+
+    .kornte_directory__search-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-width: 220px;
+        padding: 0.32rem 0.75rem;
+        border-radius: 999px;
+        border: 1px solid rgba(15, 23, 42, 0.14);
+        background: #ffffff;
+        color: #64748b;
+    }
+
+    .kornte_directory__search {
+        border: 0;
+        outline: none;
+        background: transparent;
+        font-size: 0.84rem;
+        width: 100%;
+        color: #0f172a;
+    }
+
+    .kornte_directory__az {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+
+    .kornte_directory__az-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        border: 1px solid rgba(15, 23, 42, 0.10);
+        background: #f8fafc;
+        color: #334155;
+        font-size: 0.75rem;
+        font-weight: 700;
+        cursor: pointer;
+
+        &:hover,
+        &.is-active {
+            background: #04965d;
+            border-color: #04965d;
+            color: #ffffff;
+        }
+    }
+
+    .kornte_directory__group {
+        margin-bottom: 1.5rem;
+        scroll-margin-top: 76px;
+    }
+
+    .kornte_directory__letter {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: #04965d;
+        color: #ffffff;
+        font-size: 0.95rem;
+        font-weight: 800;
+        margin-bottom: 0.75rem;
+        box-shadow: 0 3px 10px rgba(4, 150, 93, 0.28);
+    }
+
+    .kornte_directory__cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 0.9rem;
+    }
+
+    .kornte_directory__app {
+        padding: 0.9rem 1rem;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.94);
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+    }
+
+    .kornte_directory__title {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        width: 100%;
+        padding: 0 0 0.6rem;
+        margin-bottom: 0.5rem;
+        border: 0;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+        background: transparent;
+        color: #0f172a;
+        font-size: 0.96rem;
+        font-weight: 700;
+        text-align: start;
+        cursor: pointer;
+    }
+
+    .kornte_directory__icon-fallback {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        background: rgba(4, 150, 93, 0.14);
+        color: #047857;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .kornte_directory__title-name {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .kornte_directory__count {
+        padding: 0.1rem 0.45rem;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.07);
+        color: #475569;
+        font-size: 0.7rem;
+        font-weight: 700;
+    }
+
+    .kornte_directory__page {
+        width: 100%;
+        border: 0;
+        background: transparent;
+        color: #334155;
+        font-size: 0.83rem;
+        padding-block: 0.24rem;
+        border-radius: 6px;
+        text-align: start;
+        cursor: pointer;
+
+        &:hover {
+            background: rgba(4, 150, 93, 0.09);
+            color: #047857;
+        }
+    }
+
+    .kornte_directory__group-label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #64748b;
+        margin-top: 0.45rem;
+        margin-bottom: 0.15rem;
+    }
+
+    .kornte_directory__empty {
+        padding: 2rem;
+        text-align: center;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.9);
+        color: #475569;
+    }
+}
+
+// ---------------- DARK MODE PARITY ----------------
+html[data-color-scheme="dark"] {
+    .o_home_menu.kornte_home--tiles {
+        .kornte_tiles__toolbar,
+        .kornte_tile_card {
+            background: rgba(22, 27, 34, 0.94);
+            border-color: #30363d;
+            color: #f0f6fc;
+        }
+        .kornte_tiles__cat,
+        .kornte_tiles__search-wrap {
+            background: #21262d;
+            border-color: #30363d;
+            color: #c9d1d9;
+            &.is-active { background: #04965d; border-color: #04965d; color: #fff; }
+        }
+        .kornte_tiles__search,
+        .kornte_tile_card__title { color: #f0f6fc; }
+    }
+
+    .o_home_menu.kornte_home--launcher {
+        .kornte_launcher__bar,
+        .kornte_launcher__section {
+            background: rgba(22, 27, 34, 0.94);
+            border-color: #30363d;
+            color: #f0f6fc;
+        }
+        .kornte_launcher__search,
+        .kornte_launcher__app-name { color: #f0f6fc; }
+        .kornte_launcher__app,
+        .kornte_launcher__chip {
+            background: #21262d;
+            border-color: #30363d;
+            color: #f0f6fc;
+        }
+        .kornte_launcher__heading { color: #94a3b8; }
+    }
+
+    .o_home_menu.kornte_home--directory {
+        .kornte_directory__toolbar,
+        .kornte_directory__app,
+        .kornte_directory__empty {
+            background: rgba(22, 27, 34, 0.94);
+            border-color: #30363d;
+            color: #f0f6fc;
+        }
+        .kornte_directory__search-wrap,
+        .kornte_directory__az-btn {
+            background: #21262d;
+            border-color: #30363d;
+            color: #c9d1d9;
+        }
+        .kornte_directory__search,
+        .kornte_directory__title { color: #f0f6fc; border-bottom-color: #30363d; }
+        .kornte_directory__page { color: #c9d1d9; }
+    }
+}

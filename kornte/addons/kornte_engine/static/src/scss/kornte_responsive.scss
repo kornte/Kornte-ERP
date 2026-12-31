@@ -1,0 +1,303 @@
+// =====================================================================================
+// Kornte Pro — phones and tablets.
+//
+// The shell is built for a desk: the sidebar is fixed and the content is pushed beside it, the
+// dual layout shows a rail *and* a panel, the top menu is a row of app tabs, and the floating
+// layout keeps a dock on the right.  Until now the module answered a narrow screen by removing
+// all of it (`display: none` under 767.98px), which leaves a phone or a tablet with the page and
+// no way to reach another application.
+//
+// This file replaces that answer:
+//
+//   * the sidebar and the dual panel become drawers that slide in from the side, with a backdrop,
+//     closed by the menu button, by the backdrop, by Escape or by picking an entry
+//     (static/src/js/kornte_mobile.js drives html.kornte_mobile_nav_open);
+//   * the top menu scrolls sideways instead of overflowing;
+//   * the floating dock moves to the bottom corner and keeps its own drawer, capped to the screen;
+//   * the content stops being pushed aside, so no page is ever half off the screen;
+//   * panels, dialogs, lists and the home menu get the spacing a thumb needs.
+//
+// Everything sits inside a breakpoint, so the desk rendering is untouched.
+// =====================================================================================
+
+$kornte-bp-phone: 575.98px;
+$kornte-bp-mobile: 767.98px;
+$kornte-bp-tablet: 991.98px;
+
+@mixin kornte-below($width) {
+    @media (max-width: #{$width}) {
+        @content;
+    }
+}
+
+// The drawer button and its backdrop are always in the document: the button is displayed by the
+// breakpoints below, and orbiner_mobile.js keeps the open/closed class in step with the screen.
+.kornte_mobile_toggle {
+    position: fixed;
+    z-index: 1040;
+    bottom: 1rem;
+    left: 1rem;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--obs-topnav-bg, #1f2937);
+    color: var(--obs-topnav-color, #fff);
+    box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.35);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.kornte_mobile_toggle:focus-visible {
+    outline: 2px solid var(--bs-primary, #0d6efd);
+    outline-offset: 2px;
+}
+
+.kornte_mobile_backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1024;
+    display: none;
+    background: rgba(15, 23, 42, 0.45);
+}
+
+html.kornte_mobile.kornte_mobile_drawer_layout .kornte_mobile_toggle {
+    display: flex;
+}
+
+html.kornte_mobile_nav_open .kornte_mobile_backdrop {
+    display: block;
+}
+
+// =====================================================================================
+// Tablet and below — the navigation comes back as a drawer
+// =====================================================================================
+@include kornte-below($kornte-bp-tablet) {
+
+    // Undo the phone rule that removed the navigation: every layout keeps its menu, as a drawer.
+    .kornte_sidebar { display: block !important; }
+    .kornte_dual { display: block !important; }
+    .kornte_topmenu { display: flex !important; }
+    .kornte_rail { display: block !important; }
+
+    // The rail repeats what the panel holds; on a narrow screen the panel is enough.
+    .kornte_dual_rail { display: none !important; }
+
+    // No layout may push the content aside any more.
+    html[data-obs-layout="sidebar"] .o_action_manager,
+    html[data-obs-layout="dual"] .o_action_manager {
+        margin-inline-start: 0;
+    }
+
+    html[data-obs-layout="floating"] .o_action_manager {
+        padding-right: 0;
+        padding-bottom: 4.25rem;
+    }
+
+    // Sidebar as a drawer.
+    .kornte_sidebar {
+        width: var(--kornte-sidebar-w);
+        max-width: 86vw;
+        transform: translateX(-102%);
+        transition: transform 0.18s ease-out;
+        box-shadow: none;
+    }
+
+    // ... and the panel of the dual layout as a drawer of its own.
+    .kornte_dual_panel {
+        left: 0;
+        width: 16rem;
+        max-width: 86vw;
+        transform: translateX(-102%);
+        transition: transform 0.18s ease-out;
+        box-shadow: none;
+    }
+
+    html.kornte_mobile_nav_open .kornte_sidebar,
+    html.kornte_mobile_nav_open .kornte_dual_panel {
+        transform: none;
+        box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.4);
+    }
+
+    // A collapsed sidebar is a desk idea: on a narrow screen the drawer is open or shut.
+    html.kornte-sidebar-collapsed .kornte_sidebar {
+        width: var(--kornte-sidebar-w);
+        max-width: 86vw;
+    }
+
+    html.kornte-sidebar-collapsed .kornte_sidebar .kornte_shell_label,
+    html.kornte-sidebar-collapsed .kornte_sidebar .kornte_shell_caret,
+    html.kornte-sidebar-collapsed .kornte_sidebar .kornte_shell_children {
+        display: revert;
+    }
+
+    html.kornte-sidebar-collapsed .kornte_sidebar .kornte_shell_group,
+    html.kornte-sidebar-collapsed .kornte_sidebar .kornte_shell_link {
+        justify-content: flex-start;
+        padding-inline: 0.75rem;
+    }
+
+    html.kornte-sidebar-collapsed .kornte_sidebar__search {
+        display: flex;
+    }
+
+    .kornte_sidebar__toggle {
+        display: none;
+    }
+
+    // The top menu scrolls sideways rather than stacking or overflowing.
+    .kornte_topmenu__list {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .kornte_topmenu__item,
+    .kornte_topmenu__app,
+    .kornte_topmenu__more {
+        flex: 0 0 auto;
+    }
+
+    // The panels the top menu opens take the screen rather than a fixed column count.
+    .kornte_topmenu__panel {
+        left: 0.5rem;
+        right: 0.5rem;
+        width: auto;
+        max-width: none;
+        // 70vh and 32rem cannot be compared by Sass; the browser does it.
+        max-height: #{"min(70vh, 32rem)"};
+        overflow: auto;
+    }
+
+    .kornte_topmenu__cols,
+    .kornte_topmenu__more-grid {
+        grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    }
+
+    // The floating dock moves to the lower corner, where a thumb reaches it.
+    .kornte_rail {
+        top: auto;
+        right: 0.75rem;
+        bottom: 1rem;
+        transform: none;
+    }
+
+    .kornte_rail__bar {
+        width: 3rem;
+        border-radius: 6px;
+    }
+
+    // A hover on a phone never happens: the dock stays compact and the drawer holds the labels.
+    .kornte_rail__bar:hover,
+    .kornte_rail__bar:focus-within {
+        width: 3rem;
+    }
+
+    .kornte_rail__drawer {
+        top: auto;
+        right: 0.5rem;
+        bottom: 4.5rem;
+        left: 0.5rem;
+        width: auto;
+        max-width: none;
+        max-height: 68vh;
+    }
+}
+
+// =====================================================================================
+// Phones
+// =====================================================================================
+@include kornte-below($kornte-bp-mobile) {
+    .kornte_mobile_toggle {
+        bottom: 0.75rem;
+        left: 0.75rem;
+    }
+
+    .kornte_sidebar {
+        width: var(--kornte-sidebar-w);
+        max-width: 88vw;
+    }
+
+    .kornte_sidebar__header {
+        padding-inline: 0.5rem;
+    }
+
+    // Dialogs and wizards: one column, and they may use the whole screen.
+    .modal-dialog {
+        margin: 0.5rem auto;
+        max-width: calc(100vw - 1rem);
+    }
+
+    .modal-body {
+        max-height: calc(100vh - 12rem);
+        overflow: auto;
+    }
+
+    .modal-footer {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .modal-footer > * {
+        flex: 1 1 auto;
+    }
+
+    // Control panel: the search and the buttons wrap instead of overflowing.
+    .o_control_panel .o_cp_top,
+    .o_control_panel .o_cp_bottom {
+        flex-wrap: wrap;
+        row-gap: 0.35rem;
+    }
+
+    .o_control_panel .o_searchview {
+        min-width: 0;
+        width: 100%;
+    }
+
+    // Charts, pivots and calendars keep their own scroller rather than the page's.
+    .o_pivot,
+    .o_graph_renderer,
+    .o_calendar_renderer {
+        overflow: auto;
+    }
+
+    // The home menu breathes at any width.
+    .o_home_menu .o_home_menu_container,
+    .o_home_menu .o_apps {
+        max-width: 100%;
+    }
+}
+
+@include kornte-below($kornte-bp-phone) {
+    .kornte_mobile_toggle {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    .o_home_menu .o_apps {
+        grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+    }
+}
+
+// =====================================================================================
+// Touch devices — reachable targets, no hover-only affordances
+// =====================================================================================
+@media (hover: none) {
+    .kornte_shell_group,
+    .kornte_shell_link {
+        min-height: 2.75rem;
+        padding-block: 0.6rem;
+    }
+
+    .kornte_sidebar__toggle,
+    .kornte_topmenu__app,
+    .kornte_rail__item {
+        min-height: 2.5rem;
+    }
+}

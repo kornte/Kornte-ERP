@@ -1,0 +1,71 @@
+/* Chatter cleaner: OFF by default platform-wide with explicit per-model opt-in. */
+.o-we-system-chatter-disabled .o_form_renderer:not(.o-kornte-chatter-optin) .o-mail-Form-chatter,
+.o-we-system-chatter-disabled .o_form_renderer:not(.o-kornte-chatter-optin) .o-chatter,
+.o-we-system-chatter-disabled .o_form_renderer:not(.o-kornte-chatter-optin) .o-mail-Chatter,
+.o_form_renderer.o-kornte-chatter-off .o-mail-Form-chatter,
+.o_form_renderer.o-kornte-chatter-off .o-chatter,
+.o_form_renderer.o-kornte-chatter-off .o-mail-Chatter {
+    display: none !important;
+}
+.o-we-system-chatter-disabled .o_form_renderer:not(.o-kornte-chatter-optin),
+.o_form_renderer.o-kornte-chatter-off {
+    --o-form-view-sheet-width: 100%;
+}
+
+.o-mail-Form-chatter {
+    .o-mail-Chatter-topbar {
+        padding-block: 0.375rem !important;
+        gap: 0.25rem;
+    }
+
+    .o-mail-Message {
+        padding-block: 0.5rem;
+    }
+
+    .o-mail-Message + .o-mail-Message {
+        border-top-color: color-mix(in srgb, var(--o-border-color, #dee2e6) 55%, transparent);
+    }
+
+    .o-mail-Thread-empty,
+    .o-mail-Thread-empty-message {
+        min-height: 3rem !important;
+        padding-block: 0.75rem !important;
+    }
+
+    .o-we-empty-activity-container {
+        display: none !important;
+    }
+}
+
+.o-we-chatter-activities-toggle {
+    cursor: pointer;
+    min-width: 1.75rem;
+
+    &:hover,
+    &:focus-visible {
+        color: var(--o-action-color, var(--o-main-color)) !important;
+    }
+}
+
+/* Hide activity controls by default when chatter UI is opted in, unless the
+   user toggles activities open. Messages/log notes/attachments stay intact. */
+body.o-we-chatter-activities-hidden {
+    .o-mail-Form-chatter {
+        .o-mail-Chatter-activity,
+        .o-mail-Chatter-activityButton,
+        .o-mail-Chatter-activities,
+        .o-mail-ActivityList,
+        .o-mail-ActivityListContainer,
+        button[data-action="schedule-activity"],
+        button[name="activity_schedule"],
+        [data-menu-xmlid="mail.mail_activity_type_action"] {
+            display: none !important;
+        }
+
+        .o-we-chatter-activities-toggle {
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+}

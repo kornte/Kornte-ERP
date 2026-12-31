@@ -1,0 +1,190 @@
+/* Kornte Pro relational/list tables. Native Kornte renderers, editors and controls stay intact. */
+.o_web_client .o_list_renderer {
+    width: 100%;
+    min-width: 0;
+    color: var(--kornte-ui-text);
+}
+
+.o_web_client .o_list_table {
+    width: 100%;
+    min-width: 100%;
+    margin-bottom: 0;
+    border-color: var(--kornte-ui-border);
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: var(--kornte-ui-table-row-bg);
+    color: var(--kornte-ui-text);
+    font-size: var(--kornte-ui-font-size-sm);
+}
+
+.o_web_client .o_list_table > thead > tr > th {
+    min-height: var(--kornte-ui-table-row-height);
+    padding: var(--kornte-ui-space-3) var(--kornte-ui-table-cell-padding-x);
+    border-bottom: var(--kornte-ui-border-width) solid var(--kornte-ui-border);
+    background-color: var(--kornte-ui-table-head-bg);
+    color: var(--kornte-ui-text-muted);
+    font-size: var(--kornte-ui-font-size-xs);
+    font-weight: var(--kornte-ui-font-weight-bold);
+    letter-spacing: 0.025em;
+    vertical-align: middle;
+}
+
+.o_web_client .o_list_table > thead > tr > th[data-name] {
+    transition: background-color var(--kornte-ui-motion-fast) ease, color var(--kornte-ui-motion-fast) ease;
+}
+
+.o_web_client .o_list_table > thead > tr > th[data-name]:hover {
+    background-color: var(--kornte-ui-table-row-hover);
+    color: var(--kornte-ui-text);
+}
+
+.o_web_client .o_list_table > tbody > tr.o_data_row > td,
+.o_web_client .o_list_table > tbody > tr.o_data_row > th,
+.o_web_client .o_list_table > tfoot > tr > td {
+    min-height: var(--kornte-ui-table-row-height);
+    padding: var(--kornte-ui-table-cell-padding-y) var(--kornte-ui-table-cell-padding-x);
+    border-bottom: var(--kornte-ui-border-width) solid var(--kornte-ui-border-subtle);
+    background-color: var(--kornte-ui-table-row-bg);
+    color: var(--kornte-ui-text);
+    vertical-align: middle;
+}
+
+.o_web_client .o_list_table > tbody > tr.o_data_row:nth-child(even) > td,
+.o_web_client .o_list_table > tbody > tr.o_data_row:nth-child(even) > th {
+    background-color: var(--kornte-ui-table-row-alt);
+}
+
+.o_web_client .o_list_table > tbody > tr.o_data_row:hover > td,
+.o_web_client .o_list_table > tbody > tr.o_data_row:hover > th {
+    background-color: var(--kornte-ui-table-row-hover);
+}
+
+.o_web_client .o_list_table > tbody > tr.o_data_row.o_selected > td,
+.o_web_client .o_list_table > tbody > tr.o_data_row.o_selected > th,
+.o_web_client .o_list_table > tbody > tr.o_data_row[aria-selected="true"] > td {
+    background-color: var(--kornte-ui-table-row-selected);
+}
+
+.o_web_client .o_list_table > tbody > tr.o_data_row:focus-within > td {
+    box-shadow: inset 0 0 0 1px var(--kornte-ui-focus);
+}
+
+.o_web_client .o_list_table > tbody > tr.o_data_row:last-child > td,
+.o_web_client .o_list_table > tbody > tr.o_data_row:last-child > th {
+    border-bottom-color: transparent;
+}
+
+.o_web_client .o_list_table > tfoot > tr > td {
+    border-top: var(--kornte-ui-border-width) solid var(--kornte-ui-border);
+    border-bottom: 0;
+    background-color: var(--kornte-ui-surface-subtle);
+    font-weight: var(--kornte-ui-font-weight-semibold);
+}
+
+.o_web_client .o_list_table .o_list_number,
+.o_web_client .o_list_table .o_list_number_th,
+.o_web_client .o_list_table th.o_list_number_th {
+    font-variant-numeric: tabular-nums;
+}
+
+.o_web_client .o_list_table .o_list_record_selector,
+.o_web_client .o_list_table .o_list_controller,
+.o_web_client .o_list_table .o_handle_cell,
+.o_web_client .o_list_table .o_list_button {
+    width: auto;
+    text-align: center;
+}
+
+/* Editable list input styles are controlled by the native list renderer. */
+.o_web_client .o_list_table .o_list_button button,
+.o_web_client .o_list_table .o_list_record_selector button,
+.o_web_client .o_list_table .o_handle_cell button {
+    border-radius: var(--kornte-ui-radius-sm);
+}
+
+/* Inline x2many editors (orders, invoices, stock moves, approval lines, etc.). */
+.o_web_client .o_field_x2many .o_list_renderer,
+.o_web_client .o_form_view .o_notebook .tab-pane .o_field_x2many.o_field_x2many_list .o_list_renderer {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 0 !important;
+    margin-inline: 0 !important;
+    --ListRenderer-margin-x: 0;
+    --ListRenderer-table-padding-x: 0;
+    overflow: visible;
+    border: var(--kornte-ui-border-width) solid var(--kornte-ui-border);
+    border-radius: var(--kornte-ui-radius-md);
+    background-color: var(--kornte-ui-surface);
+}
+.o_web_client .o_field_x2many .o_list_table > thead,
+.o_web_client .o_field_x2many .o_list_table > thead > tr > th {
+    position: static !important;
+}
+
+.o_web_client .o_field_x2many .o_list_table {
+    border: 0;
+    border-radius: var(--kornte-ui-radius-md);
+}
+
+.o_web_client .o_field_x2many .o_list_table > thead > tr:first-child > th:first-child,
+.o_web_client .o_field_x2many .o_list_table > thead > tr:first-child > th:last-child {
+    background-clip: padding-box;
+}
+
+.o_web_client .o_field_x2many .o_list_table > tbody > tr.o_data_row:last-child > td {
+    border-bottom-color: var(--kornte-ui-border-subtle);
+}
+
+.o_web_client .o_field_x2many_list_row_add,
+.o_web_client .o_group_field_row_add {
+    padding: var(--kornte-ui-space-2) var(--kornte-ui-table-cell-padding-x);
+    border-top: var(--kornte-ui-border-width) dashed var(--kornte-ui-border);
+    background-color: var(--kornte-ui-surface);
+}
+
+.o_web_client .o_field_x2many_list_row_add > a,
+.o_web_client .o_group_field_row_add > a,
+.o_web_client .o_list_renderer .o_list_button_add {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: var(--kornte-ui-space-1) var(--kornte-ui-space-2);
+    border-radius: var(--kornte-ui-radius-sm);
+    color: var(--kornte-ui-accent);
+    font-weight: var(--kornte-ui-font-weight-semibold);
+    text-decoration: none;
+}
+
+.o_web_client .o_field_x2many_list_row_add > a:hover,
+.o_web_client .o_group_field_row_add > a:hover,
+.o_web_client .o_list_renderer .o_list_button_add:hover {
+    background-color: var(--kornte-ui-accent-soft);
+    text-decoration: none;
+}
+
+.o_web_client .o_field_x2many_list_row_add > a:focus-visible,
+.o_web_client .o_group_field_row_add > a:focus-visible,
+.o_web_client .o_list_renderer .o_list_button_add:focus-visible {
+    outline: var(--kornte-ui-focus-width) solid var(--kornte-ui-accent);
+    outline-offset: 2px;
+}
+
+.o_web_client .o_list_renderer .o_view_nocontent,
+.o_web_client .o_field_x2many .o_view_nocontent {
+    color: var(--kornte-ui-text-muted);
+}
+
+@media (max-width: 767.98px) {
+    .o_web_client .o_list_table > thead > tr > th {
+        padding: var(--kornte-ui-space-2);
+    }
+
+    .o_web_client .o_list_table > tbody > tr.o_data_row > td,
+    .o_web_client .o_list_table > tbody > tr.o_data_row > th {
+        padding: var(--kornte-ui-space-2);
+    }
+
+    .o_web_client .o_field_x2many .o_list_renderer {
+        border-radius: var(--kornte-ui-radius-sm);
+    }
+}

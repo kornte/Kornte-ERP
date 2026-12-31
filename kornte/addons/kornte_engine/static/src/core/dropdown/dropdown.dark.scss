@@ -1,0 +1,51 @@
+// ============================================================================
+// Dropdowns — dark scheme
+//
+// Loaded only in web.assets_web_dark.  kornte's menus are Bootstrap `.dropdown-menu`
+// elements inside an `.o-dropdown`, so they inherit the `--bs-dropdown-*` custom
+// properties; those turn dark as soon as <html data-bs-theme="dark"> is set (see
+// views/webclient_templates.xml).  What Bootstrap does not cover — kornte's own
+// header/selector chrome and the literal colours some views put on their items —
+// is set here, on the same variables core uses, so no rule fights core.
+// ============================================================================
+
+.o-dropdown {
+    --border-color: #3a4152;
+    --o-input-border-color: #3a4152;
+
+    .dropdown-menu {
+        --bs-dropdown-bg: #22262f;
+        --bs-dropdown-border-color: #3a4152;
+        --bs-dropdown-link-color: #d7dbe4;
+        --bs-dropdown-link-hover-color: #ffffff;
+        --bs-dropdown-link-hover-bg: #2f3646;
+        --bs-dropdown-link-active-color: #ffffff;
+        --bs-dropdown-link-active-bg: #39435a;
+        --bs-dropdown-link-disabled-color: #7b8294;
+        --bs-dropdown-divider-bg: #333a49;
+        --bs-dropdown-header-color: #9aa1b2;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    // kornte draws separators and the "no result" row from literals.
+    .dropdown-divider {
+        border-color: #333a49;
+        opacity: 1;
+    }
+}
+
+// The search box inside a menu, the "Select all" row of the list header, and the
+// menu items of the apps menu, all follow the same palette.
+.dropdown-menu {
+    color-scheme: dark;
+
+    .dropdown-item:hover,
+    .dropdown-item:focus {
+        background-color: var(--bs-dropdown-link-hover-bg, #2f3646);
+    }
+
+    .dropdown-item-text,
+    .dropdown-header {
+        color: var(--bs-dropdown-header-color, #9aa1b2);
+    }
+}

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="kornte_engine.AppearanceDialog">
+        <Dialog title="labels.title" size="'lg'" contentClass="'kornte_appearance_dialog'">
+            <div class="kornte_appearance">
+                <div t-if="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+                <t t-foreach="sections" t-as="section" t-key="section.title">
+                    <fieldset class="kornte_appearance__section" t-att-class="{'kornte_appearance__section--three': section.layout === 'three'}">
+                        <legend class="kornte_appearance__legend" t-esc="section.title"/>
+                        <t t-foreach="section.fields" t-as="field" t-key="field.name">
+                            <div class="kornte_appearance__field" t-if="!field.custom or state.values.obs_theme_preset === 'custom'">
+                                <!-- Card choices: the label is the card, so the radio stays keyboard reachable. -->
+                                <t t-if="field.type === 'cards'">
+                                    <div class="kornte_appearance__caption" t-esc="field.label"/>
+                                    <div class="kornte_appearance__cards" role="radiogroup" t-att-aria-label="field.label">
+                                        <t t-foreach="field.options" t-as="option" t-key="option.value">
+                                            <div class="kornte_appearance__card-wrap">
+                                                <input type="radio" class="kornte_appearance__input" t-att-id="field.name + '_' + option.value"
+                                                       t-att-name="field.name" t-att-value="option.value"
+                                                       t-att-disabled="isLocked(field)"
+                                                       t-model="state.values[field.name]"/>
+                                                <label class="kornte_appearance__card" t-att-for="field.name + '_' + option.value"
+                                                       t-att-class="{'is-selected': state.values[field.name] === option.value}">
+                                                    <span t-att-class="'kornte_thumb kornte_thumb--' + option.thumb" aria-hidden="true">
+                                                        <i/><i/><i/><i/><i/>
+                                                    </span>
+                                                    <span class="kornte_appearance__card-title" t-esc="option.label"/>
+                                                    <span class="kornte_appearance__card-text" t-esc="option.description"/>
+                                                </label>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </t>
+                                <t t-else="">
+                                    <label class="form-label kornte_appearance__caption" t-att-for="field.name" t-esc="field.label"/>
+                                    <t t-if="field.type === 'select'">
+                                        <select class="form-select" t-att-id="field.name" t-model="state.values[field.name]" t-att-disabled="isLocked(field)">
+                                            <t t-foreach="field.options" t-as="option" t-key="option.value">
+                                                <option t-att-value="option.value" t-esc="option.label"/>
+                                            </t>
+                                        </select>
+                                    </t>
+                                    <t t-if="field.type === 'radio'">
+                                        <div class="kornte_appearance__segments" role="radiogroup" t-att-aria-label="field.label">
+                                            <t t-foreach="field.options" t-as="option" t-key="option.value">
+                                                <input type="radio" class="btn-check" t-att-id="field.name + '_' + option.value"
+                                                       t-att-name="field.name" t-att-value="option.value"
+                                                       t-att-disabled="isLocked(field)"
+                                                       t-model="state.values[field.name]"/>
+                                                <label class="btn btn-outline-secondary" t-att-for="field.name + '_' + option.value" t-esc="option.label"/>
+                                            </t>
+                                        </div>
+                                    </t>
+                                    <t t-if="field.type === 'number'">
+                                        <input type="number" class="form-control" t-att-id="field.name"
+                                               t-att-min="field.min" t-att-max="field.max"
+                                               t-att-disabled="isLocked(field)" t-model.number="state.values[field.name]"/>
+                                    </t>
+                                    <t t-if="field.type === 'color'">
+                                        <input type="color" class="form-control form-control-color" t-att-id="field.name"
+                                               t-att-disabled="isLocked(field)" t-model="state.values[field.name]"/>
+                                    </t>
+                                </t>
+                            </div>
+                        </t>
+                        <div t-if="section.preview" class="kornte_appearance__field">
+                            <div class="kornte_appearance__caption" t-esc="labels.preview"/>
+                            <p class="kornte_appearance__preview mb-0" t-att-style="previewStyle" t-esc="previewText"/>
+                        </div>
+                    </fieldset>
+                </t>
+                <WorkspaceSection/>
+            </div>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary" t-att-disabled="state.busy" t-on-click="save">
+                    <i t-if="state.busy" class="fa fa-spinner fa-spin me-1" aria-hidden="true"/>
+                    <t t-esc="labels.save"/>
+                </button>
+                <button type="button" class="btn btn-secondary" t-on-click="close">
+                    <t t-esc="labels.cancel"/>
+                </button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="kornte_engine.AppearanceSystray">
+        <button type="button" class="btn border-0 px-2 kornte_appearance_toggle" t-att-title="label"
+                t-att-aria-label="label" t-on-click="open">
+            <i class="fa fa-cog" aria-hidden="true"/>
+        </button>
+    </t>
+</templates>

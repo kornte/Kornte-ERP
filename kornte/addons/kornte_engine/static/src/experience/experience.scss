@@ -1,0 +1,4 @@
+body.o_enterprise_density_compact .o_form_view .o_group .o_cell { padding-top: 2px; padding-bottom: 2px; }
+body.o_enterprise_density_compact .o_list_renderer .o_data_row > td { padding-top: 5px; padding-bottom: 5px; }
+body.o_enterprise_focus_mode .o_main_navbar, body.o_enterprise_focus_mode .o_apps_sidebar, body.o_enterprise_focus_mode .o_breadcrumb { display: none !important; }
+body.o_enterprise_focus_mode .o_action_manager { height: 100vh !important; }

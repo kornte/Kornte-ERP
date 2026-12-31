@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Centralized Enterprise Form Save / Discard Action Strip -->
+    <t t-name="kornte_engine.FormStatusIndicator"
+       t-inherit="web.FormStatusIndicator"
+       t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_form_status_indicator_buttons')]" position="attributes">
+            <attribute name="class" add="o_kornte_save_discard_group" separator=" "/>
+            <attribute name="t-att-class">{
+                invisible: !(props.model.root.isNew or props.model.root.dirty or displayButtons),
+                o_kornte_sd_dirty: props.model.root.isNew or props.model.root.dirty or displayButtons,
+                o_kornte_sd_clean: !(props.model.root.isNew or props.model.root.dirty or displayButtons)
+            }</attribute>
+        </xpath>
+        <xpath expr="//button[hasclass('o_form_button_save')]" position="replace">
+            <button type="button"
+                    class="o_form_button_save o_kornte_form_action o_kornte_form_action_save"
+                    data-hotkey="s"
+                    t-on-click.stop="save"
+                    t-att-disabled="!props.model.root.isNew and !displayButtons and !props.model.root.dirty"
+                    data-tooltip="Save changes"
+                    title="Save changes"
+                    aria-label="Save changes"
+                    t-ref="save">
+                <i class="fa fa-check" aria-hidden="true"/>
+                <span class="o_kornte_form_action_label">Save</span>
+            </button>
+        </xpath>
+        <xpath expr="//button[hasclass('o_form_button_cancel')]" position="replace">
+            <button type="button"
+                    class="o_form_button_cancel o_kornte_form_action o_kornte_form_action_discard"
+                    data-hotkey="j"
+                    t-on-click.stop="discard"
+                    t-att-disabled="!props.model.root.isNew and !displayButtons and !props.model.root.dirty"
+                    data-tooltip="Discard unsaved changes"
+                    title="Discard unsaved changes"
+                    aria-label="Discard unsaved changes">
+                <i class="fa fa-times" aria-hidden="true"/>
+                <span class="o_kornte_form_action_label">Discard</span>
+            </button>
+        </xpath>
+    </t>
+
+    <!-- Centralized Enterprise Control Panel Record Header Slot Alignment -->
+    <t t-name="kornte_engine.ControlPanel.UnifiedHeader"
+       t-inherit="web.ControlPanel"
+       t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_control_panel_main_buttons')]" position="attributes">
+            <attribute name="class" add="o_kornte_form_header_actions" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_control_panel_main_buttons')]/t[@t-slot='control-panel-always-buttons']" position="after">
+            <t t-if="!env.isSmall and env.config.viewType === 'form'">
+                <t t-slot="control-panel-status-indicator"/>
+            </t>
+        </xpath>
+        <xpath expr="//Breadcrumbs/t[@t-set-slot='breadcrumb-status-indicator']" position="replace">
+            <t t-set-slot="breadcrumb-status-indicator">
+                <t t-if="env.config.viewType !== 'form'">
+                    <t t-slot="control-panel-status-indicator"/>
+                </t>
+            </t>
+        </xpath>
+    </t>
+
+    <!-- Centralized Enterprise Smart Button Box Overflow ("More") Badge & Accessibility -->
+    <t t-name="kornte_engine.Form.ButtonBox"
+       t-inherit="web.Form.ButtonBox"
+       t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o-form-buttonbox')]" position="attributes">
+            <attribute name="role">navigation</attribute>
+            <attribute name="aria-label">Related records</attribute>
+        </xpath>
+        <xpath expr="//button[hasclass('o_button_more')]" position="replace">
+            <button type="button"
+                    class="o_button_more btn d-flex justify-content-center align-items-center"
+                    t-att-class="!env.isSmall ? 'o-dropdown-caret btn-outline-secondary' : 'btn-secondary'"
+                    t-att-aria-label="'More related actions (' + additionalButtons.length + ')'"
+                    t-att-data-tooltip="'More (' + additionalButtons.length + ')'">
+                <t t-if="!env.isSmall">
+                    <span class="o_kornte_more_label">More</span>
+                    <span class="o_kornte_more_count" t-esc="additionalButtons.length"/>
+                </t>
+                <t t-else="">
+                    <i class="fa fa-fw fa-ellipsis-h lh-base" aria-hidden="true"/>
+                    <span class="o_kornte_more_count ms-1" t-esc="additionalButtons.length"/>
+                </t>
+            </button>
+        </xpath>
+    </t>
+
+    <!-- Dialog / Modal Form Footer Save & Discard Buttons -->
+    <t t-name="kornte_engine.FormView.Buttons"
+       t-inherit="web.FormView.Buttons"
+       t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('o_form_button_save')]" position="replace">
+            <button t-if="model.root.isInEdition"
+                    type="button"
+                    class="o_form_button_save o_kornte_form_action o_kornte_form_action_save"
+                    data-hotkey="s"
+                    t-on-click.stop="() => this.saveButtonClicked({closable: true})"
+                    data-tooltip="Save changes"
+                    aria-label="Save changes">
+                <i class="fa fa-check" aria-hidden="true"/>
+                <span class="o_kornte_form_action_label">Save</span>
+            </button>
+        </xpath>
+        <xpath expr="//button[hasclass('o_form_button_cancel')]" position="replace">
+            <button t-if="model.root.isInEdition"
+                    type="button"
+                    class="o_form_button_cancel o_kornte_form_action o_kornte_form_action_discard"
+                    data-hotkey="j"
+                    t-on-click.stop="discard"
+                    data-tooltip="Discard changes"
+                    aria-label="Discard changes">
+                <i class="fa fa-times" aria-hidden="true"/>
+                <span class="o_kornte_form_action_label">Discard</span>
+            </button>
+        </xpath>
+    </t>
+</templates>

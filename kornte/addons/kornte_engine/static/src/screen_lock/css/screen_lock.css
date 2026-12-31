@@ -1,0 +1,198 @@
+/* ── Lock Overlay (fullscreen) ─────────────────────────────────────── */
+
+.lock-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.lock-overlay-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 36px 44px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff !important;
+}
+
+.lock-overlay-card i,
+.lock-overlay-card h4,
+.lock-overlay-card p {
+    color: #fff !important;
+}
+
+/* ── PIN digit inputs ─────────────────────────────────────────────── */
+
+.pin-digits {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.pin-digit-input {
+    width: 52px;
+    height: 60px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    border: 2px solid #dee2e6;
+    border: 2px solid light-dark(#dee2e6, #636363);
+    border-radius: 4px;
+    outline: none;
+    background: #fff;
+    background: light-dark(#fff, #333333);
+    color: #333;
+    color: light-dark(#333, #bababa);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pin-digit-input:focus {
+    border-color: #15803d;
+    border-color: light-dark(#15803d, #2d804c);
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.25);
+}
+
+/* Unlock screen PIN inputs — dark theme */
+.pin-digit-unlock {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #fff;
+}
+
+.pin-digit-unlock:focus {
+    border-color: #22c55e;
+    border-color: light-dark(#22c55e, #329556);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.35);
+}
+
+/* ── Shake animation ──────────────────────────────────────────────── */
+
+.lock-shake {
+    animation: lockShake 0.4s ease-in-out;
+}
+
+@keyframes lockShake {
+    0%, 100% { transform: translateX(0); }
+    15% { transform: translateX(-12px); }
+    30% { transform: translateX(10px); }
+    45% { transform: translateX(-8px); }
+    60% { transform: translateX(6px); }
+    75% { transform: translateX(-4px); }
+    90% { transform: translateX(2px); }
+}
+
+/* ── Error text ───────────────────────────────────────────────────── */
+
+.lock-error {
+    color: #ef4444;
+    color: light-dark(#ef4444, #ef8080);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* ── Modal backdrop & card (Set / Change PIN) ─────────────────────── */
+
+.lock-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+}
+
+.lock-modal-card {
+    background: #fff;
+    background: light-dark(#fff, #333333);
+    border-radius: 6px;
+    padding: 0;
+    width: 380px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.lock-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid light-dark(#e5e7eb, #636363);
+    background: #f9fafb;
+    background: light-dark(#f9fafb, #333333);
+}
+
+.lock-modal-header h5 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.lock-modal-body {
+    padding: 24px;
+}
+
+.lock-modal-body label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b7280;
+    color: light-dark(#6b7280, #b4b8c0);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.lock-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 16px 24px;
+    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid light-dark(#e5e7eb, #636363);
+    background: #f9fafb;
+    background: light-dark(#f9fafb, #333333);
+}
+
+/* ── Systray icon styling ─────────────────────────────────────────── */
+
+.o_screen_lock_systray .fa-lock {
+    font-size: 16px;
+}
+
+
+/* Kornte dark mode support */
+.o_dark .lock-modal-card,
+[data-bs-theme="dark"] .lock-modal-card {
+    background: #111827;
+    color: #e5e7eb;
+}
+.o_dark .lock-modal-header,
+.o_dark .lock-modal-footer,
+[data-bs-theme="dark"] .lock-modal-header,
+[data-bs-theme="dark"] .lock-modal-footer {
+    background: #0f172a;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+.o_dark .lock-modal-body label,
+[data-bs-theme="dark"] .lock-modal-body label {
+    color: #cbd5e1;
+    color: light-dark(#cbd5e1, #d1d6db);
+}
+.o_dark .pin-digit-input:not(.pin-digit-unlock),
+[data-bs-theme="dark"] .pin-digit-input:not(.pin-digit-unlock) {
+    background: #020617;
+    color: #f8fafc;
+    border-color: rgba(255, 255, 255, 0.22);
+}

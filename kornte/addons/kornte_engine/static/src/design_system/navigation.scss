@@ -1,0 +1,313 @@
+/* Kornte Pro shared form navigation, action controls, tabs and menus. */
+.o_web_client .o_notebook .o_notebook_headers {
+    min-width: 0;
+    border-bottom: var(--kornte-ui-border-width) solid var(--kornte-ui-border);
+}
+
+.o_web_client .o_notebook .o_notebook_headers .nav-tabs {
+    gap: var(--kornte-ui-space-1);
+    min-width: 0;
+    border-bottom: 0;
+}
+
+.o_web_client .o_notebook .o_notebook_headers .nav-link {
+    position: relative;
+    min-height: 2.625rem;
+    padding: var(--kornte-ui-space-2) var(--kornte-ui-space-4);
+    border: var(--kornte-ui-border-width) solid transparent;
+    border-radius: var(--kornte-ui-radius-sm) var(--kornte-ui-radius-sm) 0 0;
+    color: var(--kornte-ui-text-muted);
+    font-size: var(--kornte-ui-font-size-sm);
+    font-weight: var(--kornte-ui-font-weight-semibold);
+    white-space: nowrap;
+}
+
+.o_web_client .o_notebook .o_notebook_headers .nav-link:hover {
+    background-color: var(--kornte-ui-surface-subtle);
+    color: var(--kornte-ui-text);
+}
+
+.o_web_client .o_notebook .o_notebook_headers .nav-link.active {
+    margin-bottom: -1px;
+    border-color: var(--kornte-ui-border) var(--kornte-ui-border) var(--kornte-ui-accent);
+    border-bottom-width: 2px;
+    background-color: var(--kornte-ui-surface);
+    color: var(--kornte-ui-accent);
+}
+
+.o_web_client .o_notebook .o_notebook_headers .nav-link:focus-visible {
+    outline: var(--kornte-ui-focus-width) solid var(--kornte-ui-accent);
+    outline-offset: 2px;
+    z-index: 1;
+}
+
+.o_web_client .o_notebook .o_notebook_content {
+    min-width: 0;
+    padding-top: var(--kornte-ui-space-4);
+}
+
+/* Kornte's application navbar keeps Kornte's existing theme colors; keyboard focus uses the shared ring. */
+.o_web_client .o_main_navbar a:focus-visible,
+.o_web_client .o_main_navbar button:focus-visible,
+.o_web_client .o_main_navbar [role="button"]:focus-visible {
+    outline: var(--kornte-ui-focus-width) solid var(--kornte-ui-accent);
+    outline-offset: 2px;
+    z-index: 1;
+}
+
+/* Breadcrumbs keep Kornte's action routing; only their visual hierarchy changes. */
+.o_web_client .o_control_panel .breadcrumb,
+.o_web_client .o_control_panel .o_breadcrumb {
+    align-items: center;
+    gap: var(--kornte-ui-space-1);
+    margin-bottom: 0;
+    color: var(--kornte-ui-text-muted);
+    font-size: var(--kornte-ui-font-size-sm);
+}
+
+.o_web_client .o_control_panel .breadcrumb-item a,
+.o_web_client .o_control_panel .o_breadcrumb a {
+    color: var(--kornte-ui-text-muted);
+    text-decoration: none;
+}
+
+.o_web_client .o_control_panel .breadcrumb-item a:hover,
+.o_web_client .o_control_panel .o_breadcrumb a:hover {
+    color: var(--kornte-ui-accent);
+    text-decoration: underline;
+}
+
+.o_web_client .o_control_panel .breadcrumb-item.active,
+.o_web_client .o_control_panel .o_breadcrumb .active {
+    color: var(--kornte-ui-text);
+    font-weight: var(--kornte-ui-font-weight-semibold);
+}
+
+/* Action, status and smart buttons retain their native Kornte click handlers. */
+.o_web_client .o_control_panel .btn,
+.o_web_client .o_form_view .o_form_buttons_view .btn,
+.o_web_client .o_form_view .o_form_statusbar_buttons .btn,
+.o_web_client .o_form_view footer .btn {
+    min-height: 2.125rem;
+    border-radius: var(--kornte-ui-radius-sm);
+    font-weight: var(--kornte-ui-font-weight-semibold);
+    transition: background-color var(--kornte-ui-motion-fast) ease, border-color var(--kornte-ui-motion-fast) ease, box-shadow var(--kornte-ui-motion-fast) ease;
+}
+
+.o_web_client .o_control_panel .btn:focus-visible,
+.o_web_client .o_form_view .btn:focus-visible,
+.o_web_client .o_form_view .oe_stat_button:focus-visible,
+.o_web_client .o_form_view .o_stat_button:focus-visible {
+    outline: var(--kornte-ui-focus-width) solid var(--kornte-ui-accent);
+    outline-offset: 2px;
+}
+
+.o_web_client .o_form_view .oe_button_box,
+.o_web_client .o_form_view .o_button_box,
+.o_web_client .o_form_view .o-form-buttonbox {
+    gap: 0;
+}
+
+.o_web_client .o_form_view .oe_stat_button,
+.o_web_client .o_form_view .o_stat_button {
+    min-height: 2.25rem;
+    border-radius: 0;
+    transition: background-color var(--kornte-ui-motion-fast) ease, border-color var(--kornte-ui-motion-fast) ease;
+}
+
+.o_web_client .o_form_view .oe_stat_button:hover,
+.o_web_client .o_form_view .o_stat_button:hover {
+    background-color: var(--kornte-ui-surface-subtle);
+}
+
+.o_web_client .o_form_view .o_form_statusbar {
+    gap: var(--kornte-ui-space-2);
+    border-color: var(--kornte-ui-border);
+}
+
+.o_web_client .o_form_view .o_statusbar_status > button,
+.o_web_client .o_form_view .o_statusbar_status > .btn {
+    border-radius: var(--kornte-ui-radius-sm);
+    font-weight: var(--kornte-ui-font-weight-semibold);
+}
+
+.o_web_client .o_control_panel .dropdown-menu,
+.o_web_client .o_form_view .dropdown-menu,
+.o_web_client .o-mail-Chatter .dropdown-menu,
+.o_web_client .o_control_panel .o-dropdown--menu,
+.o_web_client .o_form_view .o-dropdown--menu,
+.o_web_client .o-mail-Chatter .o-dropdown--menu,
+.o_web_client .o_form_view .o_popover,
+.o_web_client .o-mail-Chatter .o_popover,
+.o_web_client .o_main_navbar .dropdown-menu,
+.o_web_client .o_main_navbar .o-dropdown--menu,
+.o_web_client .o_navbar_apps_menu .dropdown-menu,
+.o_web_client .o_navbar_apps_menu .o-dropdown--menu {
+    border-color: var(--kornte-ui-border);
+    border-radius: var(--kornte-ui-radius-md);
+    background-color: var(--kornte-ui-surface-raised);
+    box-shadow: var(--kornte-ui-shadow-sm);
+    max-height: #{'min(75vh, 32rem)'};
+    max-width: 24rem;
+    min-width: 14rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding: 0.35rem;
+    z-index: 1050;
+}
+
+.o_web_client .o_control_panel .dropdown-menu .dropdown-item,
+.o_web_client .o_form_view .dropdown-menu .dropdown-item,
+.o_web_client .o-mail-Chatter .dropdown-menu .dropdown-item,
+.o_web_client .o_control_panel .o-dropdown--menu .o-dropdown-item,
+.o_web_client .o_form_view .o-dropdown--menu .o-dropdown-item,
+.o_web_client .o-mail-Chatter .o-dropdown--menu .o-dropdown-item,
+.o_web_client .o_main_navbar .dropdown-menu .dropdown-item,
+.o_web_client .o_main_navbar .o-dropdown--menu .o-dropdown-item,
+.o_web_client .o_navbar_apps_menu .dropdown-menu .dropdown-item,
+.o_web_client .o_navbar_apps_menu .dropdown-menu .o_app,
+.o_web_client .o_navbar_apps_menu .o-dropdown--menu .o_app {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    height: 2.25rem;
+    padding: 0.25rem 0.625rem;
+    margin-block: 0.05rem;
+    border-radius: var(--kornte-ui-radius-sm);
+    font-size: var(--kornte-ui-font-size-sm);
+    font-weight: var(--kornte-ui-font-weight-medium);
+    line-height: 1.35;
+    color: var(--kornte-ui-text);
+    transition: background-color var(--kornte-ui-motion-fast) ease, color var(--kornte-ui-motion-fast) ease;
+
+    img, i, .o_app_icon, svg {
+        flex: 0 0 1.25rem;
+        width: 1.25rem;
+        height: 1.25rem;
+        object-fit: contain;
+        border-radius: var(--kornte-ui-radius-sm);
+    }
+
+    > span, > div, > t {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        flex: 1 1 auto;
+    }
+}
+
+/* Never force fixed row heights on ButtonBox "More" overflow smart buttons */
+.o_web_client .o_dropdown_more.o-dropdown--menu,
+.o_web_client .o-form-buttonbox.o-dropdown--menu {
+    padding: 0.25rem !important;
+    min-width: 13.5rem;
+    max-width: 20rem;
+
+    .o-dropdown-item {
+        height: auto !important;
+        min-height: 2.125rem !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+    }
+}
+
+.o_web_client .o_control_panel .dropdown-menu .dropdown-item:hover,
+.o_web_client .o_control_panel .dropdown-menu .dropdown-item:focus,
+.o_web_client .o_form_view .dropdown-menu .dropdown-item:hover,
+.o_web_client .o_form_view .dropdown-menu .dropdown-item:focus,
+.o_web_client .o-mail-Chatter .dropdown-menu .dropdown-item:hover,
+.o_web_client .o-mail-Chatter .dropdown-menu .dropdown-item:focus,
+.o_web_client .o_control_panel .o-dropdown--menu .o-dropdown-item:hover,
+.o_web_client .o_control_panel .o-dropdown--menu .o-dropdown-item:focus-visible,
+.o_web_client .o_form_view .o-dropdown--menu .o-dropdown-item:hover,
+.o_web_client .o_form_view .o-dropdown--menu .o-dropdown-item:focus-visible,
+.o_web_client .o-mail-Chatter .o-dropdown--menu .o-dropdown-item:hover,
+.o_web_client .o-mail-Chatter .o-dropdown--menu .o-dropdown-item:focus-visible,
+.o_web_client .o_main_navbar .dropdown-menu .dropdown-item:hover,
+.o_web_client .o_main_navbar .dropdown-menu .dropdown-item:focus,
+.o_web_client .o_main_navbar .o-dropdown--menu .o-dropdown-item:hover,
+.o_web_client .o_main_navbar .o-dropdown--menu .o-dropdown-item:focus-visible,
+.o_web_client .o_navbar_apps_menu .dropdown-menu .o_app:hover,
+.o_web_client .o_navbar_apps_menu .dropdown-menu .o_app:focus,
+.o_web_client .o_navbar_apps_menu .o-dropdown--menu .o_app:hover,
+.o_web_client .o_navbar_apps_menu .o-dropdown--menu .o_app:focus {
+    background-color: var(--kornte-ui-surface-subtle);
+    color: var(--kornte-ui-accent);
+}
+
+/* Application dropdown section headers and dividers */
+.o_web_client .o_main_navbar .dropdown-header,
+.o_web_client .o_navbar_apps_menu .dropdown-header {
+    font-size: var(--kornte-ui-font-size-xs);
+    font-weight: var(--kornte-ui-font-weight-bold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--kornte-ui-text-muted);
+    padding: 0.35rem 0.625rem 0.2rem;
+}
+
+.o_web_client .o_main_navbar .dropdown-divider,
+.o_web_client .o_navbar_apps_menu .dropdown-divider {
+    margin: 0.25rem 0;
+    border-color: var(--kornte-ui-border-subtle);
+}
+
+/* Mobile App Switcher Sidebar standardisation */
+.o_web_client .o_app_menu_sidebar {
+    .o_sidebar_topbar {
+        min-height: 2.75rem;
+        padding-inline: 0.75rem;
+        border-bottom: var(--kornte-ui-border-width) solid var(--kornte-ui-border);
+
+        .btn-primary {
+            font-size: var(--kornte-ui-font-size-sm);
+            padding: 0.25rem 0.75rem;
+            min-height: 2rem;
+        }
+
+        .o_sidebar_close {
+            font-size: 1.25rem;
+        }
+    }
+
+    .o_burger_menu_content {
+        padding: 0.5rem;
+
+        .o_app {
+            padding: 0.35rem 0.75rem !important;
+            min-height: 2.5rem;
+            font-size: var(--kornte-ui-font-size-sm);
+            font-weight: var(--kornte-ui-font-weight-medium) !important;
+            border-radius: var(--kornte-ui-radius-sm);
+
+            .o_app_icon, img {
+                width: 1.75rem !important;
+                height: 1.75rem !important;
+                flex-shrink: 0;
+            }
+        }
+    }
+}
+
+@media (max-width: 767.98px) {
+    .o_web_client .o_notebook .o_notebook_headers {
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        scrollbar-width: thin;
+    }
+
+    .o_web_client .o_notebook .o_notebook_headers .nav-tabs {
+        flex-wrap: nowrap;
+        width: max-content;
+        min-width: 100%;
+    }
+
+    .o_web_client .o_notebook .o_notebook_content {
+        padding-top: var(--kornte-ui-space-3);
+    }
+}

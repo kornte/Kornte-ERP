@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- ── Systray Icon + Dropdown ──────────────────────────────────── -->
+    <t t-name="kornte_engine.LockScreen">
+        <div class="o_screen_lock_systray" t-if="state.enabled">
+
+            <!-- Dropdown with lock/change options -->
+            <Dropdown position="'bottom-end'" t-if="!state.locked">
+                <button class="o-dropdown--narrow btn btn-link">
+                    <i class="fa fa-lock" role="img" aria-label="Kornte Screen Lock" title="Kornte Screen Lock"/>
+                </button>
+                <t t-set-slot="content">
+                    <DropdownItem onSelected.bind="onLockClick">
+                        <i class="fa fa-lock me-2"/>Lock Screen
+                    </DropdownItem>
+                    <DropdownItem onSelected.bind="onChangePinClick">
+                        <i class="fa fa-key me-2"/>Change PIN
+                    </DropdownItem>
+                </t>
+            </Dropdown>
+
+            <!-- ── SET PIN Modal ─────────────────────────────────────── -->
+            <div t-if="state.mode === 'set_pin'" class="lock-modal-backdrop">
+                <div class="lock-modal-card">
+                    <div class="lock-modal-header">
+                        <i class="fa fa-lock fa-2x text-primary"/>
+                        <h5>Set Your PIN</h5>
+                    </div>
+
+                    <div class="lock-modal-body">
+                        <label>New PIN</label>
+                        <div class="pin-digits pin-group-new">
+                            <t t-foreach="[0,1,2,3]" t-as="i" t-key="i">
+                                <input type="password" maxlength="1" inputmode="numeric"
+                                       class="pin-digit-input"
+                                       t-att-data-index="i"
+                                       t-att-value="pinDigits['d'+i]"
+                                       t-on-input="(ev) => this.onDigitInput(ev, this.pinDigits, i, 'new')"
+                                       t-on-keydown="(ev) => this.onDigitKeydown(ev, this.pinDigits, i, 'new')"/>
+                            </t>
+                        </div>
+
+                        <label class="mt-3">Confirm PIN</label>
+                        <div class="pin-digits pin-group-confirm">
+                            <t t-foreach="[0,1,2,3]" t-as="i" t-key="i">
+                                <input type="password" maxlength="1" inputmode="numeric"
+                                       class="pin-digit-input"
+                                       t-att-data-index="i"
+                                       t-att-value="confirmDigits['d'+i]"
+                                       t-on-input="(ev) => this.onDigitInput(ev, this.confirmDigits, i, 'confirm')"
+                                       t-on-keydown="(ev) => this.onDigitKeydown(ev, this.confirmDigits, i, 'confirm')"/>
+                            </t>
+                        </div>
+
+                        <div t-if="state.error" class="lock-error mt-2">
+                            <t t-esc="state.error"/>
+                        </div>
+                    </div>
+
+                    <div class="lock-modal-footer">
+                        <button class="btn btn-secondary" t-on-click="onSetPinCancel">Cancel</button>
+                        <button class="btn btn-primary" t-on-click="onSetPinSubmit">Set PIN</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── CHANGE PIN Modal ──────────────────────────────────── -->
+            <div t-if="state.mode === 'change_pin'" class="lock-modal-backdrop">
+                <div class="lock-modal-card">
+                    <div class="lock-modal-header">
+                        <i class="fa fa-key fa-2x text-warning"/>
+                        <h5 style="color:#6b7280;">Change PIN</h5>
+                    </div>
+
+                    <div class="lock-modal-body">
+                        <label>Current PIN</label>
+                        <div class="pin-digits pin-group-old">
+                            <t t-foreach="[0,1,2,3]" t-as="i" t-key="i">
+                                <input type="password" maxlength="1" inputmode="numeric"
+                                       class="pin-digit-input"
+                                       t-att-data-index="i"
+                                       t-att-value="oldPinDigits['d'+i]"
+                                       t-on-input="(ev) => this.onDigitInput(ev, this.oldPinDigits, i, 'old')"
+                                       t-on-keydown="(ev) => this.onDigitKeydown(ev, this.oldPinDigits, i, 'old')"/>
+                            </t>
+                        </div>
+
+                        <label class="mt-3">New PIN</label>
+                        <div class="pin-digits pin-group-new">
+                            <t t-foreach="[0,1,2,3]" t-as="i" t-key="i">
+                                <input type="password" maxlength="1" inputmode="numeric"
+                                       class="pin-digit-input"
+                                       t-att-data-index="i"
+                                       t-att-value="pinDigits['d'+i]"
+                                       t-on-input="(ev) => this.onDigitInput(ev, this.pinDigits, i, 'new')"
+                                       t-on-keydown="(ev) => this.onDigitKeydown(ev, this.pinDigits, i, 'new')"/>
+                            </t>
+                        </div>
+
+                        <label class="mt-3">Confirm New PIN</label>
+                        <div class="pin-digits pin-group-confirm">
+                            <t t-foreach="[0,1,2,3]" t-as="i" t-key="i">
+                                <input type="password" maxlength="1" inputmode="numeric"
+                                       class="pin-digit-input"
+                                       t-att-data-index="i"
+                                       t-att-value="confirmDigits['d'+i]"
+                                       t-on-input="(ev) => this.onDigitInput(ev, this.confirmDigits, i, 'confirm')"
+                                       t-on-keydown="(ev) => this.onDigitKeydown(ev, this.confirmDigits, i, 'confirm')"/>
+                            </t>
+                        </div>
+
+                        <div t-if="state.error" class="lock-error mt-2">
+                            <t t-esc="state.error"/>
+                        </div>
+                    </div>
+
+                    <div class="lock-modal-footer">
+                        <button class="btn btn-secondary" t-on-click="onChangePinCancel">Cancel</button>
+                        <button class="btn btn-primary" t-on-click="onChangePinSubmit">Change PIN</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── LOCK OVERLAY (fullscreen) ─────────────────────────── -->
+            <div t-if="state.locked" class="lock-overlay" t-ref="overlay">
+                <div t-att-class="'lock-overlay-card' + (state.shake ? ' lock-shake' : '')">
+                    <i class="fa fa-lock fa-3x text-white mb-3"/>
+                    <h4 class="text-white mb-4" style="color:white;">Kornte ERP Locked</h4>
+
+                    <div class="pin-digits pin-group-unlock">
+                        <t t-foreach="[0,1,2,3]" t-as="i" t-key="i">
+                            <input type="password" maxlength="1" inputmode="numeric"
+                                   class="pin-digit-input pin-digit-unlock"
+                                   t-att-data-index="i"
+                                   t-att-value="pinDigits['d'+i]"
+                                   t-on-input="(ev) => this.onDigitInput(ev, this.pinDigits, i, 'unlock')"
+                                   t-on-keydown="(ev) => this.onDigitKeydown(ev, this.pinDigits, i, 'unlock')"/>
+                        </t>
+                    </div>
+
+                    <div t-if="state.error" class="lock-error mt-3">
+                        <t t-esc="state.error"/>
+                    </div>
+
+                    <p class="text-white-50 mt-3 mb-0" style="font-size: 13px;color:white;">Enter your 4-digit PIN to unlock</p>
+                </div>
+            </div>
+
+        </div>
+    </t>
+
+</templates>

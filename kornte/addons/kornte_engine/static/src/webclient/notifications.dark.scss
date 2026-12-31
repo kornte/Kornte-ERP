@@ -1,0 +1,256 @@
+// Dark theme support for the native inbox dropdown, notification toasts, and chat windows.
+// These components are partly styled by Mail/Web with fixed Bootstrap utilities, so
+// explicitly pin their surfaces and text to the suite's dark palette.
+
+.o-mail-MessagingMenu,
+.o-mail-MessagingMenu-list {
+    --mail-MessagingMenu-bg: #1e293b;
+    --mail-MessagingMenu-listBorderColor: rgba(148, 163, 184, 0.24);
+    color: #e2e8f0;
+    background-color: #1e293b;
+}
+
+.o_popover:has(.o-mail-MessagingMenu) {
+    --popover-bg: #1e293b;
+    --popover-border-color: #475569;
+    --bs-popover-bg: #1e293b;
+    --bs-popover-border-color: #475569;
+    color: #e2e8f0;
+}
+
+.o-mail-MessagingMenu-header,
+.o-mail-MessagingMenu-navbar {
+    color: #e2e8f0;
+    background: #172338;
+    border-color: #334155 !important;
+}
+
+.o-mail-MessagingMenu .o-mail-NotificationItem,
+.o-mail-MessagingMenu .o-mail-NotificationItem-name,
+.o-mail-MessagingMenu .o-mail-NotificationItem-text,
+.o-mail-MessagingMenu .o-mail-NotificationItem-line {
+    color: #e2e8f0;
+}
+
+.o-mail-MessagingMenu .o-mail-NotificationItem-date,
+.o-mail-MessagingMenu .text-muted,
+.o-mail-MessagingMenu .text-600,
+.o-mail-MessagingMenu .text-700,
+.o-mail-MessagingMenu .o-mail-MessagingMenu-empty {
+    color: #a8b5c8 !important;
+}
+
+.o-mail-MessagingMenu .o-mail-NotificationItem:hover,
+.o-mail-MessagingMenu .o-mail-NotificationItem:focus-visible,
+.o-mail-MessagingMenu .o-mail-MessagingMenu-headerFilter:hover {
+    background-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+.o-mail-MessagingMenu .o-mail-MessagingMenu-headerFilter.o-active,
+.o-mail-MessagingMenu .o-mail-MessagingMenu-tab.active {
+    color: #f8fafc !important;
+}
+
+.o-mail-MessagingMenu .o-mail-MessagingMenu-tabIcon {
+    color: #cbd5e1;
+}
+
+.o-mail-MessagingMenu .o-mail-MessagingMenu-tab:hover .o-mail-MessagingMenu-tabIcon {
+    background: #334155;
+}
+
+// Keep every layer of the inbox dropdown on the same dark palette, including
+// its item rows, avatars/counters, empty/loading states, and action controls.
+.o_popover:has(.o-mail-MessagingMenu) .o_popover_container,
+.o-mail-MessagingMenu .o-mail-MessagingMenu-list,
+.o-mail-MessagingMenu .o-mail-MessagingMenu-content {
+    color: #e2e8f0;
+    background-color: #1e293b;
+}
+
+.o-mail-MessagingMenu .o-mail-NotificationItem {
+    border-color: rgba(148, 163, 184, 0.18);
+}
+
+.o-mail-MessagingMenu :where(button, a, .btn) {
+    color: #cbd5e1;
+}
+
+.o-mail-MessagingMenu :where(button, a, .btn):hover,
+.o-mail-MessagingMenu :where(button, a, .btn):focus-visible {
+    color: #f8fafc;
+    background-color: #334155;
+}
+
+.o-mail-MessagingMenu :where(button, a, .btn):focus-visible {
+    outline: 2px solid #5eead4;
+    outline-offset: 1px;
+}
+
+.o-mail-MessagingMenu :where(.o-mail-NotificationItem-unread, .o-mail-NotificationItem.o-unread) {
+    background-color: rgba(94, 234, 212, 0.08);
+}
+
+.o-mail-MessagingMenu :where(.badge, .o-mail-NotificationItem-counter) {
+    color: #d1fae5;
+    background-color: #115e59;
+}
+
+.o-mail-MessagingMenu :where(.o-mail-NotificationItem-preview, .o-mail-NotificationItem-subtitle) {
+    color: #a8b5c8;
+}
+
+.o-mail-MessagingMenu :where(.o-mail-MessagingMenu-empty, .o-mail-MessagingMenu-loading) {
+    color: #a8b5c8;
+}
+
+.o-mail-MessagingMenu :where(hr, .dropdown-divider) {
+    border-color: rgba(148, 163, 184, 0.2);
+}
+
+.o_notification_manager .o_notification {
+    color: #e2e8f0;
+    background: #1e293b;
+    border: 1px solid #475569;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+}
+
+.o_notification_manager .o_notification .o_notification_title,
+.o_notification_manager .o_notification .o_notification_content,
+.o_notification_manager .o_notification .o_notification_body {
+    color: #e2e8f0;
+}
+
+.o_notification_manager .o_notification .btn-close {
+    filter: invert(1) grayscale(1);
+}
+
+// The in-app chat window used by Discuss and livechat operator sessions.
+.o-mail-ChatWindow {
+    color: #e2e8f0;
+    background: #1e293b;
+    border-color: #475569;
+
+    .o-mail-ChatWindow-header,
+    .o-mail-ChatWindow-footer,
+    .o-mail-Composer {
+        color: #e2e8f0;
+        background: #172338;
+        border-color: #334155;
+    }
+
+    .o-mail-Thread,
+    .o-mail-Message,
+    .o-mail-Message-bubble {
+        color: #e2e8f0;
+    }
+
+    .o-mail-Composer-input,
+    textarea,
+    input:not([type="checkbox"]):not([type="radio"]) {
+        color: #e2e8f0;
+        background: #0f172a;
+        border-color: #475569;
+    }
+
+    .o-mail-Composer-input::placeholder,
+    textarea::placeholder,
+    input::placeholder {
+        color: #94a3b8;
+    }
+}
+
+// Chatbot/AI Workspace panel controls and generated output.
+.o_enterprise_ai_workspace {
+    .o_enterprise_ai_panel { color-scheme: dark; }
+
+    .o_enterprise_ai_profile,
+    .o_enterprise_ai_prompts,
+    main {
+        color: var(--we-text);
+        background-color: var(--we-surface);
+    }
+
+    .o_enterprise_ai_prompt {
+        color: var(--we-text);
+        border-radius: 6px;
+    }
+
+    .o_enterprise_ai_prompt:hover,
+    .o_enterprise_ai_prompt.is-active {
+        color: var(--we-text);
+        background-color: var(--we-hover);
+    }
+
+    .o_enterprise_ai_profile_select,
+    .o_enterprise_ai_instruction,
+    .o_enterprise_ai_result {
+        color-scheme: dark;
+        color: var(--we-text);
+        background-color: var(--we-surface-2);
+        border-color: var(--we-border);
+        caret-color: #5eead4;
+    }
+
+    .o_enterprise_ai_result { white-space: pre-wrap; }
+    .o_enterprise_ai_result::placeholder,
+    .o_enterprise_ai_instruction::placeholder { color: var(--we-muted); }
+    .o_enterprise_ai_result:focus,
+    .o_enterprise_ai_instruction:focus,
+    .o_enterprise_ai_profile_select:focus {
+        color: var(--we-text);
+        background-color: var(--we-surface-2);
+        border-color: #5eead4;
+        box-shadow: 0 0 0 0.15rem rgba(94, 234, 212, 0.16);
+    }
+
+    .o_enterprise_ai_notice,
+    .o_enterprise_ai_profile_description { color: var(--we-muted); }
+
+    .o_enterprise_ai_close { color: var(--we-text); }
+
+    // Preserve clear contrast for every interactive state in the assistant.
+    .o_enterprise_ai_panel,
+    .o_enterprise_ai_panel :where(label, strong, span, p, small, i) {
+        color: var(--we-text);
+    }
+
+    .o_enterprise_ai_panel :where(small, .o_enterprise_ai_notice, .o_enterprise_ai_profile_description),
+    .o_enterprise_ai_panel > header span,
+    .o_enterprise_ai_panel > footer {
+        color: var(--we-muted);
+    }
+
+    .o_enterprise_ai_panel :where(button, select, textarea, input) {
+        color-scheme: dark;
+    }
+
+    .o_enterprise_ai_panel .btn-primary {
+        color: #071b1b;
+        background: #5eead4;
+        border-color: #5eead4;
+    }
+
+    .o_enterprise_ai_panel .btn-primary:hover,
+    .o_enterprise_ai_panel .btn-primary:focus-visible {
+        color: #071b1b;
+        background: #99f6e4;
+        border-color: #99f6e4;
+    }
+
+    .o_enterprise_ai_panel :where(button, select, textarea):focus-visible {
+        outline: 2px solid #5eead4;
+        outline-offset: 2px;
+    }
+
+    .o_enterprise_ai_panel :where(button, select, textarea):disabled {
+        color: #94a3b8;
+        opacity: 0.65;
+    }
+
+    .o_enterprise_ai_prompts,
+    .o_enterprise_ai_panel main {
+        scrollbar-color: #475569 #172033;
+    }
+}

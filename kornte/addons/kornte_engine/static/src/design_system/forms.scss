@@ -1,0 +1,374 @@
+/* Kornte Pro shared form and control presentation. Scoped to the ERP web client. */
+.o_web_client .o_form_view {
+    color: var(--kornte-ui-text);
+    font-family: var(--kornte-ui-font-family);
+}
+
+.o_web_client .o_form_view .o_form_sheet_bg {
+    width: 100%;
+    max-width: 100%;
+}
+
+.o_web_client .o_form_view .o_form_sheet {
+    width: 100%;
+    max-width: 100%;
+    border-color: var(--kornte-ui-border);
+    background-color: var(--kornte-ui-surface);
+}
+
+.o_web_client .o_form_view .o_inner_group {
+    row-gap: var(--kornte-ui-space-2);
+    column-gap: var(--kornte-ui-space-4);
+    align-items: center;
+}
+
+/* System-wide layout standard: section headings, horizontal separators, and
+   embedded table labels always render horizontally ABOVE their content, and
+   embedded data tables (x2many list/kanban & HTML tables) span full width. */
+.o_web_client .o_form_view .o_group.row > .o_horizontal_separator,
+.o_web_client .o_form_view .o_group.row > div:has(> .o_horizontal_separator),
+.o_web_client .o_form_view .o_group.row > .kornte_form_section--fullwidth,
+.o_web_client .o_form_view .o_group.row > .kornte_form_section:not(.o_keep_compact_col):has(.o_field_x2many_list),
+.o_web_client .o_form_view .o_group.row > .kornte_form_section:not(.o_keep_compact_col):has(.o_field_x2many_kanban),
+.o_web_client .o_form_view .o_group.row > .o_inner_group:not(.o_keep_compact_col):has(.o_field_x2many_list),
+.o_web_client .o_form_view .o_group.row > .o_inner_group:not(.o_keep_compact_col):has(.o_field_x2many_kanban) {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.o_web_client .o_form_view .o_inner_group > div:has(> .o_horizontal_separator),
+.o_web_client .o_form_view .o_inner_group > .o_horizontal_separator,
+.o_web_client .o_form_view .o_inner_group > .o_cell:has(> .o_horizontal_separator) {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    align-self: start !important;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--kornte-ui-border-subtle);
+    margin-bottom: 0.35rem;
+}
+
+.o_web_client .o_form_view .o_inner_group > .o_cell.o_wrap_label:has(
+    + .o_wrap_input > .o_field_x2many:not(.o_field_many2many_tags):not(.o_field_many2many_checkboxes):not(.o_field_many2many_avatar_user):not(.o_field_many2many_tags_avatar)
+),
+.o_web_client .o_form_view .o_inner_group > .o_cell.o_wrap_label:has(+ .o_wrap_input > .o_field_html),
+.o_web_client .o_form_view .o_inner_group > .o_cell.o_wrap_label:has(+ .o_wrap_input > .o_field_text),
+.o_web_client .o_form_view .o_inner_group > .o_cell.o_wrap_label:has(+ .o_wrap_input > table) {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-top: var(--kornte-ui-space-3);
+    padding-bottom: var(--kornte-ui-space-2);
+    border-bottom: var(--kornte-ui-border-width) solid var(--kornte-ui-border-subtle);
+    color: var(--kornte-ui-text);
+    font-weight: var(--kornte-ui-font-weight-bold);
+}
+
+.o_web_client .o_form_view .o_inner_group > .o_cell.o_wrap_input:has(
+    > .o_field_x2many:not(.o_field_many2many_tags):not(.o_field_many2many_checkboxes):not(.o_field_many2many_avatar_user):not(.o_field_many2many_tags_avatar)
+),
+.o_web_client .o_form_view .o_inner_group > .o_cell.o_cell_custom:has(
+    > .o_field_x2many:not(.o_field_many2many_tags):not(.o_field_many2many_checkboxes):not(.o_field_many2many_avatar_user):not(.o_field_many2many_tags_avatar)
+),
+.o_web_client .o_form_view .o_inner_group > .o_cell.o_wrap_input:has(> .o_field_html),
+.o_web_client .o_form_view .o_inner_group > .o_cell.o_wrap_input:has(> .o_field_text),
+.o_web_client .o_form_view .o_inner_group > .o_cell:has(> table) {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+    display: block;
+}
+
+/* Guarantee every KornteFormSection always stacks its heading strictly ABOVE its body
+   and spans full width whenever rendered inside an outer form group holding forms/tables. */
+.o_web_client .o_form_view .o_group.row > .kornte_form_section {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.o_web_client .o_form_view .kornte_form_section__body > .o_inner_group.col-lg-6,
+.o_web_client .o_form_view .kornte_form_section__body > .o_group.col-lg-6 {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+}
+
+.o_web_client .o_form_view .o_cell.o_wrap_label {
+    display: flex;
+    align-items: center;
+    color: var(--kornte-ui-text-muted);
+    font-size: var(--kornte-ui-font-size-sm);
+    font-weight: var(--kornte-ui-font-weight-semibold);
+    line-height: 1.35;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.o_web_client .o_form_view .o_cell.o_wrap_label > label,
+.o_web_client .o_form_view .o_cell.o_wrap_label > .o_form_label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0;
+}
+
+.o_web_client .o_form_view .o_cell.o_wrap_input {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.o_web_client .o_form_view .o_horizontal_separator {
+    margin-block: var(--kornte-ui-space-5) var(--kornte-ui-space-3);
+    color: var(--kornte-ui-text);
+    font-size: var(--kornte-ui-font-size-sm);
+    font-weight: var(--kornte-ui-font-weight-bold);
+    letter-spacing: 0.015em;
+    text-transform: none;
+}
+
+/* A section is a calm heading and a full-width body, not a card per field. */
+.o_web_client .o_form_view .kornte_form_section {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin-block: var(--kornte-ui-section-gap);
+}
+
+.o_web_client .o_form_view .kornte_form_section:first-child,
+.o_web_client .o_form_view .kornte_form_section:first-of-type {
+    margin-block-start: 0;
+}
+
+.o_web_client .o_form_view .kornte_form_section__heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--kornte-ui-space-3);
+    width: 100%;
+    min-width: 0;
+    margin: 0 0 var(--kornte-ui-space-4);
+    padding: 0 0 var(--kornte-ui-space-3);
+    border-bottom: var(--kornte-ui-border-width) solid var(--kornte-ui-border);
+}
+
+.o_web_client .o_form_view .kornte_form_section__title-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--kornte-ui-space-3);
+    min-width: 0;
+}
+
+.o_web_client .o_form_view .kornte_form_section__icon {
+    display: inline-flex;
+    flex: 0 0 1.5rem;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    min-height: 1.5rem;
+    margin-top: 0.05rem;
+    border-radius: var(--kornte-ui-radius-sm);
+    color: var(--kornte-ui-accent);
+    font-size: var(--kornte-ui-icon-size-md);
+}
+
+.o_web_client .o_form_view .kornte_form_section__title-copy {
+    min-width: 0;
+}
+
+.o_web_client .o_form_view .kornte_form_section__title {
+    margin: 0;
+    color: var(--kornte-ui-text);
+    font-size: var(--kornte-ui-font-size-lg);
+    font-weight: var(--kornte-ui-font-weight-bold);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.o_web_client .o_form_view .kornte_form_section__description {
+    margin: var(--kornte-ui-space-1) 0 0;
+    color: var(--kornte-ui-text-muted);
+    font-size: var(--kornte-ui-font-size-sm);
+    line-height: var(--kornte-ui-line-height);
+}
+
+.o_web_client .o_form_view .kornte_form_section__toggle {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    min-height: 2rem;
+    padding: var(--kornte-ui-space-1);
+    border: var(--kornte-ui-border-width) solid transparent;
+    border-radius: var(--kornte-ui-radius-sm);
+    background: transparent;
+    color: var(--kornte-ui-text-muted);
+    cursor: pointer;
+}
+
+.o_web_client .o_form_view .kornte_form_section__toggle:hover {
+    border-color: var(--kornte-ui-border);
+    background-color: var(--kornte-ui-surface-subtle);
+    color: var(--kornte-ui-text);
+}
+
+.o_web_client .o_form_view .kornte_form_section__toggle:focus-visible {
+    outline: var(--kornte-ui-focus-width) solid var(--kornte-ui-accent);
+    outline-offset: 2px;
+}
+
+.o_web_client .o_form_view .kornte_form_section__body {
+    display: block;
+    min-width: 0;
+}
+
+.o_web_client .o_form_view .kornte_form_section.is-collapsed .kornte_form_section__body {
+    display: none;
+}
+
+.o_web_client .o_form_view .kornte_form_section__body > .o_inner_group,
+.o_web_client .o_form_view .kornte_form_section__body > .o_group {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Input widget chrome is owned by the native ERP or the widget itself. */
+.o_web_client .o_form_view .o_field_widget .btn,
+.o_web_client .o_form_view .o_field_widget .o_dropdown_button {
+    border-radius: var(--kornte-ui-radius-sm);
+}
+
+.o_web_client .o_form_view .o_form_label_help,
+.o_web_client .o_form_view .o_form_label_help + span {
+    color: var(--kornte-ui-text-muted);
+}
+
+.o_web_client .o_form_view .o_form_status_indicator_buttons,
+.o_web_client .o_form_view .o_form_statusbar_buttons {
+    gap: var(--kornte-ui-space-2);
+}
+
+@media (max-width: 767.98px) {
+    .o_web_client .o_form_view .kornte_form_section {
+        margin-block: var(--kornte-ui-space-5);
+    }
+
+    .o_web_client .o_form_view .kornte_form_section__heading {
+        gap: var(--kornte-ui-space-2);
+        margin-bottom: var(--kornte-ui-space-3);
+    }
+
+    .o_web_client .o_form_view .kornte_form_section__title {
+        font-size: 1rem;
+    }
+}
+
+/* User Access Rights and ACL Two-Column Composition */
+.o_web_client .o_form_view .o_field_res_user_group_ids,
+.o_web_client .o_form_view .tab-pane[name="access_rights"] {
+    @media (min-width: 992px) {
+        .o_group.row {
+            display: block !important;
+            column-count: 2 !important;
+            column-gap: 2rem !important;
+            margin-inline: 0 !important;
+
+            > .o_inner_group {
+                display: grid !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                width: 100% !important;
+                margin-bottom: 1.5rem !important;
+            }
+        }
+    }
+
+    @media (max-width: 991.98px) {
+        .o_group.row {
+            display: block !important;
+            column-count: 1 !important;
+            margin-inline: 0 !important;
+
+            > .o_inner_group {
+                display: grid !important;
+                width: 100% !important;
+                margin-bottom: 1.25rem !important;
+            }
+        }
+    }
+
+    .o_inner_group {
+        display: grid !important;
+        grid-template-columns: minmax(180px, 220px) minmax(0, 1fr) !important;
+        column-gap: 1.25rem !important;
+        row-gap: 0.5rem !important;
+        align-items: center !important;
+
+        @media (max-width: 575.98px) {
+            grid-template-columns: 1fr !important;
+            row-gap: 0.25rem !important;
+        }
+
+        > .g-col-sm-2,
+        > .o_horizontal_separator {
+            grid-column: 1 / -1 !important;
+            width: 100% !important;
+            margin-top: 0.5rem !important;
+            margin-bottom: 0.5rem !important;
+            padding-bottom: 0.35rem !important;
+            border-bottom: var(--kornte-ui-border-width) solid var(--kornte-ui-border) !important;
+            font-size: var(--kornte-ui-font-size-sm) !important;
+            font-weight: var(--kornte-ui-font-weight-bold) !important;
+            letter-spacing: 0.02em !important;
+            color: var(--kornte-ui-text) !important;
+        }
+
+        > .o_cell.o_wrap_label,
+        > .g-col-sm-1.o_wrap_label {
+            grid-column: 1 !important;
+            display: flex !important;
+            align-items: center !important;
+            min-height: 2.25rem !important;
+
+            @media (max-width: 575.98px) {
+                grid-column: 1 / -1 !important;
+                min-height: auto !important;
+            }
+
+            label,
+            .o_form_label {
+                font-size: var(--kornte-ui-font-size-sm) !important;
+                font-weight: var(--kornte-ui-font-weight-medium) !important;
+                color: var(--kornte-ui-text) !important;
+                margin-bottom: 0 !important;
+            }
+        }
+
+        > .o_cell.o_wrap_input,
+        > .g-col-sm-1.o_wrap_input {
+            grid-column: 2 !important;
+            display: flex !important;
+            align-items: center !important;
+            min-height: 2.25rem !important;
+            width: 100% !important;
+
+            @media (max-width: 575.98px) {
+                grid-column: 1 / -1 !important;
+                min-height: auto !important;
+                margin-bottom: 0.5rem !important;
+            }
+
+            .o_field_res_user_group_ids_privilege {
+                width: 100% !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 0.5rem !important;
+            }
+
+        }
+    }
+}

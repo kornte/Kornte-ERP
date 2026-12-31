@@ -1,0 +1,35 @@
+/* Website debranding safety rules */
+.o_brand_promotion,
+.o_website_brand_promotion,
+[class*="o_brand_promotion"] {
+    display: none !important;
+}
+
+/*
+ * Frontend administration bar isolation.
+ * The backend-to-frontend website navbar must not consume space during normal
+ * website or Partner Workspace browsing.  It is restored only while the
+ * website editor is explicitly active.
+ */
+html:not(.o_we_editor_active) .o_frontend_to_backend_navbar,
+html:not(.o_we_editor_active) nav.o_frontend_to_backend_navbar,
+html:not(.o_we_editor_active) .o_website_navbar_container > .o_main_navbar,
+html:not(.o_we_editor_active) body:not(.editor_enable):not(.o_is_editable) > .o_main_navbar,
+html:not(.o_we_editor_active) body:not(.editor_enable):not(.o_is_editable) > header.o_main_navbar {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+html:not(.o_we_editor_active) body {
+    --o-navbar-height: 0px;
+}
+
+html:not(.o_we_editor_active) body.o_connected_user:not(.editor_enable):not(.o_is_editable) {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}

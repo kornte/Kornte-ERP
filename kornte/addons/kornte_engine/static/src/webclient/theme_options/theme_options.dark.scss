@@ -1,0 +1,51 @@
+// ============================================================================
+// Theme options — dark scheme
+//
+// Loaded only in web.assets_web_dark.  theme_options.scss paints the home screen
+// and the top bar from the `--obs-*` custom properties the appearance service
+// writes on <html> from the chosen preset.  Those presets are brand palettes
+// designed on white (a bright purple canvas); used as-is in the dark scheme the
+// home screen is the brightest surface in the product.  The brand colour stays on
+// the top bar, but the canvas and the icon tiles step down to the dark palette,
+// and the hover state of the top bar stops flashing a lighter purple.
+// ============================================================================
+
+.o_web_client .o_main_navbar {
+    // A brand-coloured bar keeps white text; make sure it is never the *light*
+    // brand value, which sits at about 3:1 contrast against white.
+    --obs-topnav-hover-bg: rgba(255, 255, 255, 0.14);
+}
+
+// The home screen canvas: a dark gradient instead of the preset's bright colour.
+body.o_home_menu_background,
+body.o_home_menu_background:not(.o_home_menu_background_custom):not(.o_in_studio) {
+    background: var(--homeMenu-bg-color, #0d1117) !important;
+    background-image: var(--homeMenu-bg-image, none) !important;
+    background-size: cover !important;
+    background-attachment: fixed !important;
+}
+
+body.o_home_menu_background .o_home_menu {
+    background: transparent !important;
+}
+
+// Icon tiles: keep the brand gradient but calm it, so a grid of forty tiles does
+// not glow on a dark canvas.
+.o_home_menu .o_app .o_app_icon {
+    filter: saturate(0.72) brightness(0.82);
+}
+
+.o_home_menu .o_app:hover .o_app_icon {
+    filter: saturate(0.9) brightness(0.95);
+}
+
+// The app caption and the search field of the home screen.
+.o_home_menu .o_app .o_caption {
+    color: #d7dbe4;
+}
+
+.o_home_menu .o_search_input {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #e6e8ee;
+}

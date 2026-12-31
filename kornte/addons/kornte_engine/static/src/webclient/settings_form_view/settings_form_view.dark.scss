@@ -1,0 +1,97 @@
+// ============================================================================
+// Settings — dark scheme
+//
+// Loaded only in web.assets_web_dark (Kornte's dark colour scheme).  The
+// light stylesheet (`web/static/src/webclient/settings_form_view/
+// settings_form_view.scss`) reads its colours from Sass variables, which are
+// compiled once for the light palette; nothing in Community recompiles them
+// for dark.  This file is therefore the dark skin of that screen: the four
+// `--settings__*` hooks core exposes, plus the surfaces core paints from
+// literals (`.settings`, `.app_settings_block h2`, `.settingSearchHeader`,
+// `.o_setting_box`, the tab rail).
+//
+// Selectors mirror core's exactly, so the skin keeps working when the screen
+// is re-rendered; no `!important` is used except where core itself shouts.
+// ============================================================================
+
+.o_base_settings_view .o_form_renderer {
+    --settings__tab-bg: #1b1f2a;
+    --settings__tab-bg--active: #2b3345;
+    --settings__tab-color: #d7dbe4;
+    --settings__title-bg: #262b38;
+}
+
+.o_base_settings_view {
+    color-scheme: dark;
+
+    // The whole pane behind the settings, and the tab rail on its left.
+    .o_setting_container,
+    .settings {
+        background-color: #171a22;
+        color: #d7dbe4;
+    }
+
+    .settings_tab {
+        background: var(--settings__tab-bg);
+        border-color: #2b3040 !important;
+
+        .tab {
+            color: #b8becb;
+
+            &:hover,
+            &.selected {
+                color: #ffffff;
+            }
+
+            &.selected {
+                background-color: var(--settings__tab-bg--active, #2b3345);
+            }
+        }
+    }
+
+    // Section titles ("Accounting", "Sales", ...) and the search header.
+    .app_settings_block h2 {
+        background-color: var(--settings__title-bg);
+        color: #f0f2f6;
+    }
+
+    .settings .settingSearchHeader {
+        background-color: #262b38;
+        color: #d7dbe4;
+    }
+
+    .app_settings_block h3,
+    .o_setting_tip {
+        color: #a8aebc;
+    }
+
+    // One setting: core leaves the box transparent, but the applications draw
+    // cards here (`orbsettings.scss` uses var(--bs-body-bg)), so the border and
+    // the hover state need dark values too.
+    .o_setting_box {
+        color: #d7dbe4;
+
+        .o_setting_right_pane {
+            color: #b8becb;
+        }
+
+        .text-muted {
+            color: #8f96a6 !important;
+        }
+
+        &:hover {
+            border-color: #3a4152;
+        }
+    }
+
+    .o_setting_left_pane .form-check-input {
+        background-color: #2b3345;
+        border-color: #46506a;
+    }
+
+    // Highlighting of the search term stays readable on the dark title bar.
+    .highlighter {
+        background: #6b5a00;
+        color: #fff3c4;
+    }
+}

@@ -1,0 +1,400 @@
+// Kornte ERP - dark mode readability fixes
+// This file intentionally uses broad kornte selectors because many Community
+// widgets and Enterprise-hook compatibility views render plain Bootstrap
+// inputs, labels, help text and setting boxes that do not inherit dark colors.
+
+// The dark bundle (web.assets_web_dark) loads only when the colour scheme is dark, and
+// Kornte does not add .o_dark to the page. So the scope is the web client itself.
+.o_web_client,
+.o_web_client.o_dark,
+.o_web_client[data-color-scheme='dark'],
+html[data-color-scheme='dark'] .o_web_client,
+html.o_dark .o_web_client,
+body.o_dark .o_web_client,
+body[data-color-scheme='dark'] .o_web_client,
+.o_dark .o_web_client {
+    /* Aliases: the dark token file is the single source for shared UI values. */
+    --kornte-dark-surface: var(--kornte-ui-surface, #111827);
+    --kornte-dark-surface-2: var(--kornte-ui-surface-subtle, #172033);
+    --kornte-dark-surface-3: var(--kornte-ui-table-head-bg, #1f2937);
+    --kornte-dark-border: var(--kornte-ui-border, rgba(226, 232, 240, 0.22));
+    --kornte-dark-border-soft: var(--kornte-ui-border-subtle, rgba(226, 232, 240, 0.12));
+    --kornte-dark-text: var(--kornte-ui-text, #f8fafc);
+    --kornte-dark-muted: var(--kornte-ui-text-muted, rgba(248, 250, 252, 0.72));
+    --kornte-dark-placeholder: var(--kornte-ui-placeholder, rgba(248, 250, 252, 0.48));
+    --kornte-dark-disabled: var(--kornte-ui-text-disabled, rgba(248, 250, 252, 0.42));
+    --kornte-dark-focus: var(--kornte-ui-focus, rgba(72, 199, 176, 0.50));
+    --kornte-dark-focus-bg: var(--kornte-ui-focus-soft, rgba(72, 199, 176, 0.10));
+
+    color: var(--kornte-dark-text);
+
+    // Generic text that was remaining black in dark mode.
+    .o_form_view,
+    .o_form_renderer,
+    .o_list_view,
+    .o_kanban_view,
+    .o_activity_view,
+    .o_base_settings_view,
+    .modal,
+    .o_dialog,
+    .dropdown-menu,
+    .popover,
+    .card,
+    .o_setting_box,
+    .settings,
+    .app_settings_block {
+        color: var(--kornte-dark-text) !important;
+    }
+
+    label,
+    .o_form_label,
+    .form-label,
+    .o_setting_right_pane label,
+    .o_setting_box label,
+    .o_field_widget,
+    .o_field_char,
+    .o_field_text,
+    .o_field_html,
+    .o_field_monetary,
+    .o_field_integer,
+    .o_field_float,
+    .o_field_selection,
+    .o_field_many2one,
+    .o_field_many2manytags,
+    .o_required_modifier,
+    .o_readonly_modifier,
+    .text-body,
+    .text-reset {
+        color: var(--kornte-dark-text) !important;
+    }
+
+    .text-muted,
+    .form-text,
+    .o_form_label_help,
+    .o_form_label_help + span,
+    .o_setting_box .text-muted,
+    .o_setting_box .o_setting_right_pane > div,
+    .o_setting_box .content-group,
+    .o_setting_box .o_setting_left_pane,
+    .o_settings_container .text-muted,
+    .o_view_nocontent,
+    .o_view_nocontent_smiling_face,
+    small,
+    .small {
+        color: var(--kornte-dark-muted) !important;
+    }
+
+    // Ensure all text/select inputs in dark mode have matching dark background and light text.
+    // Scope -webkit-text-fill-color strictly to leaf native inputs so container chips/badges keep crisp colors.
+    :is(
+        input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
+        textarea,
+        select
+    ) {
+        background-color: var(--kornte-dark-surface-2, #172033) !important;
+        color: var(--kornte-dark-text, #f8fafc) !important;
+        -webkit-text-fill-color: var(--kornte-dark-text, #f8fafc) !important;
+        caret-color: var(--kornte-dark-text, #f8fafc) !important;
+        border-color: var(--kornte-dark-border, rgba(226, 232, 240, 0.22));
+        &::placeholder {
+            color: var(--kornte-dark-placeholder, rgba(248, 250, 252, 0.48)) !important;
+        }
+    }
+
+    :is(.o_input, .form-control, .form-select) {
+        background-color: var(--kornte-dark-surface-2, #172033) !important;
+        color: var(--kornte-dark-text, #f8fafc) !important;
+        caret-color: var(--kornte-dark-text, #f8fafc) !important;
+        border-color: var(--kornte-dark-border, rgba(226, 232, 240, 0.22));
+    }
+
+    .o_searchview {
+        .o_searchview_facet {
+            background-color: #1f2937 !important;
+            border: 1px solid rgba(226, 232, 240, 0.18) !important;
+
+            .o_searchview_facet_label {
+                color: #ffffff !important;
+                -webkit-text-fill-color: #ffffff !important;
+                i, small, span, svg {
+                    color: #ffffff !important;
+                    -webkit-text-fill-color: #ffffff !important;
+                }
+            }
+
+            .o_facet_values,
+            .o_facet_value,
+            .o_facet_values small {
+                color: #f8fafc !important;
+                -webkit-text-fill-color: #f8fafc !important;
+            }
+
+            .o_facet_remove {
+                color: #f87171 !important;
+                -webkit-text-fill-color: #f87171 !important;
+            }
+        }
+    }
+
+    .o_searchview_autocomplete .o-dropdown-item,
+    .o_searchview_autocomplete .dropdown-item {
+        &.focus,
+        &.active,
+        &:active {
+            background-color: #1e3a5f !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+
+            a, strong, em, i, span {
+                color: #ffffff !important;
+                -webkit-text-fill-color: #ffffff !important;
+            }
+        }
+    }
+
+    .o_field_monetary > div.d-inline-flex > span.o_input.position-absolute {
+        background-color: transparent !important;
+        border-color: transparent !important;
+        pointer-events: none;
+    }
+
+    // Dropdown/autocomplete/result panels.
+    .dropdown-menu,
+    .o-autocomplete--dropdown-menu,
+    .o-autocomplete--dropdown-item,
+    .ui-autocomplete,
+    .o_m2o_dropdown_option,
+    .o_dropdown_menu,
+    .o_select_menu,
+    .o_select_menu_toggler,
+    .o_popover,
+    .popover,
+    .modal-content,
+    .o_dialog .modal-content {
+        background-color: var(--kornte-dark-surface) !important;
+        color: var(--kornte-dark-text) !important;
+        border-color: var(--kornte-dark-border-soft) !important;
+    }
+
+    .dropdown-item,
+    .o-autocomplete--dropdown-item,
+    .o_select_menu_item,
+    .o_menu_item,
+    .o_m2o_dropdown_option,
+    .list-group-item {
+        color: var(--kornte-dark-text) !important;
+        background-color: transparent !important;
+    }
+
+    .dropdown-item:hover,
+    .dropdown-item:focus,
+    .o-autocomplete--dropdown-item:hover,
+    .o_select_menu_item:hover,
+    .o_menu_item:hover,
+    .list-group-item:hover {
+        background-color: var(--kornte-dark-surface-3) !important;
+        color: var(--kornte-dark-text) !important;
+    }
+
+    // Settings app cards, including Kornte branding card.
+    .o_base_settings_view,
+    .o_settings_container,
+    .settings,
+    .app_settings_block,
+    .o_setting_box,
+    .o_setting_right_pane,
+    .o_setting_left_pane,
+    .o_setting_container,
+    .o_settings_section,
+    .o_settings_tab,
+    .kornte_branding_card,
+    .kornte_branding_section {
+        background-color: transparent;
+        color: var(--kornte-dark-text) !important;
+    }
+
+    .o_setting_box,
+    .kornte_branding_card,
+    .card,
+    .o_card {
+        background-color: rgba(17, 24, 39, 0.72) !important;
+        border-color: var(--kornte-dark-border-soft) !important;
+    }
+
+    // Tables/list cells and editable list inputs.
+    .table,
+    .o_list_renderer,
+    .o_data_cell,
+    .o_field_cell,
+    .o_list_table,
+    .o_list_view .o_list_table,
+    .o_list_view .o_data_row,
+    .o_list_view .o_data_cell {
+        color: var(--kornte-dark-text) !important;
+    }
+
+    // List views keep a dark surface behind the rows, not kornte's light default.
+    .o_list_renderer,
+    .o_list_view {
+        background-color: var(--kornte-dark-surface) !important;
+    }
+
+    // The page canvas and the action area, including empty states such as "No data for analysis".
+    .o_content,
+    .o_action_manager,
+    .o_view_nocontent {
+        background-color: var(--kornte-dark-surface) !important;
+        color: var(--kornte-dark-text);
+    }
+
+    // Layout surfaces. The Classic Enterprise layout (the default) paints a light control panel
+    // and light list rows in its own stylesheet, which has no dark variant. In dark mode these
+    // take the dark tokens, so the title and list text stay readable.
+    .o_control_panel {
+        background-color: var(--kornte-dark-surface-2) !important;
+        border-bottom-color: var(--kornte-dark-border-soft) !important;
+    }
+
+    .o_list_table {
+        > thead > tr > th {
+            background-color: var(--kornte-dark-surface-3) !important;
+            color: var(--kornte-dark-muted) !important;
+            border-right-color: var(--kornte-dark-border-soft) !important;
+        }
+
+        > tbody > tr.o_data_row:nth-child(even) > td {
+            background-color: var(--kornte-dark-surface-2) !important;
+        }
+
+        td {
+            border-right-color: var(--kornte-dark-border-soft) !important;
+        }
+    }
+
+    // Appearance dialog: the layout and home-style cards and the typography preview use the body
+    // background variable, which kornte does not change in dark mode. The selected card keeps its
+    // primary border. The thumbnails stay light, because they are fixed drawings of each layout.
+    .kornte_appearance__card {
+        background-color: var(--kornte-dark-surface-2) !important;
+
+        &:not(.is-selected) {
+            border-color: var(--kornte-dark-border) !important;
+        }
+    }
+
+    .kornte_appearance__card-text {
+        color: var(--kornte-dark-muted) !important;
+    }
+
+    .kornte_appearance__preview {
+        background-color: var(--kornte-dark-surface-2) !important;
+        color: var(--kornte-dark-text) !important;
+        border-color: var(--kornte-dark-border) !important;
+    }
+
+    // Links should remain visible without forcing all links to primary blue.
+    a:not(.btn),
+    .btn-link {
+        color: #93c5fd;
+    }
+
+    // Sidebar / SearchPanel & list-group active selections in dark mode.
+    .list-group-item.active:not(.bg-primary):not(.text-bg-primary):not(.bg-dark):not(.text-bg-dark),
+    .o_search_panel .list-group-item.active {
+        background-color: rgba(45, 212, 191, 0.2) !important;
+        border-color: transparent !important;
+        box-shadow: inset 3px 0 0 #2dd4bf;
+        color: #f8fafc !important;
+        -webkit-text-fill-color: #f8fafc !important;
+
+        :is(i, span, b, small, strong, a, svg, .fa, .oi, .o_search_panel_label_title, .o_search_panel_counter):not(.badge) {
+            color: #f8fafc !important;
+            -webkit-text-fill-color: #f8fafc !important;
+        }
+    }
+}
+
+// kornte dialogs can be mounted outside .o_web_client, so patch body-level dark mode too.
+body.o_dark,
+html[data-color-scheme='dark'] body,
+body[data-color-scheme='dark'] {
+    .modal,
+    .o_dialog,
+    .modal-content,
+    .dropdown-menu,
+    .popover {
+        color: #f8fafc !important;
+    }
+
+    .modal label,
+    .modal .form-label,
+    .o_dialog label,
+    .o_dialog .form-label {
+        color: #f8fafc !important;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Kornte surfaces that are not kornte panels: home styles (launcher, directory),
+// the rail drawer, and the settings cards. They were light cards in dark mode.
+// Kornte reads Bootstrap body variables with white fallbacks, so those variables get dark
+// values here too. The dark bundle loads only in dark mode, so this changes nothing in light mode.
+// ---------------------------------------------------------------------------
+.o_web_client {
+    --bs-body-bg: var(--kornte-dark-surface-2);
+    --bs-body-color: var(--kornte-dark-text);
+    --bs-border-color: var(--kornte-dark-border);
+    --bs-secondary-bg: var(--kornte-dark-surface-3);
+    --bs-tertiary-bg: var(--kornte-dark-surface-3);
+
+    .kornte_launcher__section,
+    .kornte_launcher__app,
+    .kornte_launcher__chip,
+    .kornte_directory__app,
+    .kornte_directory__letter {
+        background: var(--kornte-dark-surface-2);
+        color: var(--kornte-dark-text);
+        border: 1px solid var(--kornte-dark-border-soft);
+        box-shadow: none;
+    }
+
+    .kornte_launcher__app:hover,
+    .kornte_launcher__chip:hover,
+    .kornte_directory__app:hover {
+        background: var(--kornte-dark-surface-3);
+    }
+
+    .kornte_launcher__heading,
+    .kornte_directory__group-label {
+        color: var(--kornte-dark-muted);
+        opacity: 1;
+    }
+
+    .kornte_rail__drawer {
+        background: var(--kornte-dark-surface-2);
+        color: var(--kornte-dark-text);
+        border-color: var(--kornte-dark-border);
+    }
+
+    .kornte_appearance__legend,
+    .kornte_appearance__caption {
+        color: var(--kornte-dark-muted);
+    }
+
+    // The namespace carries Bootstrap's text-primary (!important), and the footer key hints are light
+    // kbd elements from core. Both need a higher-specificity, opaque override.
+    .o_command_palette .o_namespace {
+        color: #cbd5e1 !important;
+    }
+
+    // The chatter splitter is a thin light line from mail. Make it a dark divider.
+    .o-chatter-splitter {
+        background-color: var(--kornte-dark-border) !important;
+    }
+
+    .o_command_palette kbd {
+        background-color: var(--kornte-dark-surface-3) !important;
+        color: var(--kornte-dark-text) !important;
+        border-color: var(--kornte-dark-border) !important;
+    }
+}

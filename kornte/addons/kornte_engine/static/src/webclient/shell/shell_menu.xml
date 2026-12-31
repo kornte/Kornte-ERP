@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="kornte_engine.ShellMenuNode">
+        <li class="kornte_shell_node" t-att-class="{'kornte_shell_node--app': props.isApp, 'kornte_shell_node--current': props.isCurrentApp}" role="none">
+            <t t-if="hasChildren">
+                <button type="button" class="kornte_shell_group"
+                        t-att-class="{'o_active': props.isCurrentApp, 'kornte_shell_group--app': props.isApp}"
+                        t-att-aria-expanded="state.open ? 'true' : 'false'"
+                        t-att-title="props.node.name"
+                        t-on-click="onGroupClick">
+                    <img t-if="props.isApp and props.node.webIconData" class="kornte_shell_icon"
+                         t-att-src="props.node.webIconData" alt=""/>
+                    <span class="kornte_shell_label" t-esc="props.node.name"/>
+                    <i class="fa kornte_shell_caret" aria-hidden="true"
+                       t-att-class="state.open ? 'fa-angle-down' : 'fa-angle-right'"/>
+                </button>
+                <ul t-if="state.open" class="kornte_shell_children list-unstyled" role="group">
+                    <t t-foreach="visibleChildren" t-as="child" t-key="child.id">
+                        <ShellMenuNode node="child" onSelect="props.onSelect"/>
+                    </t>
+                </ul>
+            </t>
+            <t t-else="">
+                <div class="kornte_shell_row">
+                    <button type="button" class="kornte_shell_link"
+                            t-att-class="{'o_active': props.isCurrentApp, 'kornte_shell_link--app': props.isApp}"
+                            t-att-title="props.node.name" t-on-click="onLeafClick">
+                        <img t-if="props.isApp and props.node.webIconData" class="kornte_shell_icon"
+                             t-att-src="props.node.webIconData" alt=""/>
+                        <span class="kornte_shell_label" t-esc="props.node.name"/>
+                    </button>
+                    <button t-if="canFavourite" type="button" class="kornte_shell_star"
+                            t-att-class="{'is-on': isFavourite}"
+                            t-att-aria-pressed="isFavourite ? 'true' : 'false'"
+                            t-att-title="favouriteLabel" t-att-aria-label="favouriteLabel"
+                            t-on-click="onFavouriteClick">
+                        <i t-att-class="isFavourite ? 'fa fa-star' : 'fa fa-star-o'" aria-hidden="true"/>
+                    </button>
+                </div>
+            </t>
+        </li>
+    </t>
+
+    <t t-name="kornte_engine.ShellSidebar">
+        <aside class="kornte_sidebar" aria-label="Applications">
+            <div class="kornte_sidebar__header">
+                <label t-if="!state.collapsed" class="kornte_sidebar__search">
+                    <i class="fa fa-search" aria-hidden="true"/>
+                    <input type="search" class="kornte_sidebar__search-input" autocomplete="off"
+                           placeholder="Search menus" aria-label="Search menus"
+                           title="Search menus. Ctrl+K opens the command palette."
+                           t-att-value="state.query"
+                           t-on-input="onSearchInput" t-on-keydown="onSearchKeydown"/>
+                </label>
+                <button type="button" class="btn btn-link kornte_sidebar__toggle"
+                        t-att-aria-expanded="state.collapsed ? 'false' : 'true'"
+                        t-att-title="state.collapsed ? 'Expand menu' : 'Collapse menu'"
+                        t-att-aria-label="state.collapsed ? 'Expand menu' : 'Collapse menu'"
+                        t-on-click="toggleCollapsed">
+                    <i class="fa" aria-hidden="true"
+                       t-att-class="state.collapsed ? 'fa-angle-double-right' : 'fa-angle-double-left'"/>
+                </button>
+            </div>
+            <div t-if="hasWorkspaceItems and !isSearching" class="kornte_workspace_nav" aria-label="Favourites and pinned records">
+                <t t-if="favourites.length">
+                    <div class="kornte_workspace_nav__title">Favourites</div>
+                    <ul class="list-unstyled m-0">
+                        <t t-foreach="favourites" t-as="fav" t-key="'fav' + fav.id">
+                            <li><button type="button" class="kornte_shell_link" t-att-title="fav.name" t-on-click="() => this.openFavourite(fav)"><span class="kornte_shell_label" t-esc="fav.name"/></button></li>
+                        </t>
+                    </ul>
+                </t>
+                <t t-if="pins.length">
+                    <div class="kornte_workspace_nav__title">Pinned</div>
+                    <ul class="list-unstyled m-0">
+                        <t t-foreach="pins" t-as="pin" t-key="'pin' + pin.model + pin.res_id">
+                            <li><button type="button" class="kornte_shell_link" t-att-title="pin.name" t-on-click="() => this.openRecord(pin)"><span class="kornte_shell_label" t-esc="pin.name"/></button></li>
+                        </t>
+                    </ul>
+                </t>
+                <t t-if="recents.length">
+                    <div class="kornte_workspace_nav__title">Recent</div>
+                    <ul class="list-unstyled m-0">
+                        <t t-foreach="recents" t-as="rec" t-key="'rec' + rec.model + rec.res_id">
+                            <li><button type="button" class="kornte_shell_link" t-att-title="rec.name" t-on-click="() => this.openRecord(rec)"><span class="kornte_shell_label" t-esc="rec.name"/></button></li>
+                        </t>
+                    </ul>
+                </t>
+            </div>
+            <ul class="kornte_sidebar__apps list-unstyled m-0">
+                <t t-if="isSearching">
+                    <t t-foreach="searchResults" t-as="hit" t-key="'hit' + hit.menu.id">
+                        <li>
+                            <button type="button" class="kornte_shell_link kornte_search_hit"
+                                    t-att-title="hit.path ? hit.path + ' › ' + hit.name : hit.name"
+                                    t-on-click="() => this.onHitClick(hit)">
+                                <span class="kornte_shell_label" t-esc="hit.name"/>
+                                <small t-if="hit.path" class="kornte_search_hit__path" t-esc="hit.path"/>
+                            </button>
+                        </li>
+                    </t>
+                    <li t-if="!searchResults.length" class="kornte_search_empty">No menu matches.</li>
+                </t>
+                <t t-else="">
+                    <t t-foreach="apps" t-as="app" t-key="app.id">
+                        <ShellMenuNode node="app" isApp="true"
+                                       isCurrentApp="app.id === currentAppId"
+                                       open="app.id === currentAppId"
+                                       onSelect="(menu, fromApp) => this.onSelect(menu, fromApp)"/>
+                    </t>
+                </t>
+            </ul>
+        </aside>
+    </t>
+
+    <t t-name="kornte_engine.PinRecordItem">
+        <DropdownItem t-if="record" class="'o_kornte_pin_record'" onSelected="() => this.onSelected()">
+            <t t-esc="label"/>
+        </DropdownItem>
+    </t>
+
+    <t t-name="kornte_engine.ShellTopMenu">
+        <nav class="kornte_topmenu" aria-label="Applications" t-ref="root"
+             t-att-class="{'kornte_topmenu--icons': state.iconMode}">
+            <ul class="kornte_topmenu__list list-unstyled m-0" t-ref="list">
+                <t t-foreach="apps" t-as="app" t-key="app.id">
+                    <li t-if="isShown(app)" class="kornte_topmenu__item" t-att-data-app-id="app.id"
+                        t-att-class="{'o_active': app.id === currentAppId}">
+                        <button type="button" class="kornte_topmenu__app" t-att-title="app.name"
+                                t-on-click="() => this.openApp(app)">
+                            <img t-if="app.webIconData" class="kornte_shell_icon" t-att-src="app.webIconData" alt=""/>
+                            <span class="kornte_shell_label" t-esc="app.name"/>
+                        </button>
+                        <button type="button" class="kornte_topmenu__caret"
+                                t-att-aria-expanded="state.openAppId === app.id ? 'true' : 'false'"
+                                t-att-aria-label="app.name + ' menu'"
+                                t-on-click="() => this.togglePanel(app)">
+                            <i class="fa fa-angle-down" aria-hidden="true"/>
+                        </button>
+                        <div t-if="state.openAppId === app.id" class="kornte_topmenu__panel" t-att-class="panelClass(app)"
+                             t-att-style="panelStyle(app)" role="menu">
+                            <div class="kornte_topmenu__panel-head">
+                                <img t-if="app.webIconData" class="kornte_shell_icon" t-att-src="app.webIconData" alt=""/>
+                                <span class="kornte_topmenu__panel-title" t-esc="app.name"/>
+                            </div>
+                            <ul class="kornte_topmenu__cols list-unstyled m-0">
+                                <t t-foreach="app.childrenTree" t-as="child" t-key="child.id">
+                                    <t t-if="hasOpenableMenu(child)">
+                                        <ShellMenuNode node="child" onSelect="(menu) => this.onSelect(menu)"/>
+                                    </t>
+                                </t>
+                            </ul>
+                        </div>
+                    </li>
+                </t>
+            </ul>
+            <div t-if="overflowApps.length" class="kornte_topmenu__item kornte_topmenu__more">
+                <button type="button" class="kornte_topmenu__app kornte_topmenu__more-btn"
+                        t-att-class="{'o_active': overflowHasCurrent}"
+                        t-att-aria-expanded="state.moreOpen ? 'true' : 'false'"
+                        t-on-click="toggleMore">
+                    <i class="fa fa-ellipsis-h" aria-hidden="true"/>
+                    <span class="kornte_shell_label">More</span>
+                    <span class="kornte_topmenu__count" t-esc="overflowApps.length"/>
+                </button>
+                <div t-if="state.moreOpen" class="kornte_topmenu__panel kornte_topmenu__panel--more kornte_topmenu__panel--end" role="menu">
+                    <div class="kornte_topmenu__more-grid">
+                        <t t-foreach="overflowApps" t-as="app" t-key="app.id">
+                            <section class="kornte_topmenu__group">
+                                <button type="button" class="kornte_topmenu__group-title" t-att-class="{'o_active': app.id === currentAppId}"
+                                        t-on-click="() => this.openApp(app)">
+                                    <img t-if="app.webIconData" class="kornte_shell_icon" t-att-src="app.webIconData" alt=""/>
+                                    <span class="kornte_shell_label" t-esc="app.name"/>
+                                </button>
+                                <ul class="list-unstyled m-0">
+                                    <t t-foreach="app.childrenTree" t-as="child" t-key="child.id">
+                                        <t t-if="hasOpenableMenu(child)">
+                                            <ShellMenuNode node="child" onSelect="(menu) => this.onSelect(menu)"/>
+                                        </t>
+                                    </t>
+                                </ul>
+                            </section>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </t>
+
+    <t t-name="kornte_engine.ShellDual">
+        <div class="kornte_dual">
+            <nav class="kornte_dual_rail" aria-label="Applications">
+                <t t-foreach="apps" t-as="app" t-key="app.id">
+                    <button type="button" class="kornte_dual_rail__app"
+                            t-att-class="{'o_active': app.id === currentAppId}"
+                            t-att-title="app.name" t-att-aria-label="app.name"
+                            t-att-aria-current="app.id === currentAppId ? 'true' : 'false'"
+                            t-on-click="() => this.openApp(app)">
+                        <img t-if="app.webIconData" class="kornte_shell_icon" t-att-src="app.webIconData" alt=""/>
+                        <span t-else="" class="kornte_dual_rail__initial" t-esc="app.name.charAt(0)"/>
+                    </button>
+                </t>
+            </nav>
+            <aside class="kornte_dual_panel" aria-label="Menus">
+                <div class="kornte_dual_panel__search">
+                    <input type="search" class="form-control form-control-sm" t-att-value="state.query"
+                           t-on-input="onSearchInput" t-on-keydown="onSearchKeydown"
+                           placeholder="Search menus" aria-label="Search menus" autocomplete="off"/>
+                </div>
+                <t t-if="isSearching">
+                    <ul class="kornte_dual_panel__menus list-unstyled m-0" role="list">
+                        <t t-foreach="searchResults" t-as="hit" t-key="'hit' + hit.menu.id">
+                            <li>
+                                <button type="button" class="kornte_shell_link kornte_search_hit"
+                                        t-att-title="hit.path ? hit.path + ' › ' + hit.name : hit.name"
+                                        t-on-click="() => this.onHitClick(hit)">
+                                    <span class="kornte_shell_label" t-esc="hit.name"/>
+                                    <small t-if="hit.path" class="kornte_search_hit__path" t-esc="hit.path"/>
+                                </button>
+                            </li>
+                        </t>
+                        <li t-if="!searchResults.length" class="kornte_search_empty">No menu matches.</li>
+                    </ul>
+                </t>
+                <t t-elif="currentApp">
+                    <ul class="kornte_dual_panel__menus list-unstyled m-0">
+                        <t t-foreach="panelChildren" t-as="child" t-key="child.id">
+                            <ShellMenuNode node="child" onSelect="(menu) => this.onSelect(menu)"/>
+                        </t>
+                    </ul>
+                </t>
+                <p t-else="" class="kornte_dual_panel__empty" t-esc="emptyText"/>
+            </aside>
+        </div>
+    </t>
+
+    <t t-name="kornte_engine.ShellFloating">
+        <div class="kornte_rail" t-att-class="{'is-open': state.open}">
+            <t t-if="state.open">
+                <div class="kornte_rail__backdrop" t-on-click="close"/>
+                <div class="kornte_rail__drawer" role="dialog" aria-label="All apps">
+                    <div class="kornte_rail__drawer-head">
+                        <span class="kornte_rail__drawer-title" t-esc="label"/>
+                        <button type="button" class="kornte_rail__close" aria-label="Close" t-on-click="close">
+                            <i class="fa fa-times" aria-hidden="true"/>
+                        </button>
+                    </div>
+                    <div class="kornte_rail__drawer-body">
+                        <t t-foreach="apps" t-as="app" t-key="app.id">
+                            <section class="kornte_rail__group" t-att-class="{'is-current': app.id === currentAppId}">
+                                <button type="button" class="kornte_rail__group-title" t-on-click="() => this.openApp(app)">
+                                    <img t-if="app.webIconData" class="kornte_shell_icon" t-att-src="app.webIconData" alt=""/>
+                                    <span class="kornte_shell_label" t-esc="app.name"/>
+                                </button>
+                                <ul class="list-unstyled m-0">
+                                    <t t-foreach="app.childrenTree" t-as="child" t-key="child.id">
+                                        <t t-if="hasOpenableMenu(child)">
+                                            <ShellMenuNode node="child" onSelect="(menu) => this.onSelect(menu)"/>
+                                        </t>
+                                    </t>
+                                </ul>
+                            </section>
+                        </t>
+                    </div>
+                </div>
+            </t>
+            <nav class="kornte_rail__bar" aria-label="Quick navigation">
+                <t t-foreach="dockApps" t-as="app" t-key="app.id">
+                    <button type="button" class="kornte_rail__item" t-att-class="{'o_active': app.id === currentAppId}"
+                            t-att-title="app.name" t-att-aria-label="app.name"
+                            t-att-aria-current="app.id === currentAppId ? 'page' : undefined"
+                            t-on-click="() => this.openApp(app)">
+                        <span class="kornte_rail__icon">
+                            <img t-if="app.webIconData" class="kornte_shell_icon" t-att-src="app.webIconData" alt=""/>
+                            <span t-else="" class="kornte_rail__initial" t-esc="app.name.charAt(0)"/>
+                        </span>
+                        <span class="kornte_rail__label" t-esc="app.name"/>
+                    </button>
+                </t>
+                <button type="button" class="kornte_rail__item kornte_rail__menu"
+                        t-att-aria-expanded="state.open ? 'true' : 'false'"
+                        t-att-title="label" t-att-aria-label="label"
+                        t-on-click="toggle">
+                    <span class="kornte_rail__icon"><i class="fa fa-th" aria-hidden="true"/></span>
+                    <span class="kornte_rail__label" t-esc="label"/>
+                </button>
+            </nav>
+        </div>
+    </t>
+
+</templates>

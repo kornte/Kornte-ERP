@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="kornte_engine.FormSection">
+        <section class="kornte_form_section"
+                 t-attf-class="{{ props.class || '' }} {{ state.collapsed ? 'is-collapsed' : '' }} {{ props.collapsible ? 'is-collapsible' : '' }}"
+                 t-att-aria-labelledby="titleId"
+                 t-att-aria-describedby="props.description ? descriptionId : undefined">
+            <header class="kornte_form_section__heading">
+                <div class="kornte_form_section__title-wrap">
+                    <span t-if="props.icon" class="kornte_form_section__icon" aria-hidden="true">
+                        <i t-attf-class="fa {{ props.icon }}"/>
+                    </span>
+                    <div class="kornte_form_section__title-copy">
+                        <h3 class="kornte_form_section__title" t-att-id="titleId" t-esc="props.title"/>
+                        <p t-if="props.description" class="kornte_form_section__description"
+                           t-att-id="descriptionId" t-esc="props.description"/>
+                    </div>
+                </div>
+                <button t-if="props.collapsible"
+                        type="button"
+                        class="kornte_form_section__toggle"
+                        t-att-aria-expanded="!state.collapsed"
+                        t-att-aria-controls="bodyId"
+                        t-att-aria-label="toggleLabel"
+                        t-on-click="toggle">
+                    <i t-attf-class="fa {{ state.collapsed ? 'fa-chevron-down' : 'fa-chevron-up' }}"
+                       aria-hidden="true"/>
+                    <span class="visually-hidden" t-esc="toggleLabel"/>
+                </button>
+            </header>
+            <div class="kornte_form_section__body"
+                 t-att-id="bodyId"
+                 t-att-aria-hidden="state.collapsed">
+                <t t-slot="default"/>
+            </div>
+        </section>
+    </t>
+</templates>

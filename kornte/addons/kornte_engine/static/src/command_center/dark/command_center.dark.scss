@@ -1,0 +1,38 @@
+// kornte_engine — the app's own dark tokens. Loaded only in web.assets_web_dark, i.e. when kornte runs
+// the dark colour scheme. The house palette lives in primary_variables.dark.scss (variable
+// level) and backend.dark.scss (color-scheme + literal fixes).
+:root {
+    --o-view-background-color: #22252f;
+    --o-main-text-color: #e8eaef;
+    --border-color: #3a3e4c;
+}
+
+// Literal light surfaces of this application, flipped for the dark page.
+.lock-modal-card {
+    background: var(--o-view-background-color);
+}
+.lock-modal-footer {
+    background: #1b1d26;
+}
+.lock-modal-header {
+    background: #1b1d26;
+}
+.kornte_thumb--home-tiles > i {
+    background: var(--o-view-background-color);
+}
+.pin-digit-input {
+    background: var(--o-view-background-color);
+}
+
+/* ==== dashboard header dark tokens (BEGIN) ==== */
+/* The Appointment header in dark mode: same navy band, the dark accents of --appt-p03/05/28/04. */
+:root {
+    --dh-accent: #956432;
+    --dh-title: #86e9aa;
+    --dh-eyebrow: #efbc80;
+    --dh-text: #d4d8de;
+    /* The secondary button of the Appointment header in dark mode: --appt-p07 on --appt-p08. */
+    --dh-secondary-bg: #2f3440;
+    --dh-secondary-text: #dbe7f5;
+}
+/* ==== dashboard header dark tokens (END) ==== */

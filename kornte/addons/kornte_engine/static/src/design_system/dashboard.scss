@@ -1,0 +1,124 @@
+/* ============================================================================
+ * Kornte Kornte Engine — Dashboard Compatibility Shim
+ * ============================================================================
+ * Canonical dashboard design tokens (`--kdash-*`), layout classes (`.kdash-*`,
+ * `.o_mm_dashboard`), and OWL 2 components live natively inside core `web`
+ * (`web/static/src/core/kornte_dashboard/`). This shim maps legacy
+ * `.kornte-dash-*` selectors onto `--kdash-*` tokens matching the authoritative
+ * Attendance Overview standard without introducing a competing theme.
+ * ============================================================================ */
+
+.kornte-dash-scope {
+    background: var(--kdash-bg, #F2F7F6);
+    color: var(--kdash-ink, #001B3D);
+    font-size: 14px;
+    padding-bottom: 48px;
+}
+
+.kornte-dash-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    min-height: 84px;
+    padding: 14px var(--kdash-gutter, 22px);
+    background: var(--kdash-hdr-bg, #142641);
+    border-left: var(--kdash-hdr-accent-width, 7px) solid var(--kdash-hdr-accent, #F5820B);
+    color: #FFFFFF;
+
+    .kornte-dash-eyebrow {
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--kdash-hdr-eyebrow, #F7A84B);
+    }
+    h1 {
+        margin: 0 0 3px;
+        color: var(--kdash-hdr-title, #4ADE80);
+        font-family: var(--kdash-font-display);
+        font-size: 1.55rem;
+        font-weight: 700;
+        line-height: 1.15;
+    }
+    p {
+        margin: 0;
+        color: var(--kdash-hdr-text, #CBD7E7);
+        font-size: 0.86rem;
+    }
+}
+
+.kornte-dash-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    background: var(--kdash-surface, #FFFFFF);
+    border-bottom: 2px solid var(--kdash-mint, #C8F1E8);
+
+    > * {
+        padding: 16px 20px;
+        border-right: 1px solid var(--kdash-divider, #E2ECE9);
+        &:last-child { border-right: 0; }
+    }
+    span { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--kdash-label, #007A65); }
+    strong { display: block; margin: 4px 0 3px; font-size: 26px; font-weight: 800; color: var(--kdash-ink, #001B3D); }
+    small { display: block; font-size: 12px; color: var(--kdash-ink-muted, #4A5F75); }
+}
+
+.kornte-dash-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 16px var(--kdash-gutter, 22px) 0;
+    padding: 12px 16px;
+    background: var(--kdash-surface, #FFFFFF);
+    border: 1px solid var(--kdash-border, #D5E8E3);
+    border-left: 4px solid var(--kdash-teal, #00B394);
+    border-radius: var(--kdash-radius, 5px);
+    box-shadow: var(--kdash-shadow-toolbar);
+
+    button {
+        padding: 6px 12px;
+        border: 1px solid var(--kdash-ink, #001B3D);
+        border-radius: var(--kdash-radius-btn, 4px);
+        background: var(--kdash-surface, #FFFFFF);
+        color: var(--kdash-ink, #001B3D);
+        font-weight: 700;
+        &:hover { background: var(--kdash-mint, #C8F1E8); border-color: var(--kdash-teal, #00B394); }
+    }
+}
+
+.kornte-dash-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--kdash-gap, 16px);
+    padding: 16px var(--kdash-gutter, 22px) 0;
+}
+
+.kornte-dash-panel {
+    background: var(--kdash-surface, #FFFFFF);
+    border: 1px solid var(--kdash-border, #D5E8E3);
+    border-radius: var(--kdash-radius, 5px);
+    box-shadow: var(--kdash-shadow-card);
+    overflow: hidden;
+
+    > header {
+        padding: 11px 14px;
+        background: var(--kdash-surface-hdr, #F8FBFA);
+        border-bottom: 1px solid var(--kdash-border, #D5E8E3);
+        font-weight: 800;
+        color: var(--kdash-ink, #001B3D);
+    }
+}
+
+.kornte-dash-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(110px, 1fr));
+    > * {
+        padding: 13px 14px;
+        border-right: 1px solid var(--kdash-row-divider);
+        border-bottom: 4px solid var(--kdash-teal, #00B394);
+        &:last-child { border-right: 0; }
+    }
+}

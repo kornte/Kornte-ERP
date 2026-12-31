@@ -1,0 +1,93 @@
+.o_web_client .o_main_navbar {
+    background-color: var(--obs-topnav-bg) !important;
+    border-bottom-color: var(--obs-topnav-border) !important;
+    color: var(--obs-topnav-color) !important;
+}
+
+.o_web_client .o_main_navbar .o_menu_toggle,
+.o_web_client .o_main_navbar .o_menu_brand,
+.o_web_client .o_main_navbar .o_menu_home_title,
+.o_web_client .o_main_navbar > ul .dropdown-toggle,
+.o_web_client .o_main_navbar .o_menu_sections > .o_nav_entry,
+.o_web_client .o_main_navbar .o_menu_sections .dropdown-toggle,
+.o_web_client .o_main_navbar .o_menu_systray .dropdown-toggle,
+.o_web_client .o_main_navbar .o_menu_systray > * > .btn,
+.o_web_client .o_main_navbar .o_menu_systray > * > a,
+.o_web_client .o_main_navbar .o_menu_systray > * > button,
+.o_web_client .o_main_navbar > .btn,
+.o_web_client .o_main_navbar > a,
+.o_web_client .o_main_navbar > :not(.dropdown-menu):not(.o-dropdown--menu) > i,
+.o_web_client .o_main_navbar > :not(.dropdown-menu):not(.o-dropdown--menu) > svg,
+.o_web_client .o_main_navbar .o_menu_systray i,
+.o_web_client .o_main_navbar .o_menu_systray svg,
+.o_web_client .o_main_navbar .o_menu_toggle i,
+.o_web_client .o_main_navbar .o_menu_toggle svg {
+    color: var(--obs-topnav-color) !important;
+}
+
+.o_web_client .o_main_navbar .o_menu_sections .dropdown-toggle:hover,
+.o_web_client .o_main_navbar .o_menu_systray .dropdown-toggle:hover,
+.o_web_client .o_main_navbar .o_menu_toggle:hover,
+.o_web_client .o_main_navbar .btn:hover,
+.o_web_client .o_main_navbar a:hover,
+.o_web_client .o_main_navbar .show > .dropdown-toggle {
+    background-color: var(--obs-topnav-hover-bg) !important;
+}
+
+body.o_home_menu_background,
+body.o_home_menu_background:not(.o_home_menu_background_custom):not(.o_in_studio) {
+    background: var(--obs-home-bg) !important;
+}
+
+body.o_home_menu_background .o_home_menu {
+    background: var(--obs-home-bg) !important;
+}
+
+body.o_home_menu_background:not(.o_in_studio) .o_main_navbar {
+    background-color: var(--obs-topnav-bg) !important;
+    border-bottom-color: var(--obs-topnav-border) !important;
+}
+
+.o_home_menu .o_app .o_app_icon {
+    background: var(--obs-icon-bg) !important;
+}
+
+.o_home_menu .o_app img.o_app_icon {
+    padding: 10px;
+}
+
+body.obs_brand_clean .o_brand_promotion,
+body.obs_brand_clean .o_sub_menu_footer,
+body.obs_brand_clean .o_enterprise_label {
+    display: none !important;
+}
+
+.o_web_client .o_main_navbar .o_menu_sections .o_nav_entry,
+.o_web_client .o_main_navbar .o_menu_sections .dropdown-toggle,
+.o_web_client .o_main_navbar .o_menu_systray .dropdown-toggle,
+.o_web_client .o_main_navbar .o_menu_toggle {
+    background-color: transparent !important;
+}
+
+.o_web_client .o_main_navbar .o_menu_sections .o_nav_entry:hover,
+.o_web_client .o_main_navbar .o_menu_sections .dropdown-toggle:hover,
+.o_web_client .o_main_navbar .o_menu_sections .dropdown-toggle.show,
+.o_web_client .o_main_navbar .o_menu_systray .dropdown-toggle:hover,
+.o_web_client .o_main_navbar .o_menu_systray .dropdown-toggle.show,
+.o_web_client .o_main_navbar .o_menu_toggle:hover {
+    background-color: var(--obs-topnav-hover-bg) !important;
+}
+
+.kornte-hidden-kornte-link {
+    display: none !important;
+}
+
+.o_web_client .o_main_navbar .kornte_fullscreen_toggle {
+    color: var(--obs-topnav-color) !important;
+    background: transparent !important;
+    line-height: 1;
+}
+
+.o_web_client .o_main_navbar .kornte_fullscreen_toggle:hover {
+    background-color: var(--obs-topnav-hover-bg) !important;
+}

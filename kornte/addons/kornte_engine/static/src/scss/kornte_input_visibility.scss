@@ -1,0 +1,272 @@
+// Opt-in only: for a custom native control that has no existing input box.
+// Do not apply this class to Kornte widgets, Bootstrap controls, or boxed components.
+.o_web_client .kornte-unboxed-input:not(:disabled):not([readonly]):not([aria-invalid="true"]):not(.is-invalid) {
+    border: 1px solid transparent;
+    border-bottom-color: currentColor;
+    border-radius: 0.2rem;
+    background: transparent;
+    transition: border-color 120ms ease, background-color 120ms ease;
+    &:hover { border-color: var(--kornte-ui-border, #aab3c1); }
+    &:focus-visible {
+        outline: 2px solid var(--kornte-ui-accent, #00B394);
+        outline-offset: 2px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .o_web_client .kornte-unboxed-input { transition: none; }
+}
+
+/* Guarantee readable input text and caret contrast across all forms, modals, lists and headers.
+ * IMPORTANT: Apply -webkit-text-fill-color ONLY to leaf native controls (input, textarea, select),
+ * NEVER to wrapper containers like .o_searchview.form-control or div.o_input — because
+ * -webkit-text-fill-color is inherited and overrides `color: #fff` on child navy badges,
+ * search filter facet icons (.o_searchview_facet_label), tags (.o_tag), and action buttons. */
+.o_web_client :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
+    textarea,
+    select
+) {
+    color: var(--kornte-ui-text, #111827) !important;
+    -webkit-text-fill-color: var(--kornte-ui-text, #111827) !important;
+    caret-color: var(--kornte-ui-text, #111827) !important;
+}
+
+.o_web_client :is(.o_input, .form-control, .form-select):not(.o_searchview):not(.o_field_many2many_tags):not(.o_field_domain) {
+    color: var(--kornte-ui-text, #111827);
+    caret-color: var(--kornte-ui-text, #111827);
+}
+
+.o_web_client .o_field_monetary > div.d-inline-flex > span.o_input.position-absolute {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+ * Search bar facets & solid navy / primary highlight contrast guarantees
+ * Fixes dark icons, labels, carets, and glyphs on top of #001B3D / #16335E.
+ * ========================================================================== */
+.o_web_client ::selection {
+    background-color: #16335E;
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
+}
+
+.o_web_client .o_searchview {
+    -webkit-text-fill-color: initial;
+
+    .o_searchview_input {
+        color: var(--kornte-ui-text, #111827) !important;
+        -webkit-text-fill-color: var(--kornte-ui-text, #111827) !important;
+        caret-color: var(--kornte-ui-text, #111827) !important;
+    }
+
+    .o_searchview_facet {
+        align-items: stretch;
+        min-height: 1.65rem;
+        line-height: 1.25;
+        border-radius: var(--kornte-ui-radius-sm, 4px);
+        overflow: hidden;
+
+        .o_searchview_facet_label {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 0.25rem;
+            min-height: 1.65rem !important;
+            min-width: 1.65rem;
+            padding: 0.15rem 0.45rem !important;
+            line-height: 1 !important;
+            border-top-right-radius: 0 !important;
+            border-bottom-right-radius: 0 !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+
+            i,
+            small,
+            span,
+            svg,
+            .fa,
+            .oi,
+            &::before,
+            &::after,
+            i::before {
+                color: #ffffff !important;
+                -webkit-text-fill-color: #ffffff !important;
+                fill: currentColor;
+                line-height: 1;
+            }
+
+            > span.position-absolute {
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                color: #ffffff !important;
+                -webkit-text-fill-color: #ffffff !important;
+            }
+
+            &.btn-primary,
+            &.text-bg-primary {
+                background-color: var(--o-brand-primary, #16335E) !important;
+                border-color: var(--o-brand-primary, #16335E) !important;
+            }
+
+            &.text-bg-action {
+                background-color: #008a73 !important;
+                border-color: #008a73 !important;
+            }
+
+            &.btn-favourite {
+                background-color: #b45309 !important;
+                border-color: #b45309 !important;
+            }
+        }
+
+        .o_facet_values {
+            color: var(--kornte-ui-text, #111827);
+            -webkit-text-fill-color: currentColor;
+            min-height: 1.65rem;
+            padding-block: 0.1rem;
+        }
+
+        .o_facet_remove {
+            min-height: 1.5rem !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            color: #b91c1c !important;
+            -webkit-text-fill-color: #b91c1c !important;
+            opacity: 0.8;
+
+            &:hover,
+            &:focus-visible {
+                color: #991b1b !important;
+                -webkit-text-fill-color: #991b1b !important;
+                opacity: 1;
+            }
+        }
+    }
+}
+
+/* Search bar autocomplete & dropdown focused/active rows */
+.o_web_client .o_searchview_autocomplete .o-dropdown-item,
+.o_web_client .o_searchview_autocomplete .dropdown-item {
+    -webkit-text-fill-color: currentColor;
+
+    &.focus,
+    &.active,
+    &:active {
+        background-color: #e6f4f1 !important;
+        color: #001B3D !important;
+        -webkit-text-fill-color: #001B3D !important;
+
+        a, strong, em, i, span {
+            color: #001B3D !important;
+            -webkit-text-fill-color: #001B3D !important;
+        }
+    }
+}
+
+/* Global safeguard: any solid primary / navy / dark button, badge, pill, tab, or
+ * active highlight keeps crisp white foreground text, icons, and SVG strokes. */
+.o_web_client :is(
+    .btn-primary:not(.btn-link),
+    .text-bg-primary,
+    .bg-primary:not(.bg-opacity-10):not(.bg-opacity-25):not(.bg-primary-subtle),
+    .text-bg-dark,
+    .bg-dark:not(.bg-opacity-10):not(.bg-opacity-25),
+    .badge.text-bg-primary,
+    .badge.bg-primary,
+    .nav-pills .nav-link.active,
+    .list-group-item.active:where(.bg-primary, .text-bg-primary, .bg-dark, .text-bg-dark),
+    .page-item.active .page-link,
+    .dropdown-item.active:not(.o_menu_item),
+    .o-dropdown-item.active:not(.o_menu_item)
+) {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    :is(i, span, small, strong, a, svg, .fa, .oi):not(.badge.bg-light):not(.badge.text-bg-light):not(.badge.bg-white) {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+    }
+}
+
+/* Sidebar / SearchPanel & list-group active selections use a subtle tinted
+ * highlight; keep their foreground text crisp and high-contrast. */
+.o_web_client .list-group-item.active:not(.bg-primary):not(.text-bg-primary):not(.bg-dark):not(.text-bg-dark),
+.o_web_client .o_search_panel .list-group-item.active {
+    background-color: rgba(0, 138, 143, 0.14) !important;
+    border-color: transparent !important;
+    box-shadow: inset 3px 0 0 #008a8f;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+    font-weight: 600;
+
+    :is(i, span, b, small, strong, a, svg, .fa, .oi, .o_search_panel_label_title, .o_search_panel_counter):not(.badge) {
+        color: #0f172a !important;
+        -webkit-text-fill-color: #0f172a !important;
+    }
+}
+
+/* Keep icons inside solid dark .o_main_navbar white while keeping light dropdown panels readable. */
+.o_web_client .o_main_navbar {
+    > *:not(.dropdown-menu):not(.o-dropdown--menu),
+    .o_menu_toggle,
+    .o_menu_brand,
+    .o_menu_sections > .o_nav_entry,
+    .o_menu_sections > .dropdown > .dropdown-toggle,
+    .o_menu_systray > * > .btn,
+    .o_menu_systray > * > a,
+    .o_menu_systray > * > button {
+        -webkit-text-fill-color: currentColor;
+    }
+
+    .dropdown-menu,
+    .o-dropdown--menu {
+        .dropdown-item,
+        .o-dropdown-item {
+            color: var(--kornte-ui-text, #111827) !important;
+            -webkit-text-fill-color: var(--kornte-ui-text, #111827) !important;
+
+            i, svg {
+                color: var(--kornte-ui-text-muted, #475569) !important;
+                -webkit-text-fill-color: currentColor !important;
+            }
+
+            &.active {
+                background-color: #16335E !important;
+                color: #ffffff !important;
+                -webkit-text-fill-color: #ffffff !important;
+
+                i, svg {
+                    color: #ffffff !important;
+                    -webkit-text-fill-color: #ffffff !important;
+                }
+            }
+        }
+    }
+}
+
+/* Many2many tags / pills inside .o_input containers must use their own contrast color */
+.o_web_client :is(.o_field_many2many_tags, .o_tags_input, .o_field_domain) {
+    -webkit-text-fill-color: initial;
+
+    .o_tag,
+    .badge,
+    .o_searchview_facet_label {
+        -webkit-text-fill-color: currentColor;
+    }
+}
+
+/* Ensure settings search bar and highlighter remain readable */
+.o_web_client .o_base_settings_view .searchInput .o_input {
+    -webkit-text-fill-color: var(--kornte-ui-text, #111827) !important;
+}
+.o_web_client .o_base_settings_view .highlighter {
+    background-color: #fef08a;
+    color: #001B3D;
+    -webkit-text-fill-color: #001B3D;
+    padding: 0 2px;
+    border-radius: 2px;
+}

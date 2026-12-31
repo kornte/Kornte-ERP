@@ -1,0 +1,64 @@
+// Compact current-stage indicator
+// Replaces the long arrow/progress statusbar with one clear, non-interactive
+// label showing only the record's current workflow stage.
+
+.o_web_client .o_form_view .o_form_statusbar {
+    .o_field_statusbar,
+    .o_statusbar_status {
+        min-width: 0;
+    }
+
+    .o_statusbar_status {
+        display: flex;
+        align-items: center;
+        gap: .45rem;
+        overflow: visible;
+
+        // Hide every workflow option except the active/current stage.
+        > button:not(.o_arrow_button_current),
+        > .btn:not(.o_arrow_button_current),
+        > .dropdown,
+        > .o_dropdown,
+        > .dropdown-toggle:not(.o_arrow_button_current) {
+            display: none !important;
+        }
+
+        > .o_arrow_button_current {
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: max-content;
+            min-width: 0;
+            max-width: 20rem;
+            height: 2rem;
+            margin: 0;
+            padding: .35rem .75rem;
+            border: 1px solid var(--border-color, #d8dee8) !important;
+            border-radius: 2px !important;
+            background: var(--o-view-background-color, #fff) !important;
+            color: var(--o-brand-primary, #16335E) !important;
+            box-shadow: none !important;
+            font-weight: 600;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: default;
+            pointer-events: none;
+
+            // Remove kornte's connected arrow geometry.
+            &::before,
+            &::after {
+                display: none !important;
+                content: none !important;
+            }
+        }
+    }
+}
+
+@media (max-width: 767.98px) {
+    .o_web_client .o_form_view .o_form_statusbar .o_statusbar_status > .o_arrow_button_current {
+        max-width: 11rem;
+    }
+}

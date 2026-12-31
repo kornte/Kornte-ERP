@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kornte noupdate="1">
+    <record id="extension_core_experience" model="kornte_engine.extension">
+        <field name="name">Enterprise Experience Core</field>
+        <field name="technical_key">core.experience</field>
+        <field name="category">core</field>
+        <field name="source_module">kornte_engine</field>
+        <field name="version">1.0.2</field>
+        <field name="required_parameter">kornte_engine.experience.extension_sdk</field>
+        <field name="description">Stable command, workspace, search, notification and context-action registries shared across the system.</field>
+    </record>
+    <record id="extension_layout_designer" model="kornte_engine.extension">
+        <field name="name">Layout Designer</field>
+        <field name="technical_key">designer.layout</field>
+        <field name="category">layout</field>
+        <field name="source_module">kornte_engine</field>
+        <field name="version">1.0.2</field>
+        <field name="required_parameter">kornte_engine.experience.layout_designer</field>
+    </record>
+
+
+    <record id="extension_ai_workspace" model="kornte_engine.extension">
+        <field name="name">AI-ready Workspace</field>
+        <field name="technical_key">workspace.ai</field>
+        <field name="category">ai</field>
+        <field name="source_module">kornte_engine</field>
+        <field name="version">1.0.2</field>
+        <field name="provider_key">kornte_engine.ai_providers</field>
+        <field name="required_parameter">kornte_engine.experience.ai_workspace</field>
+        <field name="description">Vendor-neutral assistant shell and prompt catalogue. Actual provider connectors are installed separately.</field>
+    </record>
+</kornte>

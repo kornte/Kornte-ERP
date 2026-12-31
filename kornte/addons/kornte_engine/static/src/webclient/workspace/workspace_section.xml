@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="kornte_engine.WorkspaceSection">
+        <fieldset class="kornte_appearance__section kornte_workspace mb-3" aria-labelledby="kornte_workspace_title">
+            <legend id="kornte_workspace_title" class="fs-6 fw-bold text-uppercase mb-2">Workspace</legend>
+
+            <div t-if="locked" class="alert alert-info small py-2" role="status">
+                Your organisation has locked personal look settings. Colour and typography follow the company defaults. Profiles and the landing page cannot be changed.
+            </div>
+            <div t-if="state.error" class="alert alert-danger py-2" role="alert" t-esc="state.error"/>
+
+            <h3 class="fs-6 mb-2">Look profiles</h3>
+            <p t-if="!profiles.length" class="text-muted small mb-2">No profiles yet. Save the current look below to create one.</p>
+            <ul class="list-unstyled mb-2 kornte_workspace__profiles">
+                <t t-foreach="profiles" t-as="profile" t-key="profile.id">
+                    <li class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                        <t t-if="state.renameId === profile.id">
+                            <input type="text" class="form-control form-control-sm w-auto" maxlength="40"
+                                   t-att-aria-label="'New name for ' + profile.name"
+                                   t-model="state.renameValue"/>
+                            <button type="button" class="btn btn-sm btn-primary" t-on-click="() => this.commitRename(profile.id)">Save name</button>
+                        </t>
+                        <t t-else="">
+                            <span class="fw-semibold" t-esc="profile.name"/>
+                            <span t-if="profile.id === workspace.state.active_profile" class="badge text-bg-secondary">Active</span>
+                            <div class="ms-auto d-flex flex-wrap gap-1">
+                                <button type="button" class="btn btn-sm btn-outline-primary" t-att-disabled="locked or state.busy"
+                                        t-att-aria-label="'Apply ' + profile.name"
+                                        t-on-click="() => this.switchProfile(profile)">Apply</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" t-att-disabled="locked or state.busy"
+                                        t-att-aria-label="'Rename ' + profile.name"
+                                        t-on-click="() => this.startRename(profile)">Rename</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" t-att-disabled="locked or state.busy or profiles.length >= maxProfiles"
+                                        t-att-aria-label="'Duplicate ' + profile.name"
+                                        t-on-click="() => this.duplicateProfile(profile)">Duplicate</button>
+                                <button type="button" class="btn btn-sm btn-outline-danger" t-att-disabled="locked or state.busy"
+                                        t-att-aria-label="'Delete ' + profile.name"
+                                        t-on-click="() => this.deleteProfile(profile)">Delete</button>
+                            </div>
+                        </t>
+                    </li>
+                </t>
+            </ul>
+
+            <div class="input-group input-group-sm mb-2" t-if="!locked">
+                <input type="text" class="form-control" maxlength="40" aria-label="Name for the current look"
+                       placeholder="Name for the current look" t-model="state.name"
+                       t-att-disabled="profiles.length >= maxProfiles"/>
+                <button type="button" class="btn btn-outline-primary" t-att-disabled="!canSave"
+                        t-on-click="saveProfile">Save current look as profile</button>
+            </div>
+            <p t-if="profiles.length >= maxProfiles" class="text-muted small mb-2">You can keep at most 10 profiles. Delete one to add another.</p>
+            <button type="button" class="btn btn-sm btn-outline-secondary mb-3" t-if="!locked"
+                    t-att-disabled="state.busy" t-on-click="resetLook">Reset look to company default</button>
+
+            <h3 class="fs-6 mb-2">Landing page</h3>
+            <div class="row align-items-center mb-2">
+                <label class="col-sm-5 col-form-label" for="kornte_landing_menu">Open this page when I sign in</label>
+                <div class="col-sm-7">
+                    <select id="kornte_landing_menu" class="form-select" t-model="state.landingId" t-att-disabled="locked">
+                        <option value="0">Normal home page</option>
+                        <t t-foreach="menuOptions" t-as="option" t-key="option.id">
+                            <option t-att-value="option.id" t-esc="option.label"/>
+                        </t>
+                    </select>
+                </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-primary" t-att-disabled="locked or state.busy"
+                    t-on-click="saveLanding">Save landing page</button>
+        </fieldset>
+    </t>
+</templates>

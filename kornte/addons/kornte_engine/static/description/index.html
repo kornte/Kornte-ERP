@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kornte Pro</title>
+  <style>
+    :root { --ink:#172033; --muted:#5e687a; --brand:#714b67; --accent:#00a09d; --line:#e7e9ef; --soft:#f7f5f7; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#fff; font:16px/1.6 Arial, sans-serif; }
+    .ud-wrap { max-width:1120px; margin:0 auto; padding:28px 22px 36px; }
+    .ud-hero { position:relative; overflow:hidden; padding:58px 46px; border-radius:24px;
+      background:linear-gradient(135deg,#4f3349 0%,#714b67 52%,#287d7b 100%); color:#fff; }
+    .ud-hero:after { content:""; position:absolute; width:290px; height:290px; right:-95px; top:-115px;
+      border:52px solid rgba(255,255,255,.09); border-radius:50%; }
+    .ud-kicker { margin:0 0 12px; font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; opacity:.85; }
+    h1 { position:relative; z-index:1; margin:0 0 12px; max-width:790px; font-size:44px; line-height:1.12; }
+    .ud-lead { position:relative; z-index:1; max-width:790px; margin:0; font-size:20px; line-height:1.5; opacity:.95; }
+    .ud-intro { max-width:900px; margin:38px auto 28px; text-align:center; }
+    .ud-intro h2 { margin:0 0 10px; font-size:30px; line-height:1.25; }
+    .ud-intro p { margin:0; color:var(--muted); font-size:18px; }
+    .ud-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:30px 0 38px; }
+    .ud-card { padding:24px; border:1px solid var(--line); border-radius:16px; box-shadow:0 8px 24px rgba(23,32,51,.06); }
+    .ud-card:before { content:""; display:block; width:38px; height:4px; margin-bottom:18px; border-radius:3px; background:var(--accent); }
+    .ud-card h3 { margin:0 0 8px; font-size:18px; }
+    .ud-card p { margin:0; color:var(--muted); }
+    .ud-footer { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:24px 28px;
+      border-radius:16px; background:var(--soft); border:1px solid var(--line); }
+    .ud-footer strong { display:block; font-size:18px; }
+    .ud-footer p { margin:2px 0 0; color:var(--muted); }
+    .ud-links { text-align:right; white-space:nowrap; }
+    .ud-links a { color:var(--brand); font-weight:700; text-decoration:none; }
+    @media (max-width:800px) {
+      .ud-hero { padding:42px 28px; } h1 { font-size:34px; }
+      .ud-grid { grid-template-columns:1fr; } .ud-footer { align-items:flex-start; flex-direction:column; }
+      .ud-links { text-align:left; white-space:normal; }
+    }
+  </style>
+</head>
+<body>
+  <main class="ud-wrap">
+    <header class="ud-hero">
+      <p class="ud-kicker">Ultra Demark Business Applications</p>
+      <h1>Kornte Pro</h1>
+      <p class="ud-lead">A unified, modern experience framework for business applications</p>
+    </header>
+    <section class="ud-intro">
+      <h2>Purpose-built for dependable operations</h2>
+      <p>Provide a consistent enterprise interface across applications with shared navigation, search, responsive workspaces and configurable presentation. Kornte Pro creates a clear foundation for focused daily work.</p>
+    </section>
+    <section class="ud-grid">
+        <article class="ud-card">
+          <h3>Unified navigation</h3>
+          <p>Move between authorized applications through a consistent workspace structure.</p>
+        </article>
+
+        <article class="ud-card">
+          <h3>Global search</h3>
+          <p>Find applications and operational destinations quickly from a shared search experience.</p>
+        </article>
+
+        <article class="ud-card">
+          <h3>Responsive layout</h3>
+          <p>Maintain usable forms, lists, dashboards and navigation across screen sizes.</p>
+        </article>
+
+        <article class="ud-card">
+          <h3>Theme controls</h3>
+          <p>Configure visual preferences, including supported light and dark experiences.</p>
+        </article>
+
+        <article class="ud-card">
+          <h3>Workspace design</h3>
+          <p>Support configurable layouts and dashboard presentation for different teams.</p>
+        </article>
+
+        <article class="ud-card">
+          <h3>Consistent branding</h3>
+          <p>Apply a coordinated product identity across the web experience.</p>
+        </article>
+    </section>
+    <footer class="ud-footer">
+      <div>
+        <strong>Ultra Demark Technologies Ltd</strong>
+        <p>Product information, implementation guidance and technical support</p>
+      </div>
+      <div class="ud-links">
+        <a href="https://www.ultrademark.com" target="_blank" rel="noopener">www.ultrademark.com</a><br>
+        <a href="mailto:info@ultrademark.com">info@ultrademark.com</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,122 @@
+/* Kornte Pro communication and activity presentation. Workflow and mail actions remain native. */
+.o_web_client .o-mail-Form-chatter,
+.o_web_client .o-mail-Chatter {
+    min-width: 0;
+    color: var(--kornte-ui-text);
+}
+
+.o_web_client .o-mail-Form-chatter {
+    border-color: var(--kornte-ui-border);
+    background-color: var(--kornte-ui-surface);
+}
+
+.o_web_client .o-mail-Chatter-topbar {
+    gap: var(--kornte-ui-space-2);
+    padding: var(--kornte-ui-space-3);
+    border-bottom: var(--kornte-ui-border-width) solid var(--kornte-ui-border);
+    background-color: var(--kornte-ui-surface-subtle);
+}
+
+.o_web_client .o-mail-Chatter-topbar button,
+.o_web_client .o-mail-Chatter-topbar .btn {
+    min-height: 2rem;
+    border-radius: var(--kornte-ui-radius-sm);
+    font-weight: var(--kornte-ui-font-weight-semibold);
+}
+
+.o_web_client .o-mail-Chatter-topbar button:focus-visible,
+.o_web_client .o-mail-Chatter-topbar .btn:focus-visible {
+    outline: var(--kornte-ui-focus-width) solid var(--kornte-ui-accent);
+    outline-offset: 2px;
+}
+
+.o_web_client .o-mail-Chatter-content,
+.o_web_client .o-mail-Thread {
+    min-width: 0;
+    color: var(--kornte-ui-text);
+}
+
+.o_web_client .o-mail-Message {
+    padding: var(--kornte-ui-space-3) var(--kornte-ui-space-4);
+    border-color: var(--kornte-ui-border-subtle);
+    color: var(--kornte-ui-text);
+}
+
+.o_web_client .o-mail-Message + .o-mail-Message {
+    border-top: var(--kornte-ui-border-width) solid var(--kornte-ui-border-subtle);
+}
+
+.o_web_client .o-mail-Message-author,
+.o_web_client .o-mail-Message-authorName {
+    color: var(--kornte-ui-text);
+    font-weight: var(--kornte-ui-font-weight-semibold);
+}
+
+.o_web_client .o-mail-Message-date,
+.o_web_client .o-mail-Message-time,
+.o_web_client .o-mail-Message-subtype,
+.o_web_client .o-mail-Message-separator {
+    color: var(--kornte-ui-text-muted);
+    font-size: var(--kornte-ui-font-size-xs);
+}
+
+.o_web_client .o-mail-Message-body,
+.o_web_client .o-mail-Message-content {
+    line-height: var(--kornte-ui-line-height);
+    overflow-wrap: anywhere;
+}
+
+.o_web_client .o-mail-Message:focus-within,
+.o_web_client .o-mail-Activity:focus-within,
+.o_web_client .o-mail-AttachmentCard:focus-within {
+    outline: var(--kornte-ui-focus-width) solid var(--kornte-ui-focus);
+    outline-offset: -2px;
+}
+
+.o_web_client .o-mail-Activity,
+.o_web_client .o-mail-ActivityList,
+.o_web_client .o-mail-ActivityListContainer {
+    color: var(--kornte-ui-text);
+}
+
+.o_web_client .o-mail-Activity {
+    padding: var(--kornte-ui-space-3);
+    border: var(--kornte-ui-border-width) solid var(--kornte-ui-border-subtle);
+    border-radius: var(--kornte-ui-radius-sm);
+    background-color: var(--kornte-ui-surface);
+}
+
+.o_web_client .o-mail-AttachmentCard,
+.o_web_client .o-mail-AttachmentList .o-mail-AttachmentCard,
+.o_web_client .o_attachment {
+    border-color: var(--kornte-ui-border);
+    border-radius: var(--kornte-ui-radius-sm);
+    background-color: var(--kornte-ui-surface);
+    color: var(--kornte-ui-text);
+}
+
+.o_web_client .o-mail-AttachmentCard:hover,
+.o_web_client .o_attachment:hover {
+    border-color: var(--kornte-ui-accent);
+    background-color: var(--kornte-ui-surface-subtle);
+}
+
+.o_web_client .o-mail-Followers,
+.o_web_client .o-mail-Chatter-followers,
+.o_web_client .o-mail-Chatter-attachments,
+.o_web_client .o-mail-Chatter-activities {
+    color: var(--kornte-ui-text-muted);
+}
+
+.o_web_client .o-mail-Chatter a,
+.o_web_client .o-mail-Message a,
+.o_web_client .o-mail-Activity a {
+    color: var(--kornte-ui-accent);
+}
+
+.o_web_client .o-mail-Chatter a:focus-visible,
+.o_web_client .o-mail-Message a:focus-visible,
+.o_web_client .o-mail-Activity a:focus-visible {
+    outline: var(--kornte-ui-focus-width) solid var(--kornte-ui-accent);
+    outline-offset: 2px;
+}

@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<kornte>
+<record id="kornte_engine_extension_view_list" model="ir.ui.view">
+        <field name="name">kornte_engine.extension.list</field>
+        <field name="model">kornte_engine.extension</field>
+        <field name="arch" type="xml">
+            <list string="Enterprise Extensions">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="technical_key"/>
+                <field name="category"/>
+                <field name="source_module"/>
+                <field name="version"/>
+                <field name="enabled" widget="boolean_toggle"/>
+                <field name="health_state" widget="badge" decoration-success="health_state == 'healthy'" decoration-warning="health_state in ('unknown','warning')" decoration-danger="health_state == 'missing'" decoration-muted="health_state == 'disabled'"/>
+                <field name="last_health_check"/>
+            </list>
+        </field>
+    </record>
+
+<record id="kornte_engine_extension_view_search" model="ir.ui.view">
+        <field name="name">kornte_engine.extension.search</field>
+        <field name="model">kornte_engine.extension</field>
+        <field name="arch" type="xml">
+            <search string="Enterprise Extensions">
+                <field name="name"/>
+                <field name="technical_key"/>
+                <field name="source_module"/>
+                <filter name="enabled" string="Enabled" domain="[('enabled','=',True)]"/>
+                <filter name="disabled" string="Disabled" domain="[('enabled','=',False)]"/>
+                <filter name="attention" string="Needs Attention" domain="[('health_state','in',('warning','missing'))]"/>
+                <separator/>
+                <filter name="group_category" string="Category" context="{'group_by':'category'}"/>
+                <filter name="group_health" string="Health" context="{'group_by':'health_state'}"/>
+            </search>
+        </field>
+    </record>
+
+<record id="kornte_engine_extension_view_form" model="ir.ui.view">
+        <field name="name">kornte_engine.extension.form</field>
+        <field name="model">kornte_engine.extension</field>
+        <field name="arch" type="xml">
+            <form string="Enterprise Extension">
+                <header>
+                    <button name="action_enable" type="object" string="Enable" class="btn-primary" invisible="enabled"/>
+                    <button name="action_disable" type="object" string="Disable" invisible="not enabled"/>
+                    <button name="action_health_check" type="object" string="Run Health Check" class="btn-secondary"/>
+                    <field name="health_state" widget="statusbar" statusbar_visible="unknown,healthy,warning,disabled,missing"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="technical_key"/>
+                            <field name="category"/>
+                            <field name="source_module"/>
+                            <field name="version"/>
+                        </group>
+                        <group>
+                            <field name="provider_key"/>
+                            <field name="required_parameter"/>
+                            <field name="enabled"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Health Diagnostics">
+                        <field name="last_health_check" readonly="1"/>
+                        <field name="health_message" readonly="1"/>
+                    </group>
+                    <field name="description" placeholder="Describe the capability contributed by this extension."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+<record id="action_kornte_engine_extensions" model="ir.actions.act_window">
+        <field name="name">Extension Manager</field>
+        <field name="res_model">kornte_engine.extension</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="kornte_engine_extension_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register an enterprise framework extension</p>
+            <p>Control availability and run health diagnostics without changing the underlying business application.</p>
+        </field>
+    </record>
+
+<record id="res_config_settings_view_form_kornte_ai_extensions" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.kornte.extensions</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="kornte_engine.res_config_settings_view_form_kornte"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='enterprise_design_tools_block']" position="after">
+                <block title="Extensions" name="enterprise_extensions_block">
+                    <setting string="Extension Manager" help="Govern framework extensions and run health diagnostics without changing business applications.">
+                        <div class="content-group">
+                            <field name="enterprise_extension_manager"/>
+                            <div class="mt8" invisible="not enterprise_extension_manager">
+                                <button name="%(action_kornte_engine_extensions)d" type="action" string="Manage Extensions" class="btn-secondary"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</kornte>

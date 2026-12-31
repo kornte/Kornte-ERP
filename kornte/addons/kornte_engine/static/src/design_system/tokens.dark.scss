@@ -1,0 +1,44 @@
+/* Kornte Pro dark appearance tokens. Loaded only with web.assets_web_dark. */
+:root {
+    --kornte-ui-accent: var(--bs-primary, #02c7b5);
+    --kornte-ui-accent-soft: color-mix(in srgb, var(--kornte-ui-accent) 16%, transparent);
+    --kornte-ui-text: #f3f6fb;
+    --kornte-ui-text-muted: #b6bfce;
+    --kornte-ui-text-disabled: #8d96a5;
+    --kornte-ui-surface: #111827;
+    --kornte-ui-surface-subtle: #172033;
+    --kornte-ui-surface-raised: #1b2537;
+    --kornte-ui-border: rgba(226, 232, 240, 0.22);
+    --kornte-ui-border-subtle: rgba(226, 232, 240, 0.12);
+    --kornte-ui-danger: #ff777e;
+    --kornte-ui-success: #52d48b;
+    --kornte-ui-warning: #ffc46b;
+    --kornte-ui-focus: rgba(2, 199, 181, 0.62);
+    --kornte-ui-focus-soft: rgba(2, 199, 181, 0.22);
+    --kornte-ui-disabled-bg: rgba(148, 163, 184, 0.1);
+    --kornte-ui-disabled-text: #9ca7b7;
+    --kornte-ui-placeholder: rgba(243, 246, 251, 0.52);
+    --kornte-ui-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.32);
+    --kornte-ui-control-border: var(--kornte-ui-border);
+    --kornte-ui-control-bg: #172033;
+    --kornte-ui-table-head-bg: #1f2937;
+    --kornte-ui-table-row-bg: #111827;
+    --kornte-ui-table-row-alt: #172033;
+    --kornte-ui-table-row-hover: #202b3e;
+    --kornte-ui-table-row-selected: rgba(2, 199, 181, 0.16);
+}
+
+/* Legacy Kornte dark selectors consume the same centralized tokens. */
+.o_web_client {
+    --kornte-dark-surface: var(--kornte-ui-surface);
+    --kornte-dark-surface-2: var(--kornte-ui-surface-subtle);
+    --kornte-dark-surface-3: var(--kornte-ui-table-head-bg);
+    --kornte-dark-border: var(--kornte-ui-border);
+    --kornte-dark-border-soft: var(--kornte-ui-border-subtle);
+    --kornte-dark-text: var(--kornte-ui-text);
+    --kornte-dark-muted: var(--kornte-ui-text-muted);
+    --kornte-dark-placeholder: var(--kornte-ui-placeholder);
+    --kornte-dark-disabled: var(--kornte-ui-text-disabled);
+    --kornte-dark-focus: var(--kornte-ui-focus);
+    --kornte-dark-focus-bg: var(--kornte-ui-focus-soft);
+}

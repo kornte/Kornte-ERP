@@ -1,0 +1,123 @@
+/*
+ * Kornte Pro design tokens — backend foundation.
+ *
+ * The token layer consumes Kornte/Bootstrap and the current Kornte brand values;
+ * it is not a second theme. Dark mode overrides these tokens in tokens.dark.scss.
+ */
+:root {
+    /* Typography */
+    --kornte-ui-font-family: var(--obs-type-family, var(--bs-body-font-family, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif));
+    --kornte-ui-font-size-xs: 0.72rem;
+    --kornte-ui-font-size-sm: 0.8125rem;
+    --kornte-ui-font-size-md: 0.9375rem;
+    --kornte-ui-font-size-lg: 1.125rem;
+    --kornte-ui-font-size-xl: 1.375rem;
+    --kornte-ui-font-weight-regular: 400;
+    --kornte-ui-font-weight-medium: 500;
+    --kornte-ui-font-weight-semibold: 600;
+    --kornte-ui-font-weight-bold: 700;
+    --kornte-ui-line-height: 1.45;
+
+    /* Spacing */
+    --kornte-ui-space-1: 0.25rem;
+    --kornte-ui-space-2: 0.5rem;
+    --kornte-ui-space-3: 0.75rem;
+    --kornte-ui-space-4: 1rem;
+    --kornte-ui-space-5: 1.25rem;
+    --kornte-ui-space-6: 1.5rem;
+    --kornte-ui-space-8: 2rem;
+    --kornte-ui-section-gap: 1.5rem;
+
+    /* Brand, surfaces, borders, and states */
+    --kornte-ui-accent: var(--bs-primary, var(--o-brand-primary, #16335e));
+    --kornte-ui-accent-soft: color-mix(in srgb, var(--kornte-ui-accent) 9%, transparent);
+    --kornte-ui-text: var(--bs-body-color, #263142);
+    --kornte-ui-text-muted: var(--bs-secondary-color, #687385);
+    --kornte-ui-text-disabled: var(--bs-secondary-color, #9aa3b2);
+    --kornte-ui-surface: var(--bs-body-bg, #ffffff);
+    --kornte-ui-surface-subtle: var(--bs-tertiary-bg, #f6f7f9);
+    --kornte-ui-surface-raised: var(--bs-body-bg, #ffffff);
+    --kornte-ui-border: var(--bs-border-color, #dce1e8);
+    --kornte-ui-border-subtle: color-mix(in srgb, var(--kornte-ui-border) 55%, var(--kornte-ui-surface));
+    --kornte-ui-danger: var(--bs-danger, #dc3545);
+    --kornte-ui-success: var(--bs-success, #198754);
+    --kornte-ui-warning: var(--bs-warning, #f0ad4e);
+    --kornte-ui-focus: color-mix(in srgb, var(--kornte-ui-accent) 48%, transparent);
+    --kornte-ui-focus-soft: color-mix(in srgb, var(--kornte-ui-accent) 13%, transparent);
+    --kornte-ui-disabled-bg: var(--bs-secondary-bg, #f1f3f5);
+    --kornte-ui-disabled-text: var(--bs-secondary-color, #77808d);
+    --kornte-ui-placeholder: #8791a0;
+
+    /* Components */
+    --kornte-ui-border-width: 1px;
+    --kornte-ui-border-width-strong: 1.5px;
+    --kornte-ui-focus-width: 2px;
+    /* Track 19 §6 — restrained enterprise radius system.
+       sm = buttons/inputs/badges (3px), md = controls & panels (5px),
+       lg = large cards/dialogs (6px). Fully-rounded shapes are reserved for
+       functional circles (avatars, status dots, close buttons). */
+    --kornte-ui-radius-sm: 3px;
+    --kornte-ui-radius-md: 5px;
+    --kornte-ui-radius-lg: 6px;
+    --kornte-ui-radius-xs: 2px;
+    --kornte-ui-radius-circle: 50%;
+    --kornte-ui-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.07);
+    --kornte-ui-shadow-focus: 0 0 0 0.18rem var(--kornte-ui-focus-soft);
+    --kornte-ui-control-height: 2.375rem;
+    --kornte-ui-control-padding-x: 0.7rem;
+    --kornte-ui-control-border: var(--kornte-ui-border);
+    --kornte-ui-control-bg: var(--kornte-ui-surface);
+    --kornte-ui-table-head-bg: var(--bs-secondary-bg, #f4f6f9);
+    --kornte-ui-table-row-bg: var(--kornte-ui-surface);
+    --kornte-ui-table-row-alt: var(--bs-tertiary-bg, #fafbfd);
+    --kornte-ui-table-row-hover: color-mix(in srgb, var(--kornte-ui-text) 4%, var(--kornte-ui-surface));
+    --kornte-ui-table-row-selected: color-mix(in srgb, var(--kornte-ui-accent) 10%, var(--kornte-ui-surface));
+    --kornte-ui-table-row-height: 2.75rem;
+    --kornte-ui-table-cell-padding-y: 0.55rem;
+    --kornte-ui-table-cell-padding-x: 0.75rem;
+    --kornte-ui-icon-size-sm: 0.875rem;
+    --kornte-ui-icon-size-md: 1rem;
+    --kornte-ui-icon-size-lg: 1.25rem;
+    --kornte-ui-breakpoint-phone: 575.98px;
+    --kornte-ui-breakpoint-tablet: 767.98px;
+    --kornte-ui-breakpoint-desktop: 991.98px;
+    --kornte-ui-motion-fast: 120ms;
+    --kornte-ui-motion-normal: 180ms;
+}
+
+/* The existing Kornte Appearance density and radius choices are the source of truth. */
+html[data-obs-density="compact"] {
+    --kornte-ui-space-2: 0.375rem;
+    --kornte-ui-space-3: 0.5rem;
+    --kornte-ui-space-4: 0.75rem;
+    --kornte-ui-section-gap: 1rem;
+    --kornte-ui-control-height: 2rem;
+    --kornte-ui-table-row-height: 2.25rem;
+    --kornte-ui-table-cell-padding-y: 0.35rem;
+    --kornte-ui-table-cell-padding-x: 0.6rem;
+}
+
+html[data-obs-radius="square"] {
+    --kornte-ui-radius-sm: 0;
+    --kornte-ui-radius-md: 0;
+    --kornte-ui-radius-lg: 0;
+}
+
+html[data-obs-radius="subtle"] {
+    --kornte-ui-radius-sm: 0.25rem;
+    --kornte-ui-radius-md: 0.25rem;
+    --kornte-ui-radius-lg: 0.25rem;
+}
+
+html[data-obs-radius="rounded"] {
+    --kornte-ui-radius-sm: 3px;
+    --kornte-ui-radius-md: 5px;
+    --kornte-ui-radius-lg: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --kornte-ui-motion-fast: 0ms;
+        --kornte-ui-motion-normal: 0ms;
+    }
+}

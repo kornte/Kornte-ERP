@@ -1,0 +1,132 @@
+/* Kornte Pro settings console (Kornte Experience): compact, aligned and upgrade-safe.
+ * Each block is a two-column grid of settings. A setting that holds a field grid spans both
+ * columns, so the field grid never sits inside a half-width cell. */
+.o_base_settings_view {
+    .app_settings_block[data-key="kornte_engine"] {
+        .settings > .app_settings_block {
+            width: 100%;
+            max-width: 100%;
+            margin-inline: 0;
+            padding-bottom: 2rem;
+        }
+
+        // Section heading and the block grid, with no extra vertical space.
+        .settings > .app_settings_block h2 {
+            margin-top: 0.75rem !important;
+        }
+
+        .kornte_settings_block.o_settings_container {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.5rem 0.75rem;
+            margin: 0.5rem 0 0;
+            padding: 0 0.75rem;
+            --bs-gutter-x: 0;
+            --bs-gutter-y: 0;
+        }
+
+        .o_setting_box {
+            flex: none;
+            width: auto;
+            max-width: none;
+            margin: 0;
+            padding: 0.5rem 0.75rem;
+            min-height: 0;
+            border: 1px solid var(--bs-border-color-translucent, rgba(0, 0, 0, 0.08));
+            border-radius: 0.375rem;
+            background: var(--bs-body-bg, #fff);
+        }
+
+        .o_setting_box .o_setting_right_pane {
+            margin-top: 0.25rem;
+        }
+
+        .o_setting_box .text-muted,
+        .o_setting_box .o_setting_right_pane > .text-muted {
+            font-size: 0.8125rem;
+        }
+
+        // Keep compact field groups in the normal two-column setting grid.
+        // Only genuinely wide content (file previews or a designated wide field)
+        // spans the full settings row.
+        .o_setting_box:has(.kornte_uploads),
+        .o_setting_box:has(.kornte_field--wide) {
+            grid-column: 1 / -1;
+        }
+
+        .kornte_fields {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+            gap: 0.5rem 1rem;
+            margin-top: 0.25rem;
+        }
+
+        .kornte_fields--single {
+            grid-template-columns: minmax(0, 20rem);
+        }
+
+        .kornte_field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            min-width: 0;
+
+            > label {
+                margin: 0;
+                font-size: 0.8125rem;
+                color: var(--bs-secondary-color, #6c757d);
+            }
+
+            // Checkboxes read as "[box] Label" on one line.
+            &:has(.o_field_boolean) {
+                flex-direction: row;
+                align-items: center;
+                gap: 0.5rem;
+
+                > label {
+                    order: 2;
+                    font-size: 0.875rem;
+                    color: inherit;
+                }
+            }
+        }
+
+        .kornte_field--wide {
+            grid-column: 1 / -1;
+        }
+
+        .kornte_uploads {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .kornte_upload {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            min-width: 0;
+
+            > label {
+                margin: 0;
+                font-size: 0.8125rem;
+                color: var(--bs-secondary-color, #6c757d);
+            }
+        }
+
+        .btn-secondary {
+            white-space: normal;
+        }
+    }
+}
+
+@media (max-width: 900px) {
+    .o_base_settings_view .app_settings_block[data-key="kornte_engine"] {
+        .kornte_settings_block.o_settings_container,
+        .kornte_fields,
+        .kornte_uploads {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+}

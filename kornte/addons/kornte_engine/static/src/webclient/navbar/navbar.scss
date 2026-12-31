@@ -1,0 +1,58 @@
+// = Main Navbar
+// ============================================================================
+.o_main_navbar {
+    --NavBar-entry-color--active: var(--obs-topnav-color, #ffffff);
+    --NavBar-entry-borderColor-active: #{$o-component-active-border};
+    --NavBar-entry-backgroundColor--active: transparent;
+    --NavBar-entry-backgroundColor--hover: var(--obs-topnav-hover-bg, rgba(255, 255, 255, .12));
+    --NavBar-entry-backgroundColor--focus: var(--obs-topnav-hover-bg, rgba(255, 255, 255, .12));
+
+    --Dropdown_menu-margin-y: 0.25rem;
+
+    .o_menu_toggle {
+        color: var(--NavBar-menuToggle-color, var(--obs-topnav-color, #ffffff));
+    }
+
+    // Home-screen title label: same size and weight as the app-name brand (.o_menu_brand).
+    .o_menu_home_title {
+        font-size: 1.05rem;
+        font-weight: 400;
+    }
+}
+
+// Ensuring SuperUser Design menu is not compressed in Enterprise
+// ============================================================================
+body.o_is_superuser .o_menu_systray {
+    border-image-outset: map-get($border-widths, 5);
+}
+
+
+
+// Apps page: hide only the Apps filter dropdown.
+// The rest of the Apps toolbar, including debug actions, remains visible.
+.o_main_navbar .o_kornte_apps_filter_dropdown_hidden {
+    display: none !important;
+}
+// Mobile top navbar text color
+@media (max-width: 991.98px) {
+    .o_main_navbar {
+        color: #fff;
+
+        .o_menu_toggle,
+        .o_menu_brand,
+        .breadcrumb-item,
+        .o-dropdown > button,
+        .dropdown-toggle,
+        .o_nav_entry,
+        .o_menu_sections .dropdown-toggle,
+        .o_menu_systray *,
+        .o_menu_brand_icon + span {
+            color: #fff !important;
+        }
+
+        .breadcrumb-item.active,
+        .breadcrumb-item a {
+            color: #fff !important;
+        }
+    }
+}

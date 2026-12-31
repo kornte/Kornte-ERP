@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <!-- Re-seeded on every update: the catalogue is owned by the code, not by a database row that
+         someone can leave behind. Existing usage counts are preserved (the rows are updated, not
+         recreated). -->
+    <function model="kornte.ui.layout" name="_seed_catalogue"/>
+</kornte>

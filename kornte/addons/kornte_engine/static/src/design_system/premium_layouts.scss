@@ -1,0 +1,353 @@
+// =============================================================================
+// Layout catalogue skins - Kornte Engine.
+//
+// One block per layout code in `kornte.ui.layout`. The catalogue decides *which* layouts exist; this
+// file decides *how each one looks*. A test walks the catalogue and fails if a code has no block
+// here, so a layout can never be offered without a stylesheet behind it.
+//
+// Colours come from LAYOUT_PALETTE in models/ui_layout.py. The same test asserts every token below
+// appears in Python and that each text/background pair meets WCAG AA (4.5:1), so the palette in the
+// code and the palette on screen cannot drift apart.
+// =============================================================================
+
+// Light palette tokens (LAYOUT_PALETTE["light"]).
+:root {
+    --kui-surface: #FFFFFF;
+    --kui-surface-alt: #F3F6FA;
+    --kui-ink: #0F172A;
+    --kui-muted: #475569;
+    --kui-nav-bg: #142641;
+    --kui-nav-ink: #E6EDF7;
+    --kui-nav-hover-bg: #1E3A5F;
+    --kui-nav-active-bg: #00B394;
+    --kui-nav-active-ink: #04231D;
+    --kui-nav-disabled-ink: #8FA3BF;
+    --kui-focus-ring: #00B394;
+    --kui-border: #DCE4EE;
+}
+
+// Dark palette tokens (LAYOUT_PALETTE["dark"]).
+html[data-color-scheme="dark"] {
+    --kui-surface: #0F172A;
+    --kui-surface-alt: #111C31;
+    --kui-ink: #F1F5F9;
+    --kui-muted: #A9B8CC;
+    --kui-nav-bg: #0B1526;
+    --kui-nav-ink: #E6EDF7;
+    --kui-nav-hover-bg: #1B2C47;
+    --kui-nav-active-bg: #14B8A6;
+    --kui-nav-active-ink: #04231D;
+    --kui-nav-disabled-ink: #7C8DA6;
+    --kui-focus-ring: #2DD4BF;
+    --kui-border: #243349;
+}
+
+// Keyboard users need to see where they are, in every layout.
+html[data-obs-layout="executive"],
+html[data-obs-layout="enterprise_sidebar"],
+html[data-obs-layout="advanced_workspace"] {
+    .kornte_sidebar :focus-visible,
+    .kornte_dual_rail :focus-visible,
+    .kornte_dual_panel :focus-visible,
+    .o_main_navbar :focus-visible {
+        outline: 2px solid var(--kui-focus-ring);
+        outline-offset: 2px;
+        border-radius: 4px;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Executive Workspace - command bar, slim activity rail, decisions on the right.
+// -----------------------------------------------------------------------------
+html[data-obs-layout="executive"] {
+    --obs-navbar-height: 44px;
+
+    .o_main_navbar {
+        background: var(--kui-nav-bg);
+        color: var(--kui-nav-ink);
+        border-bottom: 1px solid var(--kui-border);
+        min-height: 44px;
+
+        .o_menu_brand {
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: var(--kui-nav-ink);
+        }
+    }
+
+    .kornte_dual {
+        background: var(--kui-surface-alt);
+        border-right: 1px solid var(--kui-border);
+    }
+
+    // The rail carries names, not initials: an executive screen is read at a glance.
+    .kornte_dual_rail {
+        background: var(--kui-nav-bg);
+        width: 76px;
+
+        .kornte_dual_rail__app {
+            color: var(--kui-nav-ink);
+            opacity: 1;
+
+            &.o_active {
+                background: var(--kui-nav-active-bg);
+                color: var(--kui-nav-active-ink);
+            }
+
+            &:hover {
+                background: var(--kui-nav-hover-bg);
+            }
+        }
+    }
+
+    .kornte_dual_panel {
+        background: var(--kui-surface);
+        color: var(--kui-ink);
+        border-right: 1px solid var(--kui-border);
+
+        .kornte_dual_panel__empty {
+            color: var(--kui-muted);
+        }
+    }
+
+    .o_content {
+        background: var(--kui-surface-alt);
+    }
+
+    .o_form_view .o_form_sheet,
+    .o_list_renderer,
+    .o_kanban_renderer {
+        background: var(--kui-surface);
+        border: 1px solid var(--kui-border);
+        border-radius: 10px;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Modern Enterprise Sidebar - grouped, searchable, sticky page header, context panel.
+// -----------------------------------------------------------------------------
+html[data-obs-layout="enterprise_sidebar"] {
+    .kornte_sidebar {
+        background: var(--kui-nav-bg);
+        color: var(--kui-nav-ink);
+        width: 288px;
+
+        &__header {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: var(--kui-nav-bg);
+            border-bottom: 1px solid var(--kui-border);
+        }
+
+        &__search-input {
+            background: var(--kui-nav-hover-bg);
+            color: var(--kui-nav-ink);
+            border: 1px solid var(--kui-border);
+
+            &::placeholder {
+                color: var(--kui-nav-disabled-ink);
+            }
+        }
+
+        // Groups get a rule and a label, so thirty entries read as six groups.
+        &__group {
+            border-top: 1px solid var(--kui-border);
+            margin-top: 0.35rem;
+            padding-top: 0.35rem;
+        }
+
+        &__group-label {
+            color: var(--kui-nav-disabled-ink);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .kornte_shell_link {
+            color: var(--kui-nav-ink);
+            border-radius: 6px;
+
+            &.o_active {
+                background: var(--kui-nav-active-bg);
+                color: var(--kui-nav-active-ink);
+                font-weight: 600;
+            }
+
+            &:hover:not(.o_active) {
+                background: var(--kui-nav-hover-bg);
+            }
+        }
+    }
+
+    // Full-width page header that stays on screen while the record scrolls.
+    .o_control_panel {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        background: var(--kui-surface);
+        border-bottom: 1px solid var(--kui-border);
+        box-shadow: none;
+    }
+
+    .o_content {
+        background: var(--kui-surface-alt);
+        padding-inline: 0;
+    }
+
+    .o_form_view .o_form_sheet {
+        max-width: none;
+        margin: 0 1.5rem 1.5rem;
+        background: var(--kui-surface);
+        border: 1px solid var(--kui-border);
+        border-radius: 10px;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Advanced Workspace - two levels of navigation plus a persistent utility strip.
+// -----------------------------------------------------------------------------
+html[data-obs-layout="advanced_workspace"] {
+    --obs-navbar-height: 40px;
+
+    .o_main_navbar {
+        min-height: 40px;
+        background: var(--kui-nav-bg);
+        color: var(--kui-nav-ink);
+    }
+
+    .kornte_dual_rail {
+        width: 60px;
+        background: var(--kui-surface-alt);
+        border-right: 1px solid var(--kui-border);
+
+        .kornte_dual_rail__app.o_active {
+            background: var(--kui-nav-active-bg);
+            color: var(--kui-nav-active-ink);
+        }
+    }
+
+    .kornte_dual_panel {
+        width: 260px;
+        background: var(--kui-surface);
+        color: var(--kui-ink);
+    }
+
+    // Utility strip: the actions and the search field stay docked above the content.
+    .o_control_panel {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        background: var(--kui-surface);
+        border-bottom: 1px solid var(--kui-border);
+        padding-block: 0.4rem;
+    }
+
+    .o_content {
+        background: var(--kui-surface-alt);
+        max-width: none;
+    }
+
+    .o_list_renderer {
+        background: var(--kui-surface);
+
+        thead th {
+            position: sticky;
+            top: 0;
+            background: var(--kui-surface-alt);
+            color: var(--kui-muted);
+            z-index: 1;
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// The catalogue preview shown in Settings > Interface layouts, and in the dialog cards.
+// -----------------------------------------------------------------------------
+.kui-preview {
+    display: flex;
+    gap: 6px;
+    height: 150px;
+    padding: 8px;
+    background: var(--kui-surface-alt);
+    border: 1px solid var(--kui-border);
+    border-radius: 8px;
+
+    .kui-preview-rail {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 16%;
+        padding: 6px 4px;
+        background: var(--kui-nav-bg);
+        border-radius: 4px;
+
+        i {
+            display: block;
+            height: 8px;
+            background: var(--kui-nav-hover-bg);
+            border-radius: 2px;
+        }
+    }
+
+    .kui-preview-canvas {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .kui-preview-top {
+        display: flex;
+        gap: 4px;
+
+        span {
+            flex: 1;
+            height: 10px;
+            background: var(--kui-nav-bg);
+            border-radius: 2px;
+        }
+    }
+
+    .kui-preview-title {
+        font-size: 0.72rem;
+        color: var(--kui-muted);
+    }
+
+    .kui-preview-body {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1;
+        background: var(--kui-surface);
+        border: 1px solid var(--kui-border);
+        border-radius: 4px;
+        padding: 6px;
+    }
+
+    .kui-preview-row {
+        display: flex;
+        gap: 4px;
+
+        span {
+            flex: 1;
+            height: 8px;
+            background: var(--kui-surface-alt);
+            border-radius: 2px;
+        }
+    }
+
+    .kui-preview-aside {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 20%;
+
+        span {
+            height: 12px;
+            background: var(--kui-nav-active-bg);
+            border-radius: 2px;
+            opacity: 0.6;
+        }
+    }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte noupdate="1">
+    <!-- Chatter is OFF by default across the Kornte platform.
+         Individual models may be explicitly opted in via kornte.chatter.policy. -->
+    <record id="param_kornte_engine_disable_chatter_default" model="ir.config_parameter">
+        <field name="key">kornte_engine.disable_chatter</field>
+        <field name="value">True</field>
+    </record>
+</kornte>

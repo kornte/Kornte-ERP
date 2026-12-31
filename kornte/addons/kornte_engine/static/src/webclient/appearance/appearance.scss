@@ -1,0 +1,760 @@
+// Appearance hooks for the per-user settings written to <html> by appearance_service.js.
+// Each rule matches only a non-default value, so the default look is unchanged.
+
+// ---------------------------------------------------------------------------
+// Workspace layouts
+// ---------------------------------------------------------------------------
+
+// Each layout changes the page in a visible way. The look is checked by
+// static/tests/tours/layout_tours.js and by the screenshots in docs/SPEC_UI_OVERHAUL.md.
+
+// Classic Enterprise: the default ERP look made explicit. Bordered panels on a grey work surface,
+// square corners, a ruled and uppercase header row, and striped lists with ruled columns.
+html[data-obs-layout="classic"] {
+    .o_content {
+        background: #e6eaf0;
+        background: light-dark(#e6eaf0, #333333);
+    }
+
+    .o_control_panel {
+        background: #f3f5f8;
+        background: light-dark(#f3f5f8, #333333);
+        border-bottom: 1px solid #c3cbd6;
+        border-bottom: 1px solid light-dark(#c3cbd6, #636363);
+        box-shadow: none;
+    }
+
+    .o_main_navbar {
+        border-bottom: 3px solid rgba(0, 0, 0, 0.22);
+    }
+
+    .o_list_table {
+        border: 1px solid #c3cbd6;
+        border: 1px solid light-dark(#c3cbd6, #636363);
+
+        > thead > tr > th {
+            background: #dde3eb;
+            background: light-dark(#dde3eb, #333333);
+            border-right: 1px solid #c3cbd6;
+            border-right: 1px solid light-dark(#c3cbd6, #636363);
+            color: #3b4654;
+            color: light-dark(#3b4654, #b2b9c2);
+            font-size: 0.72rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        td {
+            border-right: 1px solid #e2e7ee;
+            border-right: 1px solid light-dark(#e2e7ee, #636363);
+        }
+
+        > tbody > tr.o_data_row:nth-child(even) > td {
+            background: #f5f7fa;
+            background: light-dark(#f5f7fa, #333333);
+        }
+    }
+
+    .o_form_sheet,
+    .o_kanban_record {
+        border: 1px solid #c3cbd6;
+        border: 1px solid light-dark(#c3cbd6, #636363);
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+// Compact Workspace: small type, a 1.6rem list row, tight bars and gaps. Lots of records on one screen.
+html[data-obs-layout="compact"] {
+    .o_main_navbar {
+        min-height: 2rem;
+    }
+
+    .o_control_panel {
+        min-height: 2.25rem;
+        padding-top: 0.2rem;
+        padding-bottom: 0.2rem;
+    }
+
+    .o_content {
+        padding: 0.25rem 0.5rem;
+    }
+
+    .o_form_view,
+    .o_list_view,
+    .o_kanban_view {
+        font-size: 0.75rem;
+    }
+
+    .o_list_table {
+        > thead > tr > th {
+            padding-top: 0.15rem;
+            padding-bottom: 0.15rem;
+            font-size: 0.68rem;
+        }
+
+        td {
+            padding-top: 0.1rem !important;
+            padding-bottom: 0.1rem !important;
+            line-height: 1.2;
+        }
+
+        > tbody > tr.o_data_row > td {
+            height: 1.6rem;
+        }
+    }
+
+    .o_kanban_renderer {
+        gap: 0.35rem;
+    }
+
+    .o_kanban_record,
+    .o_form_sheet {
+        padding: 0.35rem;
+    }
+}
+
+// Wide Workspace: the page uses the full window. Rows are roomy and columns get space, and sheets
+// lose their card look.
+html[data-obs-layout="wide"] {
+    .o_action_manager,
+    .o_action,
+    .o_content,
+    .o_form_sheet_bg,
+    .o_form_sheet {
+        max-width: none !important;
+    }
+
+    .o_content {
+        padding: 1.25rem 2.5rem;
+    }
+
+    .o_list_table {
+        td,
+        th {
+            padding-top: 0.9rem;
+            padding-bottom: 0.9rem;
+            padding-inline: 1.25rem;
+        }
+    }
+
+    .o_form_sheet {
+        width: 100%;
+        padding: 2rem 2.5rem;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .o_list_renderer,
+    .o_kanban_renderer {
+        width: 100%;
+    }
+}
+
+// Minimal Workspace: a plain title bar with the apps button, the page and generous space.
+// App names are reached from the apps button (the home screen), not from the top bar.
+html[data-obs-layout="minimal"] {
+    .o_main_navbar {
+        min-height: 3rem;
+        box-shadow: none;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .o_menu_sections,
+    .o_menu_sections_more {
+        display: none !important;
+    }
+
+    .o_menu_brand,
+    .o_menu_home_title {
+        font-weight: 400;
+        font-size: 1.05rem;
+        letter-spacing: 0.01em;
+    }
+
+    .o_control_panel {
+        background: transparent;
+        border-bottom: 0;
+        box-shadow: none;
+    }
+
+    .o_content {
+        padding: 2rem 2.5rem;
+    }
+
+    .o_form_sheet {
+        box-shadow: none;
+        border: 0;
+    }
+
+    // Keep the element itself (the gear button, the user menu) or any element containing them.
+    .o_menu_systray > *:not(.o_user_menu):not(:has(.o_user_menu)):not(.kornte_appearance_toggle):not(:has(.kornte_appearance_toggle)) {
+        display: none !important;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Top bar style
+// ---------------------------------------------------------------------------
+
+html[data-obs-nav="compact"] .o_main_navbar {
+    min-height: 2.25rem;
+    font-size: 0.875rem;
+
+    .o_menu_systray .btn,
+    .o_menu_toggle {
+        padding-top: 0.25rem;
+        padding-bottom: 0.25rem;
+    }
+}
+
+html[data-obs-nav="flat"] .o_main_navbar {
+    box-shadow: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+// ---------------------------------------------------------------------------
+// Typography
+// ---------------------------------------------------------------------------
+
+// Self-hosted faces for the typography presets (static/fonts/kornte, licences alongside).
+// Browsers download a face only when a page uses it, so the default look costs nothing.
+@font-face {
+    font-family: "Kornte Open Sans";
+    src: url("/kornte_engine/static/fonts/kornte/OpenSans-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Kornte Open Sans";
+    src: url("/kornte_engine/static/fonts/kornte/OpenSans-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Kornte Merriweather";
+    src: url("/kornte_engine/static/fonts/kornte/Merriweather-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Kornte Merriweather";
+    src: url("/kornte_engine/static/fonts/kornte/Merriweather-700.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Kornte Inter";
+    src: url("/kornte_engine/static/fonts/kornte/Inter-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Kornte Inter";
+    src: url("/kornte_engine/static/fonts/kornte/Inter-700.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Kornte Roboto";
+    src: url("/kornte_engine/static/fonts/kornte/Roboto-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Kornte Roboto";
+    src: url("/kornte_engine/static/fonts/kornte/Roboto-700.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Kornte Source Sans 3";
+    src: url("/kornte_engine/static/fonts/kornte/SourceSans3-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Kornte Source Sans 3";
+    src: url("/kornte_engine/static/fonts/kornte/SourceSans3-700.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+// Typography presets and fine-tuning. The values come from tokens/tokens.js and are set as
+// --obs-type-* variables by appearance_service.js. "standard" adds no rules unless the user
+// fine-tunes a detail (data-obs-type-custom). Sizes set on body only. Elements with fixed sizes keep them.
+html:not([data-obs-typography="standard"]),
+html[data-obs-type-custom] {
+    --bs-body-font-family: var(--obs-type-family);
+    // Bootstrap sizes the page from --bs-body-font-size. Pointing it at the preset as well means the
+    // preset holds whichever rule reaches the body first, instead of depending on bundle order.
+    --bs-body-font-size: var(--obs-type-size);
+
+    body {
+        font-family: var(--obs-type-family);
+        font-size: var(--obs-type-size);
+        line-height: var(--obs-type-line-height);
+        letter-spacing: var(--obs-type-tracking);
+        font-variant-numeric: var(--obs-type-numerals);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Density and corner radius
+// ---------------------------------------------------------------------------
+
+html[data-obs-density="compact"] {
+    .o_list_view .o_data_row > td {
+        padding-top: 0.2rem;
+        padding-bottom: 0.2rem;
+    }
+
+    .o_kanban_record {
+        padding: 0.5rem;
+    }
+}
+
+html[data-obs-radius="square"] {
+    .btn,
+    .card,
+    .form-control,
+    .form-select,
+    .o_kanban_record,
+    .o_form_view .o_form_sheet {
+        border-radius: 0;
+    }
+}
+
+html[data-obs-radius="subtle"] {
+    .btn,
+    .card,
+    .form-control,
+    .form-select {
+        border-radius: 0.25rem;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// App icons on the home menu
+// ---------------------------------------------------------------------------
+
+html[data-obs-app-icons="circle"] .o_home_menu .o_app .o_app_icon {
+    border-radius: 50%;
+}
+
+html[data-obs-app-icons="square"] .o_home_menu .o_app .o_app_icon {
+    border-radius: 0;
+}
+
+html[data-obs-app-icons="flat"] .o_home_menu .o_app .o_app_icon {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+// Settings gear in the top bar.
+.kornte_appearance_toggle {
+    color: inherit;
+    opacity: 0.85;
+
+    &:hover,
+    &:focus-visible {
+        opacity: 1;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Settings dialog: cards and segments wrap inside the dialog, so nothing scrolls sideways.
+// ---------------------------------------------------------------------------
+
+.kornte_appearance_dialog {
+    --kornte-appearance-gap: 0.65rem;
+
+    .modal-dialog {
+        width: 960px;
+        max-width: calc(100vw - 2rem);
+        margin: 1rem auto;
+    }
+
+    .modal-content { max-height: calc(100dvh - 2rem); }
+
+    .modal-body {
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+}
+
+.kornte_appearance_dialog .modal-body {
+    .kornte_appearance {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+.kornte_appearance__section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+    row-gap: 0.15rem;
+    min-width: 0;
+    margin: 0 0 0.85rem;
+    padding: 0;
+    border: 0;
+}
+
+.kornte_appearance__section--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.kornte_appearance__section > .kornte_appearance__legend {
+    grid-column: 1 / -1;
+}
+
+.kornte_appearance__section > .kornte_appearance__field:has(.kornte_appearance__cards),
+.kornte_appearance__section > .kornte_appearance__field:has(.kornte_appearance__preview) {
+    grid-column: 1 / -1;
+}
+
+.kornte_appearance__section > .kornte_appearance__field {
+    margin-bottom: 0.45rem;
+}
+
+.kornte_appearance__legend {
+    width: 100%;
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--bs-secondary-color, #6c757d);
+}
+
+.kornte_appearance__field {
+    min-width: 0;
+    margin-bottom: 0.75rem;
+
+    .form-select,
+    .form-control {
+        max-width: 100%;
+    }
+}
+
+.kornte_appearance__caption {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+}
+
+.kornte_appearance__segments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    max-width: 100%;
+
+    .btn {
+        white-space: normal;
+    }
+}
+
+.kornte_appearance__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+    gap: 0.5rem;
+    max-width: 100%;
+}
+
+.kornte_appearance__card-wrap {
+    position: relative;
+    min-width: 0;
+}
+
+.kornte_appearance__input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.kornte_appearance__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    height: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0.5rem;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: var(--bs-border-radius, 0.375rem);
+    cursor: pointer;
+    background: var(--bs-body-bg, #fff);
+
+    &:hover {
+        border-color: var(--bs-primary, #0d6efd);
+    }
+
+    &.is-selected {
+        border-color: var(--bs-primary, #0d6efd);
+        box-shadow: inset 0 0 0 1px var(--bs-primary, #0d6efd);
+    }
+}
+
+.kornte_appearance__input:focus-visible + .kornte_appearance__card {
+    outline: 2px solid var(--bs-primary, #0d6efd);
+    outline-offset: 2px;
+}
+
+.kornte_appearance__input:disabled + .kornte_appearance__card {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.kornte_appearance__card-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.kornte_appearance__card-text {
+    font-size: 0.75rem;
+    line-height: 1.3;
+    color: var(--bs-secondary-color, #6c757d);
+    overflow-wrap: anywhere;
+}
+
+// Thumbnails: small drawings of each layout and home style. Five boxes (<i>) are placed
+// per variant. A variant that uses fewer boxes hides the rest.
+.kornte_thumb {
+    position: relative;
+    display: block;
+    height: 4.5rem;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 0.25rem;
+    background: #f1f3f7;
+    background: light-dark(#f1f3f7, #333333);
+
+    > i {
+        position: absolute;
+        display: block;
+        border-radius: 2px;
+        background: #c9ced8;
+        background: light-dark(#c9ced8, #333333);
+        display: none;
+    }
+
+    &::before,
+    &::after {
+        content: none;
+        position: absolute;
+    }
+}
+
+.kornte_thumb--classic,
+.kornte_thumb--compact,
+.kornte_thumb--wide,
+.kornte_thumb--topnav,
+.kornte_thumb--minimal {
+    &::before {
+        content: "";
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 14%;
+        background: var(--obs-topnav-bg, #0b1d3a);
+    }
+}
+
+.kornte_thumb--minimal::before {
+    height: 2px;
+    top: 14%;
+    background: #c9ced8;
+    background: light-dark(#c9ced8, #333333);
+}
+
+.kornte_thumb--topnav::after {
+    content: "";
+    top: 14%;
+    left: 0;
+    right: 0;
+    height: 9%;
+    background: color-mix(in srgb, var(--obs-topnav-bg, #0b1d3a) 45%, transparent);
+}
+
+.kornte_thumb--sidebar::after,
+.kornte_thumb--dual::after {
+    content: "";
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 26%;
+    background: var(--obs-topnav-bg, #0b1d3a);
+}
+
+.kornte_thumb--dual::before {
+    content: "";
+    top: 0;
+    bottom: 0;
+    left: 26%;
+    width: 22%;
+    background: color-mix(in srgb, var(--obs-topnav-bg, #0b1d3a) 45%, transparent);
+    position: absolute;
+}
+
+.kornte_thumb--floating::after {
+    content: "";
+    left: 30%;
+    width: 40%;
+    bottom: 6%;
+    height: 14%;
+    border-radius: 3px;
+    background: var(--obs-topnav-bg, #0b1d3a);
+}
+
+.kornte_thumb--home-tiles > i {
+    background: color-mix(in srgb, var(--obs-topnav-bg, #0b1d3a) 55%, transparent);
+}
+
+.kornte_thumb--home-launcher > i:first-child {
+    background: #ffffff;
+    background: light-dark(#ffffff, #333333);
+    border: 1px solid #c9ced8;
+    border: 1px solid light-dark(#c9ced8, #636363);
+}
+
+// Placement of the boxes: classic, compact, wide, minimal, sidebar, topnav, dual, floating,
+// then the four home styles.
+.kornte_thumb--classic {
+    > i:nth-child(1) { display: block; left: 8%; top: 26%; width: 84%; height: 10%; }
+    > i:nth-child(2) { display: block; left: 8%; top: 42%; width: 60%; height: 8%; }
+    > i:nth-child(3) { display: block; left: 8%; top: 56%; width: 84%; height: 34%; }
+}
+
+.kornte_thumb--compact {
+    > i:nth-child(1) { display: block; left: 6%; top: 19%; width: 88%; height: 6%; }
+    > i:nth-child(2) { display: block; left: 6%; top: 29%; width: 88%; height: 6%; }
+    > i:nth-child(3) { display: block; left: 6%; top: 39%; width: 88%; height: 6%; }
+    > i:nth-child(4) { display: block; left: 6%; top: 49%; width: 88%; height: 6%; }
+    > i:nth-child(5) { display: block; left: 6%; top: 59%; width: 88%; height: 34%; }
+}
+
+.kornte_thumb--wide {
+    > i:nth-child(1) { display: block; left: 3%; top: 24%; width: 94%; height: 10%; }
+    > i:nth-child(2) { display: block; left: 3%; top: 40%; width: 94%; height: 8%; }
+    > i:nth-child(3) { display: block; left: 3%; top: 54%; width: 94%; height: 40%; }
+}
+
+.kornte_thumb--minimal {
+    > i:nth-child(1) { display: block; left: 14%; top: 28%; width: 40%; height: 8%; background: #aab1bf; background: light-dark(#aab1bf, #333333); }
+    > i:nth-child(2) { display: block; left: 14%; top: 42%; width: 62%; height: 4%; }
+    > i:nth-child(3) { display: block; left: 14%; top: 52%; width: 56%; height: 4%; }
+}
+
+.kornte_thumb--sidebar {
+    > i:nth-child(1) { display: block; left: 34%; top: 12%; width: 58%; height: 10%; }
+    > i:nth-child(2) { display: block; left: 34%; top: 28%; width: 58%; height: 8%; }
+    > i:nth-child(3) { display: block; left: 34%; top: 42%; width: 58%; height: 8%; }
+    > i:nth-child(4) { display: block; left: 34%; top: 56%; width: 58%; height: 36%; }
+}
+
+.kornte_thumb--topnav {
+    > i:nth-child(1) { display: block; left: 6%; top: 30%; width: 88%; height: 10%; }
+    > i:nth-child(2) { display: block; left: 6%; top: 46%; width: 88%; height: 8%; }
+    > i:nth-child(3) { display: block; left: 6%; top: 60%; width: 88%; height: 32%; }
+}
+
+.kornte_thumb--dual {
+    > i:nth-child(1) { display: block; left: 53%; top: 10%; width: 40%; height: 10%; }
+    > i:nth-child(2) { display: block; left: 53%; top: 26%; width: 40%; height: 8%; }
+    > i:nth-child(3) { display: block; left: 53%; top: 40%; width: 40%; height: 8%; }
+    > i:nth-child(4) { display: block; left: 53%; top: 54%; width: 40%; height: 38%; }
+}
+
+.kornte_thumb--floating {
+    > i:nth-child(1) { display: block; left: 8%; top: 10%; width: 84%; height: 8%; }
+    > i:nth-child(2) { display: block; left: 8%; top: 24%; width: 84%; height: 8%; }
+    > i:nth-child(3) { display: block; left: 8%; top: 38%; width: 84%; height: 30%; }
+}
+
+.kornte_thumb--home-grid {
+    > i:nth-child(-n + 5) { display: block; width: 20%; height: 26%; }
+    > i:nth-child(1) { left: 12%; top: 14%; }
+    > i:nth-child(2) { left: 40%; top: 14%; }
+    > i:nth-child(3) { left: 68%; top: 14%; }
+    > i:nth-child(4) { left: 12%; top: 54%; }
+    > i:nth-child(5) { left: 40%; top: 54%; }
+}
+
+.kornte_thumb--home-tiles {
+    > i:nth-child(-n + 4) { display: block; width: 42%; height: 36%; }
+    > i:nth-child(1) { left: 8%; top: 10%; }
+    > i:nth-child(2) { left: 52%; top: 10%; }
+    > i:nth-child(3) { left: 8%; top: 52%; }
+    > i:nth-child(4) { left: 52%; top: 52%; }
+}
+
+.kornte_thumb--home-launcher {
+    > i:nth-child(1) { display: block; left: 20%; top: 10%; width: 60%; height: 12%; }
+    > i:nth-child(2) { display: block; left: 20%; top: 30%; width: 60%; height: 6%; }
+    > i:nth-child(3) { display: block; left: 20%; top: 41%; width: 60%; height: 6%; }
+    > i:nth-child(4) { display: block; left: 20%; top: 52%; width: 60%; height: 6%; }
+    > i:nth-child(5) { display: block; left: 20%; top: 63%; width: 60%; height: 6%; }
+}
+
+.kornte_thumb--home-directory {
+    > i:nth-child(1) { display: block; left: 8%; top: 10%; width: 14%; height: 6%; background: #8a93a6; background: light-dark(#8a93a6, #2c313a); }
+    > i:nth-child(2) { display: block; left: 8%; top: 22%; width: 34%; height: 5%; }
+    > i:nth-child(3) { display: block; left: 8%; top: 32%; width: 34%; height: 5%; }
+    > i:nth-child(4) { display: block; left: 52%; top: 22%; width: 34%; height: 5%; }
+    > i:nth-child(5) { display: block; left: 52%; top: 32%; width: 34%; height: 5%; }
+}
+
+// Live preview in the settings dialog: the sample text uses the variables of the draft choices.
+@media (max-width: 680px) {
+    .kornte_appearance_dialog .modal-dialog {
+        width: calc(100vw - 1rem);
+        max-width: calc(100vw - 1rem);
+        margin: 0.5rem auto;
+    }
+
+    .kornte_appearance_dialog .modal-content { max-height: calc(100dvh - 1rem); }
+    .kornte_appearance__section,
+    .kornte_appearance__section--three { grid-template-columns: minmax(0, 1fr); }
+    .kornte_appearance__section > .kornte_appearance__legend,
+    .kornte_appearance__section > .kornte_appearance__field:has(.kornte_appearance__cards),
+    .kornte_appearance__section > .kornte_appearance__field:has(.kornte_appearance__preview) {
+        grid-column: 1;
+    }
+    .kornte_appearance__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.kornte_appearance__preview {
+    font-family: var(--obs-type-family, inherit);
+    font-size: var(--obs-type-size, 0.9375rem);
+    line-height: var(--obs-type-line-height, 1.5);
+    letter-spacing: var(--obs-type-tracking, normal);
+    font-variant-numeric: var(--obs-type-numerals, normal);
+    padding: 0.75rem 1rem;
+    border: 1px dashed var(--bs-border-color, #ced4da);
+    border-radius: 0.375rem;
+    background: var(--bs-body-bg, #fff);
+    color: var(--bs-body-color, #212529);
+}
+
+}

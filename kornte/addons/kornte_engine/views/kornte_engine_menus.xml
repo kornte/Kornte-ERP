@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <!-- Kornte Engine is a free core application: its administrative screens live under
+         Settings, never as a separate top-level app icon. -->
+    <menuitem id="menu_kornte_engine_root"
+              name="Kornte Engine"
+              parent="base.menu_administration"
+              sequence="46"
+              groups="base.group_system"/>
+</kornte>

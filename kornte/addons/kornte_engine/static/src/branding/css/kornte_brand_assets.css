@@ -1,0 +1,163 @@
+/* Kornte Branding: replace default kornte visual identity with Kornte assets. */
+:root {
+    --kornte-logo-url: var(--kornte-pro-logo-url, none);
+    --kornte-icon-url: var(--kornte-pro-icon-url, var(--kornte-logo-url));
+}
+
+/* Login / database pages: keep the uploaded Kornte ERP logo visible above the form. */
+.o_web_login .o_login_logo,
+.o_web_login .oe_login_logo,
+.o_database_list .o_database_logo,
+.o_database_list .oe_logo {
+    background-image: var(--kornte-logo-url) !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+    min-height: 96px !important;
+}
+
+.o_web_login .o_login_logo img,
+.o_web_login .oe_login_logo img,
+.o_database_list .o_database_logo img,
+.o_database_list .oe_logo img {
+    opacity: 0 !important;
+}
+
+/* Generic kornte-logo image fallback. JS also replaces the actual src values. */
+img[src*="/web/static/img/logo"],
+img[src*="/web/static/img/kornte"],
+img[src*="kornte_logo"],
+img[src*="kornte_logo"] {
+    content: var(--kornte-pro-logo-url) !important;
+    object-fit: contain !important;
+}
+
+/* Backend title/brand fallback where the logo is rendered as a text brand. */
+.o_main_navbar .o_menu_brand.o_kornte_brand_text::after {
+    content: "Kornte ERP";
+}
+
+
+/* POS debranding fallbacks. The POS JS also replaces dynamic text, tab title, and icons. */
+.pos-logo,
+.o_pos_logo,
+.pos-branding,
+.o_pos_branding,
+.loader-logo,
+.o_loading_logo {
+    background-image: var(--kornte-logo-url) !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+}
+
+.pos-logo img,
+.o_pos_logo img,
+.pos-branding img,
+.o_pos_branding img,
+.loader-logo img,
+.o_loading_logo img,
+img[src*="/point_of_sale/static"][src*="kornte"],
+img[src*="/point_of_sale/static"][src*="logo"] {
+    content: var(--kornte-pro-logo-url) !important;
+    object-fit: contain !important;
+}
+
+/* Hide "Powered by kornte" promotion across all pages (login, portal, website footer) */
+.o_brand_promotion {
+    display: none !important;
+}
+
+
+/* Mobile: keep top navigation readable and hide Apps filter/category dropdown blocks. */
+@media (max-width: 991.98px) {
+    .o_main_navbar,
+    .o_main_navbar a,
+    .o_main_navbar button,
+    .o_main_navbar span,
+    .o_main_navbar .dropdown-toggle,
+    .o_main_navbar .o_nav_entry,
+    .o_main_navbar .o_menu_brand,
+    .o_main_navbar .breadcrumb-item,
+    .o_main_navbar .breadcrumb-item a,
+    .o_main_navbar .breadcrumb-item.active,
+    .o_main_navbar .o_menu_systray,
+    .o_main_navbar .o_menu_systray * {
+        color: #fff !important;
+    }
+
+    .o_kornte_apps_filter_dropdown_hidden,
+    .o_kornte_mobile_apps_filter_hidden {
+        display: none !important;
+        visibility: hidden !important;
+    }
+}
+
+
+/* First-paint / splash / loading branding. */
+.o_loading,
+.o_web_client .o_loading,
+.o_loading_indicator,
+.o_spinner,
+.o_blockUI,
+.o_error_dialog {
+    --kornte-loading-brand: "Kornte ERP";
+}
+
+.o_loading_logo,
+.o_home_menu_background .o_loading_logo,
+.o_web_client .o_loading_logo,
+.o_spinner::before,
+.o_blockUI::before {
+    background-image: var(--kornte-logo-url) !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+}
+
+.o_loading_logo img,
+.o_spinner img,
+.o_blockUI img,
+img[src*="/web/static/img/favicon"],
+img[src*="/web/static/img/kornte-icon"] {
+    content: var(--kornte-pro-icon-url) !important;
+}
+
+.o_loading_message,
+.o_loading_text,
+.o_blockUI .o_message,
+.o_web_client .o_loading > span {
+    font-size: 0 !important;
+}
+
+.o_loading_message::after,
+.o_loading_text::after,
+.o_blockUI .o_message::after,
+.o_web_client .o_loading > span::after {
+    content: "Kornte ERP" !important;
+    font-size: 14px !important;
+}
+
+
+/* Fast startup: remove the full-screen kornte/custom splash while retaining
+   normal inline RPC progress indicators used after the client has loaded. */
+html body > .o_loading_screen,
+html body > .o_web_client_loading,
+html body > .o_loading.o_loading_screen,
+html body > .o_blockUI.o_loading_screen,
+.o_web_client > .o_loading_screen,
+.o_web_client > .o_loading_logo {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    animation: none !important;
+    transition: none !important;
+    pointer-events: none !important;
+}
+
+/* Never animate a startup logo even if another module injects one. */
+.o_loading_logo,
+.loader-logo {
+    animation: none !important;
+    transition: none !important;
+}

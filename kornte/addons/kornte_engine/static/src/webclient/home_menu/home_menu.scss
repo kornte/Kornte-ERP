@@ -1,0 +1,545 @@
+.o_home_menu_background {
+    // 'Home menu background' design is shared with enterprise login
+    // screens and it's located in './home_menu_background.scss'
+
+    // When applied on webclient (note: we do not specify the webclient class
+    // here to avoid breaking studio custom style)
+    &:not(.o_home_menu_background_custom):not(.o_in_studio) .o_main_navbar {
+        background: transparent;
+        border-bottom-color: transparent;
+
+        .o_dropdown_active,
+        > ul > li.show > a {
+            outline: none;
+        }
+    }
+
+    &.o_home_menu_background_custom .o_home_menu {
+        background: {
+            size: cover;
+            repeat: no-repeat;
+            position: center;
+        }
+    }
+
+    .o_menu_systray {
+        --o-navbar-badge-bg: #{$o-navbar-badge-bg};
+    }
+}
+
+.o_home_menu {
+    font-size: $font-size-base;
+    scrollbar-color: #{rgba($body-color, .5)} transparent;
+
+    &::-webkit-scrollbar {
+        width: map-get($spacers, 2);
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #{rgba($body-color, .5)};
+        border-radius: $border-radius-pill;
+    }
+
+    .container {
+        width: 100%;
+        padding-inline: 16px;
+
+        &::before,
+        &::after {
+            content: none !important;
+            display: none !important;
+        }
+
+        @include media-breakpoint-up(md) {
+            width: 92vw !important;
+            max-width: $o-home-menu-container-size !important;
+        }
+
+        @media (min-width: 1280px) {
+            max-width: 1200px !important;
+        }
+    }
+
+    // Responsive Enterprise CSS Grid Launcher (8-col wide desktop, 7-col medium, 5-col tablet, 3-4-col mobile)
+    // Balanced 48px icons with clean spacing and readable two-line captions.
+    .o_apps.kornte_apps_grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: 12px;
+        row-gap: 18px;
+        align-items: start;
+        justify-items: center;
+        padding-bottom: 2.5rem;
+
+        &::before,
+        &::after {
+            content: none !important;
+            display: none !important;
+        }
+
+        @media (min-width: 576px) {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            column-gap: 16px;
+            row-gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            column-gap: 18px;
+            row-gap: 22px;
+        }
+
+        @media (min-width: 992px) {
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            column-gap: 20px;
+            row-gap: 24px;
+        }
+
+        @media (min-width: 1200px) {
+            grid-template-columns: repeat(9, minmax(0, 1fr));
+            column-gap: 20px;
+            row-gap: 24px;
+        }
+
+        @media (min-width: 1280px) {
+            grid-template-columns: repeat(10, minmax(0, 1fr));
+            column-gap: 20px;
+            row-gap: 24px;
+        }
+
+        .kornte_app_cell {
+            width: 100%;
+            min-width: 0;
+            display: flex;
+            justify-content: center;
+        }
+    }
+
+    .o_app {
+        --AppSwitcherIcon-box-shadow: var(--AppSwitcherIcon-inset-shadow, inset 0 0 0 1px rgba(0,0,0, .14)),
+            0 1px 2px rgba(0, 0, 0, .05),
+            0 4px 10px rgba(0, 0, 0, .06);
+        --AppSwitcherIcon-transition: box-shadow ease-in-out 0.14s, transform ease-in-out 0.14s;
+
+        .o_app_icon {
+            width: $o-home-menu-app-icon-max-width;
+            height: $o-home-menu-app-icon-max-width;
+            min-width: 44px;
+            min-height: 44px;
+            flex: 0 0 auto;
+            aspect-ratio: 1;
+            border-radius: 11px !important;
+            padding: $o-home-menu-app-icon-padding;
+            background-color: var(--AppSwitcherIcon-background, #{$o-home-menu-app-icon-background-color});
+            object-fit: cover;
+            transform-origin: center bottom;
+            transform: var(--AppSwitcherIcon-transform);
+            transition: var(--AppSwitcherIcon-transition);
+            box-shadow: var(--AppSwitcherIcon-box-shadow);
+
+            .fa {
+                font-size: $o-home-menu-app-icon-max-width * 0.48;
+            }
+        }
+        
+        &:hover {
+            --AppSwitcherIcon-box-shadow: var(--AppSwitcherIcon-inset-shadow, inset 0 0 0 1px rgba(0, 0, 0, 0.18)),
+                0 4px 12px rgba(0, 0, 0, 0.10),
+                0 10px 22px rgba(0, 0, 0, 0.08);
+            --AppSwitcherIcon-transform: translateY(-2px);
+        }
+
+        &:active {
+            --AppSwitcherIcon-transform: translateY(-1px) scale(.97);
+            --AppSwitcherIcon-transition: none;
+        }
+
+        .o_caption {
+            color: var(--homeMenuCaption-color, #{$o-home-menu-caption-color});
+            text-shadow: $o-home-menu-caption-shadow;
+            font-size: 0.75rem;
+            font-weight: 500;
+            line-height: 1.25;
+            letter-spacing: -0.005em;
+            margin-top: 0.4rem;
+            max-width: 100%;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: normal;
+            overflow-wrap: break-word;
+            word-break: normal;
+        }
+
+        &.o_focused {
+            background: $component-active-bg;
+            outline: 1px solid $o-action;
+            border-radius: $border-radius;
+        }
+    }
+
+    .o_dragged_app {
+        transition: transform 0.5s;
+        transform: rotate(6deg);
+        .o_app_icon {
+            box-shadow: 0 8px 15px -10px black;
+            transform: translateY(-1px);
+        }
+    }
+
+    // iOS iPhone list layout due to Apple AppStore review
+    @include media-breakpoint-down(md) {
+        &.o_ios_app {
+            .o_apps {
+                flex-direction: column;
+                font-size: $o-home-menu-font-size-base * 1.25;
+                margin-top: map-get($spacers, 1);
+                padding: 0 map-get($spacers, 2);
+
+                > *, .o_app {
+                    width: 100%;
+                }
+            }
+
+            .o_app {
+                flex-direction: row !important;
+                justify-content: initial !important;
+                background-color: rgba(255, 255, 255, 0.1);
+                padding: map-get($spacers, 3) map-get($spacers, 4) !important;
+            }
+
+            .o_app_icon {
+                width: $o-home-menu-app-icon-max-width * 0.75;
+                height: $o-home-menu-app-icon-max-width * 0.75;
+                min-width: 48px;
+                min-height: 48px;
+                margin-right: map-get($spacers, 4);
+            }
+
+            .o_caption {
+                text-align: start !important;
+            }
+        }
+
+        &:not(.o_ios_app) .o_caption {
+            font-size: $font-size-sm;
+            font-weight: $font-weight-bold;
+        }
+    }
+
+    .o_home_menu_col_10 {
+        @include media-breakpoint-up(md) {
+            flex: 0 0 auto;
+            width: 10%;
+        }
+    }
+}
+
+.o_home_menu_background_custom {
+    .o_home_menu .o_app .o_caption {
+        color: $o-home-menu-custom-caption-color;
+        text-shadow: $o-home-menu-custom-caption-shadow;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Home screen styles (Settings > Home screen). Grid is the kornte default and has no rules here.
+// Colours come from the theme variables --obs-icon-bg and --obs-home-bg.
+// ---------------------------------------------------------------------------
+
+// Tiles: the same app buttons as the grid, shown as wide coloured tiles.
+.o_home_menu.kornte_home--tiles {
+    .o_apps {
+        row-gap: 0;
+    }
+
+    .o_app.kornte_tile {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start !important;
+        gap: 0.75rem;
+        min-height: 4.25rem;
+        padding: 0.65rem 0.85rem !important;
+        border-radius: 0.75rem;
+        background: var(--obs-icon-bg, linear-gradient(135deg, #04965d 0%, #03445d 100%));
+        box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.18);
+
+        .o_app_icon {
+            flex: 0 0 auto;
+            width: 2.5rem;
+            height: 2.5rem;
+            min-width: 2.5rem;
+            min-height: 2.5rem;
+            padding: 0.35rem;
+            border-radius: 0.5rem !important;
+            background: rgba(255, 255, 255, 0.18) !important;
+            box-shadow: none;
+        }
+
+        .o_caption {
+            margin-top: 0 !important;
+            color: #ffffff;
+            font-size: 0.925rem;
+            font-weight: 600;
+            text-align: start !important;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+    }
+}
+
+// App artwork: round the actual icon image, not a padded square tile. Transparent
+// image margins stay transparent so they do not become a visible filled square.
+.o_home_menu .o_app > img.o_app_icon,
+.kornte_launcher__app-icon,
+.kornte_directory__icon,
+.o_main_navbar .o_menu_brand_icon {
+    border-radius: 10px !important;
+    background: transparent !important;
+    object-fit: cover !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+    overflow: hidden;
+}
+
+.o_home_menu .o_app > img.o_app_icon {
+    padding: 0 !important;
+}
+
+.kornte_launcher__app-icon,
+.kornte_directory__icon {
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 auto;
+}
+
+// Launcher: a search box over apps and pages, then favourites, recent records and apps.
+.kornte_launcher {
+    max-width: 48rem;
+    margin-inline: auto;
+
+    &__search {
+        padding-inline: 1rem;
+        border-radius: 6px;
+        font-size: 1.05rem;
+        box-shadow: 0 0.2rem 0.75rem rgba(0, 0, 0, 0.10);
+    }
+
+    // Each section is a light card, so its text stays readable on any home colour.
+    &__section {
+        margin-top: 1.25rem;
+        padding: 0.75rem 1rem;
+        border-radius: 0.75rem;
+        background: rgba(255, 255, 255, 0.92);
+        background: light-dark(rgba(255, 255, 255, 0.92), rgba(51, 51, 51, 0.92));
+        color: #212529;
+        color: light-dark(#212529, #b3bac2);
+        box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.08);
+    }
+
+    &__heading {
+        margin-bottom: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        // The heading sits on a light card, so it needs its own dark colour (not the home background's).
+        color: #495057;
+    }
+
+    &__chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    &__chip {
+        max-width: 16rem;
+        padding: 0.35rem 0.75rem;
+        border: 0;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.92);
+        background: light-dark(rgba(255, 255, 255, 0.92), rgba(51, 51, 51, 0.92));
+        color: #212529;
+        color: light-dark(#212529, #b3bac2);
+        box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__empty {
+        margin: 0;
+        font-size: 0.9rem;
+    }
+
+    &__list {
+        overflow: hidden;
+        border-radius: 0.5rem;
+        background: rgba(255, 255, 255, 0.94);
+        background: light-dark(rgba(255, 255, 255, 0.94), rgba(51, 51, 51, 0.94));
+        color: #212529;
+        color: light-dark(#212529, #b3bac2);
+    }
+
+    &__row {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        width: 100%;
+        padding: 0.6rem 1rem;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        text-align: start;
+
+        &:hover,
+        &:focus-visible {
+            background: rgba(0, 0, 0, 0.06);
+        }
+    }
+
+    &__row-name {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__row-app {
+        flex: 0 0 auto;
+        opacity: 0.65;
+        white-space: nowrap;
+    }
+
+    &__apps {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+        gap: 0.45rem;
+    }
+
+    &__app {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-width: 0;
+        padding: 0.4rem 0.65rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: rgba(255, 255, 255, 0.92);
+        background: light-dark(rgba(255, 255, 255, 0.92), rgba(51, 51, 51, 0.92));
+        color: #212529;
+        color: light-dark(#212529, #b3bac2);
+        text-align: start;
+        box-shadow: 0 0.125rem 0.35rem rgba(0, 0, 0, 0.06);
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+
+        &:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.1);
+        }
+    }
+
+    &__app-icon {
+        flex: 0 0 auto;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 0.3rem;
+    }
+
+    &__app-name {
+        font-size: 0.825rem;
+        font-weight: 500;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+// Directory: every app in A-Z order, with its pages listed under it. Flows in two columns.
+.kornte_directory {
+    max-width: 60rem;
+    margin-inline: auto;
+    columns: 2 18rem;
+    column-gap: 2rem;
+
+    &__group {
+        break-inside: avoid;
+        margin-bottom: 1rem;
+    }
+
+    &__letter {
+        display: inline-block;
+        min-width: 2rem;
+        margin-bottom: 0.5rem;
+        padding: 0 0.6rem;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.92);
+        background: light-dark(rgba(255, 255, 255, 0.92), rgba(51, 51, 51, 0.92));
+        color: #212529;
+        color: light-dark(#212529, #b3bac2);
+        font-size: 1.05rem;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    &__app {
+        margin-bottom: 0.75rem;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.5rem;
+        background: rgba(255, 255, 255, 0.94);
+        background: light-dark(rgba(255, 255, 255, 0.94), rgba(51, 51, 51, 0.94));
+        color: #212529;
+        color: light-dark(#212529, #b3bac2);
+        box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.08);
+        break-inside: avoid;
+    }
+
+    &__title {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        width: 100%;
+        padding: 0.25rem 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font-weight: 600;
+        text-align: start;
+    }
+
+    &__icon {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    &__pages {
+        margin-top: 0.25rem;
+    }
+
+    &__page {
+        display: block;
+        width: 100%;
+        padding: 0.2rem 0.5rem;
+        border: 0;
+        border-radius: 0.25rem;
+        background: transparent;
+        color: inherit;
+        font-size: 0.875rem;
+        text-align: start;
+
+        &:hover,
+        &:focus-visible {
+            background: rgba(0, 0, 0, 0.06);
+        }
+    }
+
+    &__group-label {
+        padding: 0.4rem 0.5rem 0.1rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        opacity: 0.7;
+    }
+}
