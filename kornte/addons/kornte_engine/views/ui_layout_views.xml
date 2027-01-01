@@ -75,24 +75,22 @@
     <record id="res_config_settings_view_form_layouts" model="ir.ui.view">
         <field name="name">res.config.settings.view.form.layouts</field>
         <field name="model">res.config.settings</field>
-        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="inherit_id" ref="kornte_engine.res_config_settings_view_form_kornte"/>
         <field name="priority" eval="95"/>
         <field name="arch" type="xml">
-            <xpath expr="//form" position="inside">
-                <app data-string="Interface" string="Interface" name="kornte_interface">
-                    <block title="Interface layouts" name="kornte_interface_layouts">
-                        <setting id="kornte_default_layout_setting"
-                                 string="Default interface layout"
-                                 help="The layout a user starts on. Each user can change it in the appearance dialog, and retired layouts are never offered.">
-                            <field name="kornte_default_layout"/>
-                        </setting>
-                        <setting id="kornte_manage_layouts" string="All layouts"
-                                 help="Every layout this installation offers, with a structural preview.">
-                            <button type="action" name="%(action_kornte_ui_layouts)d"
-                                    string="Open the layout catalogue" class="btn-link"/>
-                        </setting>
-                    </block>
-                </app>
+            <xpath expr="//app[@name='kornte_engine']" position="inside">
+                <block title="Interface layouts" name="kornte_interface_layouts" class="kornte_settings_block">
+                    <setting id="kornte_default_layout_setting"
+                             string="Default interface layout"
+                             help="The layout a user starts on. Each user can change it in the appearance dialog, and retired layouts are never offered.">
+                        <field name="kornte_default_layout"/>
+                    </setting>
+                    <setting id="kornte_manage_layouts" string="All layouts"
+                             help="Every layout this installation offers, with a structural preview.">
+                        <button type="action" name="%(action_kornte_ui_layouts)d"
+                                string="Open the layout catalogue" class="btn-link"/>
+                    </setting>
+                </block>
             </xpath>
         </field>
     </record>
