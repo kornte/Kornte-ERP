@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <!-- Consumes System Administration's ACL selector; no standalone res.groups.privilege -->
+    <record id="group_activator_admin" model="res.groups">
+        <field name="name">Activation Administrator</field>
+        <field name="privilege_id" eval="False"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Can view activation status, run checks, and manage internal activation controls. Does not grant licence issuance authority.</field>
+    </record>
+</kornte>

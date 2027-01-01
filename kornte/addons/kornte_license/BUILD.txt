@@ -1,0 +1,5 @@
+kornte_license build 1.0.5+bridge1
+Added: services/platform_guard.py (platform guard compatibility bridge)
+Fixed: ImportError MINIMUM_KORNTE_ENGINE_VERSION on platforms whose
+       kornte/kornte_entitlement_guard.py still uses the pro_engine names.
+If this file is missing from your installation, you are running the older bundle.

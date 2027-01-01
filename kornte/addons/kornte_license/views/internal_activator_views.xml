@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <record id="view_kornte_internal_activator_form" model="ir.ui.view">
+        <field name="name">kornte.internal.activator.form</field>
+        <field name="model">kornte.internal.activator</field>
+        <field name="arch" type="xml">
+            <form string="Kornte Internal Activation" create="0" delete="0" edit="0">
+                <header>
+                    <button name="action_run_check"
+                            type="object"
+                            string="Run Self-Check"
+                            class="btn-primary"/>
+                    <button name="action_pause_activation"
+                            type="object"
+                            string="Pause (Restore KPL-1 Enforcement)"
+                            class="btn-outline-danger ms-1"
+                            invisible="state != 'active'"
+                            confirm="Pause internal full activation and immediately restore standard kornte_engine KPL-1 licensing checks? No data will be deleted."/>
+                    <button name="action_enable_activation"
+                            type="object"
+                            string="Enable Full Activation"
+                            class="btn-success ms-1"
+                            invisible="state == 'active'"/>
+                    <button name="action_open_local_license"
+                            type="object"
+                            string="Open License Status"
+                            class="btn-secondary ms-1"/>
+                    <field name="state" widget="statusbar" statusbar_visible="active,paused"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning mb-3" role="alert">
+                        <strong>RESTRICTED INTERNAL / OWNER DEPLOYMENT ONLY.</strong>
+                        Do not distribute this addon in customer packages or public releases.
+                        It activates Kornte through <code>kornte_license</code>'s official platform-authority hook
+                        without modifying core files, forging signing keys, or deleting existing license/trial history.
+                    </div>
+                    <div class="alert alert-danger mb-3" role="alert" invisible="not disable_override_active">
+                        <strong>Override Detected:</strong>
+                        <code>kornte_engine.disable_platform_auto_unlock</code> is set to <code>1</code>, so internal
+                        activation is currently suppressed. Clear that system parameter to re-enable.
+                    </div>
+                    <div class="oe_title mb-2">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <group string="Runtime Summary">
+                                <field name="database_name"/>
+                                <field name="activation_enabled"/>
+                                <field name="marketplace_installed"/>
+                                <field name="env_license_role"/>
+                                <field name="disable_override_active"/>
+                            </group>
+                        </div>
+                        <div class="col-md-6">
+                            <group string="Activation Audit &amp; Coverage">
+                                <field name="activated_at"/>
+                                <field name="activated_by"/>
+                                <field name="last_checked_at"/>
+                                <field name="installed_kpl1_count"/>
+                                <field name="entitled_kpl1_count"/>
+                                <field name="blocked_kpl1_count"/>
+                            </group>
+                        </div>
+                    </div>
+                    <group string="Active Seat &amp; ESS Policies">
+                        <field name="seat_policy_summary"/>
+                        <field name="ess_policy_summary"/>
+                    </group>
+                    <notebook>
+                        <page string="Installed KPL-1 Apps">
+                            <field name="line_ids" nolabel="1">
+                                <list create="0" delete="0" edit="0"
+                                      decoration-success="entitled"
+                                      decoration-danger="not entitled">
+                                    <field name="module_name"/>
+                                    <field name="app_title"/>
+                                    <field name="version"/>
+                                    <field name="license_tag"/>
+                                    <field name="entitled" widget="boolean"/>
+                                    <field name="entitlement_state"/>
+                                    <field name="data_preserved" widget="boolean"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <data noupdate="1">
+        <record id="kornte_internal_activator_singleton" model="kornte.internal.activator">
+            <field name="name">Kornte Internal Full Activation</field>
+        </record>
+    </data>
+
+    <record id="action_kornte_internal_activator_window" model="ir.actions.act_window">
+        <field name="name">Activation</field>
+        <field name="res_model">kornte.internal.activator</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="kornte_internal_activator_singleton"/>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem id="menu_kornte_internal_activator_status"
+              name="Internal Activation"
+              parent="menu_kornte_license_root"
+              action="action_kornte_internal_activator_window"
+              sequence="29"
+              groups="base.group_system"/>
+</kornte>

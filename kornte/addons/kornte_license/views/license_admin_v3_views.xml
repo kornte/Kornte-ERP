@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <!-- Lightweight Backend License Administration (Prompt §8 — NO marketplace catalog clutter) -->
+    <record id="view_kornte_local_license_form_v3" model="ir.ui.view">
+        <field name="name">kornte.local.license.form.v3</field>
+        <field name="model">kornte.local.license</field>
+        <field name="inherit_id" ref="kornte_license.view_kornte_local_license_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_file_import_wizard" type="object" string="Preview &amp; Import (.klic)" class="btn-secondary" groups="base.group_system"/>
+                <button name="action_ui_sync_entitlements" type="object" string="Sync Entitlements" class="btn-secondary" groups="base.group_system"/>
+                <button name="action_download_license_info" type="object" string="Download License Info" class="btn-secondary"/>
+                <button name="action_download_installation_request" type="object" string="Offline Request (.kreq)" class="btn-secondary" groups="base.group_system"/>
+                <button name="action_download_deactivation_proof" type="object" string="Download Transfer Receipt (.kdeact)" class="btn-secondary" groups="base.group_system" invisible="vault_sealed or not last_deactivation_proof"/>
+                <button name="action_open_frontend_portal" type="object" string="Frontend Activation UI" class="btn-secondary"/>
+                <button name="action_ui_deactivate_installation" type="object" string="Deactivate Installation" class="btn-outline-danger" groups="base.group_system" invisible="not vault_sealed" confirm="Deactivate this installation to transfer the license? All customer data and user accounts remain preserved. A signed .kdeact receipt will be downloaded."/>
+            </xpath>
+            <!-- Hide legacy Validate Lease button when sealed in AES-256-GCM host vault -->
+            <xpath expr="//button[@name='action_validate']" position="attributes">
+                <attribute name="invisible">vault_sealed or not lease_token</attribute>
+            </xpath>
+            <!-- Hide raw plaintext lease_token when sealed in AES-256-GCM host vault -->
+            <xpath expr="//field[@name='lease_token']/parent::group" position="attributes">
+                <attribute name="invisible">vault_sealed</attribute>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <div class="alert alert-danger mt-2" role="alert" invisible="not clone_conflict_detected">
+                    <strong>Duplicate / Clone Conflict Detected:</strong> Ultra-License rejected a stale activation nonce. Verify single-installation binding or deactivate the duplicate instance. Customer data remains preserved.
+                </div>
+                <div class="alert alert-warning mt-2" role="status" invisible="not license_warnings">
+                    <strong>License Warnings:</strong>
+                    <field name="license_warnings" readonly="1" nolabel="1"/>
+                </div>
+                <notebook>
+                    <page string="Overview &amp; Vault Security" name="v3_overview">
+                        <group>
+                            <group string="Sealed License Identity">
+                                <field name="vault_sealed" readonly="1"/>
+                                <field name="vault_location_masked" readonly="1"/>
+                                <field name="vault_envelope_sha256" readonly="1" groups="base.group_system"/>
+                                <field name="installation_id_code" readonly="1"/>
+                                <field name="instance_pubkey_thumbprint" readonly="1" groups="base.group_system"/>
+                                <field name="marketplace_installed" readonly="1"/>
+                                <field name="active_license_uuid" readonly="1"/>
+                                <field name="active_license_version" readonly="1"/>
+                                <field name="product_identifier" readonly="1"/>
+                                <field name="licensed_edition" readonly="1"/>
+                            </group>
+                            <group string="Model, Entitlements &amp; Channel">
+                                <field name="license_type" readonly="1"/>
+                                <field name="billing_model" readonly="1"/>
+                                <field name="is_perpetual" readonly="1"/>
+                                <field name="starter_quantity" readonly="1" invisible="not starter_quantity"/>
+                                <field name="license_start_at" readonly="1"/>
+                                <field name="is_trial_active" readonly="1"/>
+                                <field name="trial_expires_at" readonly="1" invisible="not is_trial_active"/>
+                                <field name="support_eligible" readonly="1"/>
+                                <field name="support_tier" readonly="1"/>
+                                <field name="support_expires_at" readonly="1"/>
+                                <field name="security_updates_until" readonly="1"/>
+                                <field name="available_updates_note" readonly="1"/>
+                                <field name="offline_recheck_days" readonly="1"/>
+                                <field name="next_verification_at" readonly="1"/>
+                                <field name="issuing_authority_name" readonly="1"/>
+                                <field name="purchase_channel" readonly="1"/>
+                                <field name="source_order_ref" readonly="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Full Operational System-User Seats">
+                                <field name="licensed_total_users" readonly="1"/>
+                                <field name="seat_usage" readonly="1"/>
+                                <field name="seat_available" readonly="1"/>
+                                <field name="weighted_user_usage" readonly="1"/>
+                                <field name="licensed_concurrent_users" readonly="1"/>
+                                <field name="over_seat_limit" readonly="1"/>
+                            </group>
+                            <group string="Employee Self-Service (ESS) &amp; Workforce (Separate)">
+                                <field name="ess_seat_capacity" readonly="1"/>
+                                <field name="ess_seat_usage" readonly="1"/>
+                                <field name="ess_seat_active" readonly="1"/>
+                                <field name="ess_seat_invited" readonly="1"/>
+                                <field name="ess_seat_suspended" readonly="1"/>
+                                <field name="ess_seat_available" readonly="1"/>
+                                <field name="ess_tier" readonly="1"/>
+                                <field name="ess_seat_policy_status" readonly="1"/>
+                                <field name="employee_records_total" readonly="1"/>
+                                <field name="device_only_employees_count" readonly="1"/>
+                                <field name="licensed_portal_users" readonly="1"/>
+                                <field name="portal_user_usage" readonly="1"/>
+                            </group>
+                            <group string="Installation Allowance">
+                                <field name="max_installations" readonly="1"/>
+                                <field name="active_installations_count" readonly="1"/>
+                                <field name="is_agency_license" readonly="1"/>
+                                <field name="non_prod_slots" readonly="1"/>
+                            </group>
+                        </group>
+                        <div class="mt-3 p-3 border rounded bg-light d-flex flex-wrap gap-2 align-items-center justify-content-between">
+                            <div>
+                                <strong>Need additional applications, seats, Starter quantities (5–500), or perpetual licenses?</strong>
+                                <div class="text-muted small">Standard Kornte ERP stays decoupled from marketplace purchasing. Use an authorized Ultra-License channel:</div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button name="action_open_ultrademark_store" type="object" string="Ultrademark Direct" class="btn-secondary btn-sm"/>
+                                <button name="action_open_kornte_marketplace_store" type="object" string="Kornte Marketplace" class="btn-secondary btn-sm"/>
+                                <button name="action_ui_migrate_legacy_license" type="object" string="Migrate Legacy Records" class="btn-link btn-sm" groups="base.group_system"/>
+                            </div>
+                        </div>
+                    </page>
+                    <page string="Licensed Applications &amp; Hybrid Quotas" name="v3_apps">
+                        <field name="app_quota_ids">
+                            <list string="Licensed Applications" editable="bottom" create="0" delete="0">
+                                <field name="app_name" readonly="1"/>
+                                <field name="app_code" readonly="1"/>
+                                <field name="entitlement_id" readonly="1"/>
+                                <field name="is_enabled" widget="boolean" readonly="1"/>
+                                <field name="is_installed" widget="boolean" readonly="1"/>
+                                <field name="ownership" widget="badge" readonly="1"/>
+                                <field name="max_app_users" readonly="1"/>
+                                <field name="assigned_user_count" readonly="1"/>
+                                <field name="over_capacity" readonly="1"/>
+                                <field name="assigned_user_ids" widget="many2many_tags"/>
+                                <field name="update_until" readonly="1"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="Version History &amp; Audit Trail" name="v3_history">
+                        <field name="history_ids" readonly="1">
+                            <list string="License Audit History" create="0" delete="0" edit="0">
+                                <field name="create_date"/>
+                                <field name="event_type" widget="badge"/>
+                                <field name="source"/>
+                                <field name="license_version"/>
+                                <field name="purchase_channel"/>
+                                <field name="summary"/>
+                                <field name="actor_id"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Import Activation File (.klic) Wizard -->
+    <record id="view_kornte_license_file_import_wizard" model="ir.ui.view">
+        <field name="name">kornte.license.file.import.wizard.form</field>
+        <field name="model">kornte.license.file.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import Signed Activation File (.klic)">
+                <group>
+                    <field name="activation_file" filename="filename"/>
+                    <field name="filename" invisible="1"/>
+                    <field name="actor_note" placeholder="e.g. Q4 Starter 50-user upgrade"/>
+                    <field name="preview_state" invisible="1"/>
+                </group>
+                <div class="alert alert-success" role="status" invisible="preview_state != 'valid'">
+                    <field name="preview_message" readonly="1" nolabel="1"/>
+                </div>
+                <div class="alert alert-danger" role="alert" invisible="preview_state != 'invalid'">
+                    <field name="preview_message" readonly="1" nolabel="1"/>
+                </div>
+                <footer>
+                    <button name="action_validate_preview" type="object" string="Validate &amp; Preview" class="btn-secondary"/>
+                    <button name="action_confirm_import" type="object" string="Confirm &amp; Seal into Vault" class="btn-primary"/>
+                    <button string="Cancel" class="btn-link" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- User Category Counting Rules View -->
+    <record id="view_kornte_license_user_category_rule_list" model="ir.ui.view">
+        <field name="name">kornte.license.user.category.rule.list</field>
+        <field name="model">kornte.license.user.category.rule</field>
+        <field name="arch" type="xml">
+            <list string="User Category Seat Counting Rules" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="seat_weight"/>
+                <field name="counts_toward_total"/>
+                <field name="group_xmlid"/>
+                <field name="description"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_kornte_license_user_category_rules" model="ir.actions.act_window">
+        <field name="name">User Category Seat Rules</field>
+        <field name="res_model">kornte.license.user.category.rule</field>
+        <field name="view_mode">list</field>
+    </record>
+</kornte>

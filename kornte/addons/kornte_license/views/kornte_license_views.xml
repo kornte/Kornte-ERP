@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <!-- Premium Executive Licensing & Offline Activation Console -->
+    <record id="view_kornte_license_installation_form" model="ir.ui.view">
+        <field name="name">kornte.license.installation.form</field>
+        <field name="model">kornte.license.installation</field>
+        <field name="arch" type="xml">
+            <form string="Kornte License Console" create="0" delete="0">
+                <header>
+                    <button name="action_activate_offline" type="object" string="Activate Offline License"
+                            class="btn-primary" icon="fa-key" title="Activate Offline License"/>
+                    <button name="action_sync_app_registry" type="object" string="Sync Entitlements"
+                            class="btn-secondary" icon="fa-refresh"/>
+                    <button name="action_open_app_entitlements" type="object" string="View App Entitlements"
+                            class="btn-secondary" icon="fa-cubes"/>
+                    <button name="action_apply_revocation_file" type="object" string="Apply Revocation (.krev)"
+                            class="btn-secondary" icon="fa-ban"/>
+                    <button name="action_deactivate_for_transfer" type="object" string="Deactivate / Transfer"
+                            class="btn-outline-danger" icon="fa-exchange"
+                            invisible="state != 'licensed'"
+                            confirm="Deactivating this license will allow transferring it to another installation. All existing customer data and user accounts remain preserved. Continue?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="unlicensed,trial,licensed,expired,suspended"/>
+                </header>
+                <sheet>
+                    <!-- Executive Hero Banner -->
+                    <div class="d-flex flex-wrap justify-content-between align-items-center p-4 mb-4 rounded-3 border bg-light">
+                        <div>
+                            <div class="text-uppercase small fw-bold text-primary mb-1">
+                                Kornte Licensing Engine · Ed25519 Offline Verification
+                            </div>
+                            <h1 class="mb-1">
+                                <field name="name" readonly="1" class="fw-bold"/>
+                            </h1>
+                            <div class="text-muted">
+                                <field name="status_message" readonly="1"/>
+                            </div>
+                        </div>
+                        <div class="text-end mt-2 mt-md-0">
+                            <span class="badge rounded-pill text-bg-success fs-6 px-3 py-2" invisible="state != 'licensed'">
+                                <i class="fa fa-check-circle me-1" title="Licensed"/> Licensed &amp; Active
+                            </span>
+                            <span class="badge rounded-pill text-bg-info fs-6 px-3 py-2" invisible="state != 'trial'">
+                                <i class="fa fa-clock-o me-1" title="Trial"/> Evaluation Trial
+                            </span>
+                            <span class="badge rounded-pill text-bg-warning fs-6 px-3 py-2" invisible="state != 'unlicensed'">
+                                <i class="fa fa-exclamation-triangle me-1" title="Unlicensed"/> Unlicensed
+                            </span>
+                            <span class="badge rounded-pill text-bg-danger fs-6 px-3 py-2" invisible="state not in ('expired', 'suspended', 'invalid')">
+                                <i class="fa fa-times-circle me-1" title="Attention"/> Attention Required
+                            </span>
+                            <div class="small text-muted mt-2">
+                                <field name="validity_display" readonly="1"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning mb-3" role="alert" invisible="not user_limit_warning">
+                        <i class="fa fa-exclamation-circle me-2" title="Warning"/>
+                        <field name="user_limit_warning"/>
+                    </div>
+
+                    <!-- 4-Card KPI Strip -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3 col-sm-6">
+                            <div class="card h-100 border shadow-sm">
+                                <div class="card-body">
+                                    <div class="text-muted small text-uppercase fw-semibold">Active Licensed Users</div>
+                                    <div class="fs-2 fw-bold text-primary my-1">
+                                        <field name="active_licensed_users" readonly="1"/>
+                                    </div>
+                                    <div class="small text-muted">
+                                        Capacity: <field name="user_limit_display" readonly="1" class="fw-semibold"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="card h-100 border shadow-sm">
+                                <div class="card-body">
+                                    <div class="text-muted small text-uppercase fw-semibold">Remaining User Seats</div>
+                                    <div class="fs-2 fw-bold text-success my-1">
+                                        <field name="remaining_users" readonly="1"/>
+                                    </div>
+                                    <div class="small text-muted">
+                                        Excludes employees &amp; portal users
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="card h-100 border shadow-sm">
+                                <div class="card-body">
+                                    <div class="text-muted small text-uppercase fw-semibold">Entitled Premium Apps</div>
+                                    <div class="fs-2 fw-bold text-dark my-1">
+                                        <field name="entitled_apps_count" readonly="1"/> / <field name="installed_apps_count" readonly="1"/>
+                                    </div>
+                                    <div class="small text-muted">
+                                        Installed modules covered
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="card h-100 border shadow-sm">
+                                <div class="card-body">
+                                    <div class="text-muted small text-uppercase fw-semibold">Key Reference</div>
+                                    <div class="fs-5 fw-bold font-monospace text-dark my-2 text-truncate">
+                                        <field name="active_key_ref" readonly="1"/>
+                                    </div>
+                                    <div class="small text-muted">
+                                        <field name="classification" readonly="1"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4" invisible="unlimited_users or state != 'licensed'">
+                        <div class="d-flex justify-content-between small text-muted mb-1">
+                            <span>Operational User Seat Utilization</span>
+                            <span><field name="user_usage_percent" readonly="1"/>%</span>
+                        </div>
+                        <field name="user_usage_percent" widget="progressbar" nolabel="1"/>
+                    </div>
+
+                    <notebook>
+                        <page string="Offline Activation (.klic / Key)" name="offline_activation">
+                            <div class="alert alert-info mb-3" role="status">
+                                <strong>Offline Activation:</strong> Upload a signed <code>.klic</code> license file or paste a signed
+                                <code>KRNL3</code> license token below, then click <strong>Activate Offline License</strong>.
+                                No internet connection is required — signatures are verified locally using Ed25519.
+                            </div>
+                            <group>
+                                <group string="Upload License File">
+                                    <field name="license_file_data" filename="license_file_name" string="License File (.klic / .json)"/>
+                                    <field name="license_file_name" invisible="1"/>
+                                </group>
+                                <group string="Or Paste Signed Token">
+                                    <field name="license_key_input" nolabel="1" colspan="2"
+                                           placeholder="Paste signed KRNL3.... license key/token here"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="License Identity &amp; User Policy" name="identity_policy">
+                            <group>
+                                <group string="Verified License Identity">
+                                    <field name="active_license_id"/>
+                                    <field name="active_key_ref"/>
+                                    <field name="customer_name"/>
+                                    <field name="classification"/>
+                                    <field name="activation_policy"/>
+                                    <field name="installation_entitlement"/>
+                                    <field name="is_perpetual"/>
+                                    <field name="issued_at"/>
+                                    <field name="activated_at"/>
+                                    <field name="expires_at" invisible="is_perpetual"/>
+                                    <field name="database_uuid"/>
+                                    <field name="domain_binding" invisible="not domain_binding"/>
+                                </group>
+                                <group string="User-Limit &amp; Application Scope">
+                                    <field name="active_licensed_users"/>
+                                    <field name="unlimited_users"/>
+                                    <field name="user_limit" invisible="unlimited_users"/>
+                                    <field name="remaining_users"/>
+                                    <field name="portal_users_count"/>
+                                    <field name="employee_records_count"/>
+                                    <field name="licensed_apps_display"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Revocation &amp; Installation Transfer" name="revocation_transfer">
+                            <div class="alert alert-secondary mb-3" role="status">
+                                <strong>Controlled Transfer &amp; Revocation:</strong> Customer business data and user accounts are
+                                always preserved during license deactivation, transfer, or revocation.
+                            </div>
+                            <group>
+                                <field name="revocation_file_data" filename="revocation_file_name" string="Signed Revocation Record (.krev)"/>
+                                <field name="revocation_file_name" invisible="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_kornte_license_installation" model="ir.actions.act_window">
+        <field name="name">License Status &amp; Activation</field>
+        <field name="res_model">kornte.license.installation</field>
+        <field name="view_mode">form,list</field>
+    </record>
+
+    <record id="action_kornte_license_installation_open" model="ir.actions.server">
+        <field name="name">License Status &amp; Activation</field>
+        <field name="model_id" ref="model_kornte_license_installation"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_installation()</field>
+    </record>
+
+    <!-- Premium Application Registry Views -->
+    <record id="view_kornte_license_app_registry_list" model="ir.ui.view">
+        <field name="name">kornte.license.app.registry.list</field>
+        <field name="model">kornte.license.app.registry</field>
+        <field name="arch" type="xml">
+            <list string="Premium Application Entitlements" create="0" delete="0">
+                <field name="app_name"/>
+                <field name="technical_name"/>
+                <field name="classification"/>
+                <field name="is_installed"/>
+                <field name="version_info"/>
+                <field name="entitlement_state" widget="badge"
+                       decoration-success="entitlement_state == 'licensed'"
+                       decoration-info="entitlement_state == 'trial'"
+                       decoration-warning="entitlement_state in ('unlicensed', 'not_covered')"
+                       decoration-danger="entitlement_state in ('expired', 'suspended', 'invalid')"/>
+                <field name="entitled"/>
+                <field name="unlimited_users"/>
+                <field name="applicable_user_limit"/>
+                <field name="status_reason"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_kornte_license_app_registry" model="ir.actions.act_window">
+        <field name="name">Application Entitlements</field>
+        <field name="res_model">kornte.license.app.registry</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Audit Log Views -->
+    <record id="view_kornte_license_audit_list" model="ir.ui.view">
+        <field name="name">kornte.license.audit.list</field>
+        <field name="model">kornte.license.audit</field>
+        <field name="arch" type="xml">
+            <list string="Licensing Audit Log" create="0" edit="0" delete="0">
+                <field name="create_date" string="Timestamp"/>
+                <field name="event_type"/>
+                <field name="key_ref"/>
+                <field name="license_id"/>
+                <field name="actor_id"/>
+                <field name="summary"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_kornte_license_audit" model="ir.actions.act_window">
+        <field name="name">License Audit Log</field>
+        <field name="res_model">kornte.license.audit</field>
+        <field name="view_mode">list</field>
+    </record>
+</kornte>

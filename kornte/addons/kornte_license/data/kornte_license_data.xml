@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte noupdate="1">
+    <record id="kornte_license_installation_primary" model="kornte.license.installation">
+        <field name="name">Primary Kornte Installation</field>
+    </record>
+</kornte>

@@ -1,0 +1,40 @@
+# -*- coding: utf-8 -*-
+{
+    "name": "Kornte License",
+    "summary": "Authoritative licensing engine: activation, license-server connection, offline Ed25519 verification, entitlement management, seat enforcement, installation identity, trial ledger and user-limit enforcer",
+    "version": "1.0.5",
+    "category": "Administration/Licensing",
+    "author": "Ultra-Demark / Kornte",
+    "website": "https://kornte.com",
+    # The licensing *mechanism* ships as free software so that it can always be installed
+    # first and take ownership of entitlement enforcement. Premium applications remain KPL-1.
+    "license": "LGPL-3",
+    "depends": ["base", "mail", "web", "portal", "base_setup"],
+    "external_dependencies": {
+        "python": ["cryptography"],
+    },
+    "data": [
+        "security/kornte_license_security.xml",
+        "security/kornte_license_groups.xml",
+        "security/kornte_security_rules.xml",
+        "security/internal_activator_security.xml",
+        "security/ir.model.access.csv",
+        "data/kornte_license_data.xml",
+        "data/offline_validation_cron.xml",
+        "views/kornte_license_views.xml",
+        "views/kornte_license_generator_views.xml",
+        "views/runtime_license_views.xml",
+        "views/license_admin_v3_views.xml",
+        "views/installation_identity_views.xml",
+        "views/ultra_licensing_views.xml",
+        "views/license_portal_templates.xml",
+        "views/kornte_license_menus.xml",
+        "views/dependency_and_security_views.xml",
+        "views/internal_activator_views.xml",
+    ],
+    "installable": True,
+    "application": False,
+    "auto_install": ["base"],
+    "post_init_hook": "post_init_hook",
+    "uninstall_hook": "uninstall_hook",
+}

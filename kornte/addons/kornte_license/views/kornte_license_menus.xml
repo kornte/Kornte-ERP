@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <!-- Customer-facing licensing menus live under Settings/Administration and Kornte Admin (not a standalone top-level app) -->
+    <menuitem id="menu_kornte_license_root"
+              name="Kornte License"
+              parent="base.menu_administration"
+              sequence="95"
+              groups="base.group_system,kornte_license.group_kornte_license_customer_admin,kornte_license.group_kornte_license_internal_issuer"/>
+
+    <!-- Customer-facing menus -->
+    <menuitem id="menu_kornte_license_status"
+              name="License Status &amp; Activation"
+              parent="menu_kornte_license_root"
+              action="action_kornte_license_installation_open"
+              sequence="10"
+              groups="base.group_system,kornte_license.group_kornte_license_customer_admin"/>
+
+    <menuitem id="menu_kornte_license_apps"
+              name="Application Entitlements"
+              parent="menu_kornte_license_root"
+              action="action_kornte_license_app_registry"
+              sequence="20"
+              groups="kornte_license.group_kornte_license_customer_admin"/>
+
+    <menuitem id="menu_kornte_license_audit"
+              name="Audit Log"
+              parent="menu_kornte_license_root"
+              action="action_kornte_license_audit"
+              sequence="30"
+              groups="kornte_license.group_kornte_license_customer_admin,kornte_license.group_kornte_license_internal_issuer"/>
+
+    <!-- Ultra-Demark Internal Operations ONLY (hidden from ordinary customers) -->
+    <menuitem id="menu_kornte_license_internal_root"
+              name="Internal Issuance (Ultra-Demark)"
+              parent="menu_kornte_license_root"
+              sequence="90"
+              groups="kornte_license.group_kornte_license_internal_issuer"/>
+
+    <menuitem id="menu_kornte_license_generator"
+              name="Offline License Generator"
+              parent="menu_kornte_license_internal_root"
+              action="action_kornte_license_batch"
+              sequence="10"
+              groups="kornte_license.group_kornte_license_internal_issuer"/>
+
+    <menuitem id="menu_kornte_license_inventory"
+              name="License Inventory"
+              parent="menu_kornte_license_internal_root"
+              action="action_kornte_license_issued"
+              sequence="20"
+              groups="kornte_license.group_kornte_license_internal_issuer"/>
+</kornte>

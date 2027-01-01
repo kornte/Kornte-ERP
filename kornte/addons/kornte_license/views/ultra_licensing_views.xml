@@ -1,0 +1,129 @@
+<kornte>
+    <record id="view_kornte_instance_allocation_list" model="ir.ui.view">
+        <field name="name">kornte.instance.allocation.list</field>
+        <field name="model">kornte.instance.allocation</field>
+        <field name="arch" type="xml">
+            <list string="Licensed Instance Allocations">
+                <field name="name"/>
+                <field name="instance_code"/>
+                <field name="environment" widget="badge"/>
+                <field name="commercial_model"/>
+                <field name="canonical_hostname"/>
+                <field name="counts_toward_cap"/>
+                <field name="last_verified_at"/>
+                <field name="next_check_due_at"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'" decoration-warning="state == 'suspended'" decoration-muted="state == 'decommissioned'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_kornte_instance_allocation_form" model="ir.ui.view">
+        <field name="name">kornte.instance.allocation.form</field>
+        <field name="model">kornte.instance.allocation</field>
+        <field name="arch" type="xml">
+            <form string="Licensed Instance Allocation">
+                <header>
+                    <button name="action_decommission" type="object" string="Decommission / Release Slot"
+                            class="btn-secondary" invisible="state == 'decommissioned'" groups="base.group_system"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,active,suspended,decommissioned"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Instance Identity">
+                            <field name="name"/>
+                            <field name="instance_code"/>
+                            <field name="canonical_hostname"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group string="Licensing &amp; Environment">
+                            <field name="environment"/>
+                            <field name="commercial_model"/>
+                            <field name="counts_toward_cap"/>
+                            <field name="last_verified_at"/>
+                            <field name="next_check_due_at"/>
+                        </group>
+                    </group>
+                    <group string="Supplementary Signals (Never Sole Identity)">
+                        <field name="last_seen_ip"/>
+                        <field name="local_agent_mac_hash"/>
+                    </group>
+                    <field name="notes" placeholder="Optional deployment notes..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_kornte_instance_allocations" model="ir.actions.act_window">
+        <field name="name">Instance Allocations</field>
+        <field name="res_model">kornte.instance.allocation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_kornte_identity_migration_list" model="ir.ui.view">
+        <field name="name">kornte.identity.migration.list</field>
+        <field name="model">kornte.identity.migration</field>
+        <field name="arch" type="xml">
+            <list string="Installation Migrations &amp; Transfers">
+                <field name="reference"/>
+                <field name="workflow_type"/>
+                <field name="allocation_id"/>
+                <field name="source_hostname"/>
+                <field name="target_hostname"/>
+                <field name="preserves_trial_anchor"/>
+                <field name="state" widget="badge" decoration-success="state == 'completed'" decoration-info="state == 'approved'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_kornte_identity_migration_form" model="ir.ui.view">
+        <field name="name">kornte.identity.migration.form</field>
+        <field name="model">kornte.identity.migration</field>
+        <field name="arch" type="xml">
+            <form string="Installation Migration / Recovery">
+                <header>
+                    <button name="action_approve_and_apply" type="object" string="Approve &amp; Apply Transfer"
+                            class="btn-primary" invisible="state != 'draft'" groups="base.group_system"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,completed,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="reference"/>
+                            <field name="workflow_type"/>
+                            <field name="allocation_id"/>
+                            <field name="preserves_trial_anchor"/>
+                        </group>
+                        <group>
+                            <field name="source_hostname"/>
+                            <field name="target_hostname"/>
+                            <field name="requested_by_id"/>
+                            <field name="approved_by_id"/>
+                            <field name="approved_at"/>
+                        </group>
+                    </group>
+                    <field name="reason" placeholder="Document operational reason for migration, transfer, staging clone, DR failover, or hardware recovery..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_kornte_identity_migrations" model="ir.actions.act_window">
+        <field name="name">Migration &amp; Recovery Workflows</field>
+        <field name="res_model">kornte.identity.migration</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_kornte_engine_instance_allocations"
+              name="Instance Allocations"
+              parent="menu_kornte_engine_runtime_root"
+              action="action_kornte_instance_allocations"
+              sequence="40"
+              groups="kornte_license.group_ultrademark_platform_admin"/>
+
+    <menuitem id="menu_kornte_engine_identity_migrations"
+              name="Migration &amp; Recovery"
+              parent="menu_kornte_engine_runtime_root"
+              action="action_kornte_identity_migrations"
+              sequence="45"
+              groups="kornte_license.group_ultrademark_platform_admin"/>
+</kornte>

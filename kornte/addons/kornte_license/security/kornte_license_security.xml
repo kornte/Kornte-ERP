@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <!--
+        kornte_license consumes System Administration's ACL infrastructure rather than
+        creating separate ACL selectors (res.groups.privilege). Groups are defined here
+        with privilege_id=False so System Administration owns the single selector.
+    -->
+
+    <!-- Customer-facing license administrator (NEVER implies base.group_system) -->
+    <record id="group_kornte_license_customer_admin" model="res.groups">
+        <field name="name">Licensing Administrator</field>
+        <field name="privilege_id" eval="False"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Can activate offline licenses, view licensed apps and user consumption, and transfer installations. Does not grant System Administrator privileges.</field>
+    </record>
+
+    <!-- Ultra-Demark internal software-company issuer ONLY (never exposed to ordinary customer admins) -->
+    <record id="group_kornte_license_internal_issuer" model="res.groups">
+        <field name="name">Ultra-Demark Licence Issuer</field>
+        <field name="privilege_id" eval="False"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Restricted to authorized Ultra-Demark personnel for bulk license generation, reissuance, and revocation records. Does not grant general System Administration privileges.</field>
+    </record>
+
+    <!-- Record rules: customers only see their own installation record -->
+    <record id="rule_kornte_license_installation_company" model="ir.rule">
+        <field name="name">Kornte License Installation: multi-company</field>
+        <field name="model_id" ref="model_kornte_license_installation"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</kornte>

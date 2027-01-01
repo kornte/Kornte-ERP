@@ -1,0 +1,547 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <!-- Portal home card injection on /my (opens in a modal popup instead of leaving /my) -->
+    <template id="portal_my_home_kornte_license" name="Kornte License &amp; Activation Portal Entry" inherit_id="portal.portal_my_home" priority="25">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">License &amp; Activation</t>
+                <t t-set="text">Upload .klic activation files, view apps, seats &amp; validity</t>
+                <t t-set="url" t-value="'/my/license-activation'"/>
+                <t t-set="placeholder_count" t-value="'kornte_local_license_count'"/>
+            </t>
+            <div id="kr-lic-modal-backdrop" style="display:none;position:fixed;inset:0;z-index:2050;background:rgba(15,23,42,.58);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:18px;">
+                <div role="dialog" aria-modal="true" aria-label="License &amp; Activation" style="width:100%;max-width:980px;height:min(90vh,860px);background:#f4f6f9;border-radius:16px;overflow:hidden;box-shadow:0 28px 80px rgba(15,23,42,.38);display:flex;flex-direction:column;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:linear-gradient(135deg,#0f172a 0%,#134e4a 100%);color:#fff;">
+                        <strong style="font-size:15px;">License &amp; Activation</strong>
+                        <button type="button" id="kr-lic-modal-close" aria-label="Close popup" style="border:0;background:rgba(255,255,255,.16);color:#fff;width:32px;height:32px;border-radius:8px;font-size:20px;line-height:1;cursor:pointer;">&#215;</button>
+                    </div>
+                    <iframe id="kr-lic-modal-frame" title="Kornte License Activation" style="border:0;width:100%;flex:1;background:#f4f6f9;"/>
+                </div>
+            </div>
+            <script type="text/javascript">
+                (function () {
+                    function openLicenseModal(e) {
+                        var link = e.target.closest('a[href="/my/license-activation"], a[href="/kornte/activate"]');
+                        if (!link) return;
+                        e.preventDefault();
+                        var bd = document.getElementById('kr-lic-modal-backdrop');
+                        var fr = document.getElementById('kr-lic-modal-frame');
+                        if (!bd || !fr) return;
+                        var base = link.getAttribute('href') || '/my/license-activation';
+                        fr.src = base + (base.indexOf('?') === -1 ? '?modal=1' : '&amp;modal=1');
+                        bd.style.display = 'flex';
+                        document.body.style.overflow = 'hidden';
+                    }
+                    function closeLicenseModal() {
+                        var bd = document.getElementById('kr-lic-modal-backdrop');
+                        if (!bd) return;
+                        bd.style.display = 'none';
+                        document.body.style.overflow = '';
+                    }
+                    document.addEventListener('click', openLicenseModal);
+                    document.addEventListener('click', function (e) {
+                        var bd = document.getElementById('kr-lic-modal-backdrop');
+                        if (e.target === bd || e.target.id === 'kr-lic-modal-close') closeLicenseModal();
+                    });
+                    document.addEventListener('keydown', function (e) {
+                        if (e.key === 'Escape') closeLicenseModal();
+                    });
+                    window.addEventListener('message', function (e) {
+                        if (e &amp;&amp; e.data === 'kornte-close-license-modal') closeLicenseModal();
+                    });
+                })();
+            </script>
+        </xpath>
+    </template>
+
+    <!-- Standalone / Offline-Capable Frontend License Activation Experience -->
+    <template id="frontend_license_activation_page" name="Kornte License Activation Portal">
+        <t t-set="title" t-value="'Kornte License &amp; Activation'"/>
+        <html lang="en">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <title>Kornte — License &amp; Activation</title>
+                <style>
+                    :root { --bg:#f4f6f9; --card:#ffffff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --brand:#0d9488; --brand-d:#0f766e; --ok:#16a34a; --warn:#d97706; --err:#dc2626; --info:#2563eb; }
+                    * { box-sizing:border-box; }
+                    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+                    body.popup-mode { background:radial-gradient(circle at top,#1e293b 0%,#0f172a 100%); min-height:100vh; padding:24px 16px; display:flex; align-items:flex-start; justify-content:center; }
+                    body.popup-mode .popup-shell { width:100%; max-width:960px; max-height:92vh; background:var(--bg); border-radius:16px; box-shadow:0 28px 80px rgba(0,0,0,.45); overflow:hidden; display:flex; flex-direction:column; }
+                    body.popup-mode .popup-scroll { overflow-y:auto; max-height:calc(92vh - 54px); }
+                    body.iframe-mode { background:var(--bg); }
+                    body.iframe-mode .popup-topbar { display:none; }
+                    .popup-topbar { display:flex; align-items:center; justify-content:space-between; padding:12px 18px; background:linear-gradient(135deg,#0f172a 0%,#134e4a 100%); color:#fff; }
+                    .popup-topbar strong { font-size:15px; letter-spacing:.01em; }
+                    .popup-close { border:0; background:rgba(255,255,255,.16); color:#fff; width:32px; height:32px; border-radius:8px; font-size:20px; line-height:1; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+                    .popup-close:hover { background:rgba(255,255,255,.28); }
+                    .wrap { max-width:1120px; margin:0 auto; padding:18px 18px 36px; }
+                    .hero { background:linear-gradient(135deg,#0f172a 0%,#134e4a 100%); color:#fff; border-radius:14px; padding:20px 22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:16px; }
+                    .hero h1 { margin:0 0 4px; font-size:20px; font-weight:700; }
+                    .hero p { margin:0; color:#cbd5e1; font-size:13px; }
+                    .pill { display:inline-block; padding:4px 11px; border-radius:999px; font-size:12px; font-weight:600; background:rgba(255,255,255,.14); color:#fff; }
+                    .pill.ok { background:#dcfce7; color:#166534; }
+                    .pill.warn { background:#fef3c7; color:#92400e; }
+                    .pill.err { background:#fee2e2; color:#991b1b; }
+                    .pill.info { background:#dbeafe; color:#1e40af; }
+                    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:20px; }
+                    .kpi { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+                    .kpi .lbl { font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); font-weight:600; }
+                    .kpi .val { font-size:20px; font-weight:700; margin-top:4px; }
+                    .kpi .sub { font-size:12px; color:var(--muted); margin-top:2px; }
+                    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px 22px; margin-bottom:18px; }
+                    .card h2 { margin:0 0 12px; font-size:16px; font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+                    .drop { border:2px dashed #94a3b8; border-radius:12px; padding:28px; text-align:center; background:#f8fafc; cursor:pointer; transition:.15s; }
+                    .drop:hover, .drop.drag { border-color:var(--brand); background:#f0fdfa; }
+                    .btn { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:#fff; color:var(--ink); padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; text-decoration:none; }
+                    .btn.primary { background:var(--brand); border-color:var(--brand); color:#fff; }
+                    .btn.primary:hover { background:var(--brand-d); }
+                    .btn.danger { background:#fff; border-color:#fca5a5; color:var(--err); }
+                    .btn:disabled { opacity:.55; cursor:not-allowed; }
+                    .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+                    .alert { padding:12px 14px; border-radius:10px; font-size:13px; margin:12px 0; border:1px solid transparent; }
+                    .alert.ok { background:#f0fdf4; border-color:#bbf7d0; color:#166534; }
+                    .alert.err { background:#fef2f2; border-color:#fecaca; color:#991b1b; }
+                    .alert.warn { background:#fffbeb; border-color:#fde68a; color:#92400e; }
+                    table { width:100%; border-collapse:collapse; font-size:13px; }
+                    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); }
+                    th { font-size:11px; text-transform:uppercase; color:var(--muted); font-weight:600; }
+                    code { background:#f1f5f9; padding:2px 6px; border-radius:5px; font-size:12px; }
+                    .cols2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px; }
+                    .qty-badge { display:inline-block; padding:3px 9px; margin:2px; border-radius:6px; font-size:12px; border:1px solid var(--line); background:#f8fafc; font-weight:600; }
+                    .qty-badge.active { background:var(--brand); color:#fff; border-color:var(--brand); }
+                    .hidden { display:none !important; }
+                    .bar { height:8px; border-radius:99px; background:#e2e8f0; overflow:hidden; margin-top:6px; }
+                    .bar &gt; span { display:block; height:100%; background:var(--brand); }
+                    .bar.over &gt; span { background:var(--err); }
+                </style>
+            </head>
+            <body t-att-class="'iframe-mode' if is_modal else 'popup-mode'">
+                <div class="popup-shell" role="dialog" aria-modal="true" aria-label="Kornte License Activation">
+                    <div class="popup-topbar">
+                        <strong>Kornte — License &amp; Activation</strong>
+                        <a class="popup-close" href="/my" title="Close" onclick="if(window.parent!==window){window.parent.postMessage('kornte-close-license-modal','*');return false;}">&#215;</a>
+                    </div>
+                    <div class="popup-scroll">
+                <div class="wrap">
+                    <div class="hero">
+                        <div>
+                            <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap;">
+                                <span class="pill">Kornte Licensing Client v3.0</span>
+                                <span class="pill" t-if="is_offline_ui">Offline-Capable Activation Mode</span>
+                                <span class="pill" t-if="not snap.get('marketplace_installed')">Standalone ERP (No Marketplace Required)</span>
+                                <span class="pill" t-if="snap.get('vault_sealed')">Sealed AES-256-GCM Host Vault</span>
+                            </div>
+                            <h1>License &amp; Activation Management</h1>
+                            <p>Activate your Kornte installation with either your Kornte license key (<code>KRNT-...</code>) or your digitally signed license file (<code>.klic</code>). Offline verification is fully supported.</p>
+                        </div>
+                        <div t-if="not is_modal" style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <a class="btn" href="/my">Customer Portal</a>
+                            <a class="btn" href="/kornte">Open Kornte ERP</a>
+                        </div>
+                    </div>
+
+                    <!-- KPI Summary Strip -->
+                    <div class="grid">
+                        <div class="kpi">
+                            <div class="lbl">License Status</div>
+                            <div class="val" id="kpi-status" t-esc="snap.get('status_label')"/>
+                            <div class="sub" t-esc="snap.get('license_key_masked') or 'Pending activation'"/>
+                        </div>
+                        <div class="kpi">
+                            <div class="lbl">Type &amp; Billing</div>
+                            <div class="val">
+                                <t t-esc="(snap.get('license_type') or 'unlicensed').replace('_',' ').title()"/>
+                                <t t-if="snap.get('is_perpetual')"> · Perpetual</t>
+                            </div>
+                            <div class="sub">
+                                <t t-if="snap.get('is_perpetual')">No recurring license expiry</t>
+                                <t t-elif="snap.get('expires_at')">Expires: <t t-esc="snap.get('expires_at')[:10]"/></t>
+                                <t t-else="">Open-source / Trial mode</t>
+                            </div>
+                        </div>
+                        <div class="kpi">
+                            <div class="lbl">User Consumption</div>
+                            <div class="val">
+                                <t t-esc="snap['user_consumption']['weighted_total']"/>
+                                /
+                                <t t-esc="snap['user_limits']['total_users'] or '∞'"/>
+                            </div>
+                            <div class="sub">Portal users: <t t-esc="snap['user_consumption']['portal_users']"/> (separate entitlement)</div>
+                        </div>
+                        <div class="kpi">
+                            <div class="lbl">Installations &amp; Offline Check</div>
+                            <div class="val">
+                                <t t-esc="snap['installation_allowance']['active_installations']"/>
+                                /
+                                <t t-esc="snap['installation_allowance']['max_installations']"/>
+                                <t t-if="snap['installation_allowance']['is_agency']"> (Agency)</t>
+                            </div>
+                            <div class="sub">Auto-recheck every <t t-esc="snap['verification']['offline_recheck_days']"/> days</div>
+                        </div>
+                    </div>
+
+                    <!-- Warnings -->
+                    <t t-if="snap.get('warnings')">
+                        <div class="alert warn">
+                            <strong>License Warnings:</strong>
+                            <ul style="margin:6px 0 0 18px;padding:0;">
+                                <t t-foreach="snap['warnings']" t-as="w">
+                                    <li t-esc="w"/>
+                                </t>
+                            </ul>
+                        </div>
+                    </t>
+
+                    <!-- Option A: Activate with Kornte License Key (KRNT-*) -->
+                    <div class="card" t-if="can_manage">
+                        <h2>
+                            <span>Option A: Activate with Kornte License Key</span>
+                            <span class="pill info">Instant Online Activation</span>
+                        </h2>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                            <input id="kornte-key-input" type="text" placeholder="KRNT-XXXX-XXXX-XXXX-XXXX" autocomplete="off"
+                                   style="flex:1;min-width:260px;padding:9px 12px;border:1px solid #cbd5e1;border-radius:7px;font-family:ui-monospace,monospace;"/>
+                            <button class="btn primary" type="button" onclick="activateKornteKey()">Activate Key</button>
+                        </div>
+                        <div id="key-feedback" class="hidden" style="margin-top:10px;"/>
+                        <div style="font-size:12px;color:#64748b;margin-top:6px;">Enter the Kornte license key from your Kornte Account. Legacy <code>KRN-</code> keys are also accepted automatically.</div>
+                        <script type="text/javascript">
+                            async function activateKornteKey() {
+                                const input = document.getElementById('kornte-key-input');
+                                const fb = document.getElementById('key-feedback');
+                                const key = (input.value || '').trim();
+                                fb.className = 'alert';
+                                fb.textContent = 'Activating your Kornte license...';
+                                try {
+                                    const r = await fetch('/my/license-activation/activate-key', {
+                                        method: 'POST',
+                                        headers: {'Content-Type': 'application/json'},
+                                        body: JSON.stringify({license_key: key, domain: window.location.hostname})
+                                    });
+                                    const data = await r.json();
+                                    fb.className = data.valid ? 'alert ok' : 'alert err';
+                                    fb.textContent = data.message || (data.valid ? 'License activated.' : 'Activation failed.');
+                                    if (data.valid) { setTimeout(() => window.location.reload(), 900); }
+                                } catch (e) {
+                                    fb.className = 'alert err';
+                                    fb.textContent = 'Unable to complete activation right now. You can also upload your signed .klic file below.';
+                                }
+                            }
+                        </script>
+                    </div>
+
+                    <!-- Option B: Upload & Two-Step Server-Verified Activation -->
+                    <div class="card">
+                        <h2>
+                            <span>Option B: Upload &amp; Activate License File (<code>.klic</code>)</span>
+                            <span class="pill info">Ed25519 Server-Side Verification</span>
+                        </h2>
+                        <t t-if="can_manage">
+                            <div id="dropzone" class="drop" onclick="document.getElementById('klic-input').click()">
+                                <input id="klic-input" type="file" accept=".klic,.json,application/json" style="display:none"/>
+                                <div style="font-size:15px;font-weight:600;margin-bottom:4px;">Drop your signed <code>.klic</code> activation file here, or click to browse</div>
+                                <div style="font-size:12px;color:#64748b;">Supports fresh activation, online/offline import, Starter upgrades, hybrid updates, perpetual files &amp; renewals. Never alters existing data.</div>
+                            </div>
+                            <div id="feedback" class="hidden"/>
+                            <div id="jwks-helper" class="hidden" style="margin-top:12px;padding:14px 16px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;">
+                                <div style="font-size:13px;font-weight:700;color:#1e3a8a;margin-bottom:4px;">Verify-Only Public Signing Key Required (JWKS)</div>
+                                <div style="font-size:12px;color:#1e40af;margin-bottom:10px;">Fetch the public Ed25519 keyset automatically (tries <code>/wp-json/ultra-licensing/v2/jwks</code> and falls back automatically to <code>/index.php?rest_route=/ultra-licensing/v2/jwks</code>), or paste the verify-only JWKS JSON directly from <strong>WordPress Admin → Ultra Licensing → Settings &amp; Cryptographic Keys → Copy Public JWKS JSON</strong>. <em>(Note: <code>wp-json</code> is a virtual WordPress route, never a physical folder in your WP root.)</em></div>
+                                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+                                    <button id="btn-fetch-jwks" class="btn primary" type="button" onclick="fetchPublicJwks()">Fetch Public Keys from Authority</button>
+                                </div>
+                                <textarea id="jwks-json-input" rows="3" placeholder='{"keys":[{"kty":"OKP","crv":"Ed25519","kid":"ud-2026-1","x":"..."}]}' style="width:100%;padding:8px 10px;border:1px solid #93c5fd;border-radius:8px;font-family:ui-monospace,monospace;font-size:12px;"/>
+                                <div style="margin-top:8px;">
+                                    <button id="btn-save-jwks" class="btn" type="button" onclick="savePublicJwks()">Save Verify-Only Public Key</button>
+                                </div>
+                                <div id="jwks-out" class="hidden" style="margin-top:8px;"/>
+                            </div>
+                            <div id="preview-box" class="hidden" style="margin-top:16px;padding:16px;border:1px solid #99f6e4;background:#f0fdfa;border-radius:10px;">
+                                <h3 style="margin:0 0 8px;font-size:15px;color:#115e59;">2. Review Verified License Details Before Activation</h3>
+                                <div id="preview-grid" style="font-size:13px;"/>
+                                <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                                    <label for="confirm-note" style="font-size:12px;font-weight:600;color:#0f172a;">Optional Audit Note:</label>
+                                    <input id="confirm-note" type="text" placeholder="e.g. Q4 Starter 50-user upgrade" style="flex:1;min-width:220px;max-width:420px;padding:7px 10px;border:1px solid #cbd5e1;border-radius:7px;"/>
+                                </div>
+                                <div class="actions">
+                                    <button id="btn-confirm" class="btn primary" type="button" onclick="confirmActivation()">Confirm &amp; Seal License Into Vault</button>
+                                    <button class="btn" type="button" onclick="cancelPreview()">Cancel</button>
+                                </div>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="alert warn">Read-only view: contact your System Administrator to upload, replace, or deactivate this installation's activation file.</div>
+                        </t>
+
+                        <div class="actions">
+                            <a class="btn" href="/my/license-activation/export-info">Download Current License Info (.json)</a>
+                            <a t-if="can_manage" class="btn" href="/my/license-activation/installation-request">Download Offline Install Request (.kreq)</a>
+                            <button t-if="can_manage" class="btn" type="button" onclick="syncNow()">Check Status / Synchronize</button>
+                            <button t-if="can_manage and snap.get('vault_sealed')" class="btn danger" type="button" onclick="deactivateNow()">Deactivate Installation (Transfer)</button>
+                            <a t-if="can_manage and not snap.get('vault_sealed') and snap.get('has_deactivation_proof')" class="btn" href="/my/license-activation/deactivation-proof">Download Last Transfer Receipt (.kdeact)</a>
+                        </div>
+                        <div id="action-out" class="hidden"/>
+                    </div>
+
+                    <div class="cols2">
+                        <!-- Current License Metadata -->
+                        <div class="card">
+                            <h2>Installation &amp; Authority Details</h2>
+                            <table>
+                                <tr><th>Installation ID</th><td><code t-esc="snap.get('installation_id')"/></td></tr>
+                                <tr><th>Vault Storage</th><td><code t-esc="snap.get('vault_location')"/> (AES-256-GCM host-bound)</td></tr>
+                                <tr><th>License UUID</th><td><code t-esc="snap.get('license_id') or 'Not activated'"/></td></tr>
+                                <tr><th>License Version</th><td>v<t t-esc="snap.get('license_version') or 0"/></td></tr>
+                                <tr><th>Product / Edition</th><td><t t-esc="snap.get('product_id')"/> / <t t-esc="snap.get('edition')"/></td></tr>
+                                <tr><th>Issuing Authority</th><td><t t-esc="snap['issuing_authority']['name']"/> (<t t-esc="snap['issuing_authority']['url']"/>)</td></tr>
+                                <tr><th>Purchase Channel</th><td><t t-esc="snap['issuing_authority']['purchase_channel'] or 'N/A'"/></td></tr>
+                                <tr><th>Last Verified</th><td t-esc="snap['verification']['last_validated_at'] or 'Never'"/></tr>
+                                <tr><th>Next 14-Day Check</th><td t-esc="snap['verification']['next_verification_at'] or 'Scheduled'"/></tr>
+                            </table>
+                        </div>
+
+                        <!-- Independent Update / Support & Authorized Purchase Channels -->
+                        <div class="card">
+                            <h2>Independent Update &amp; Support Entitlements</h2>
+                            <table>
+                                <tr>
+                                    <th>Software Updates</th>
+                                    <td>
+                                        <span t-att-class="'pill ' + ('ok' if snap['update_entitlement']['eligible'] else 'warn')" t-esc="'Active' if snap['update_entitlement']['eligible'] else 'Expired / Inactive'"/>
+                                        <span t-if="snap['update_entitlement']['expires_at']"> until <t t-esc="snap['update_entitlement']['expires_at'][:10]"/></span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Technical Support</th>
+                                    <td>
+                                        <span t-att-class="'pill ' + ('ok' if snap['support_entitlement']['eligible'] else 'warn')" t-esc="snap['support_entitlement']['tier'].title() if snap['support_entitlement']['eligible'] else 'Inactive'"/>
+                                        <span t-if="snap['support_entitlement']['expires_at']"> until <t t-esc="snap['support_entitlement']['expires_at'][:10]"/></span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Data Preservation</th>
+                                    <td>Guaranteed — license expiry or downgrade never deletes business data or user accounts.</td>
+                                </tr>
+                            </table>
+                            <div style="margin-top:14px;">
+                                <div style="font-size:12px;font-weight:600;color:#64748b;margin-bottom:6px;">OFFICIAL STARTER USER QUANTITIES</div>
+                                <t t-foreach="starter_quantities" t-as="q">
+                                    <span t-att-class="'qty-badge' + (' active' if snap.get('starter_quantity') == q else '')"><t t-esc="q"/> users</span>
+                                </t>
+                            </div>
+                            <div style="margin-top:14px;font-size:12px;color:#475569;">
+                                Need additional apps, Starter quantities, upgrades, renewals, or a perpetual license? Manage everything directly in your Kornte Account:
+                                <div class="actions">
+                                    <a class="btn" href="https://kornte.ultrademark.com/marketplace" target="_blank" rel="noopener">Kornte Marketplace</a>
+                                    <a class="btn" href="https://kornte.ultrademark.com/my/licenses" target="_blank" rel="noopener">My Kornte Licenses</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Licensed Applications Table -->
+                    <div class="card">
+                        <h2>Licensed Applications &amp; Hybrid User Limits</h2>
+                        <t t-if="snap.get('licensed_applications')">
+                            <table>
+                                <thead>
+                                    <tr><th>Application</th><th>Technical Code</th><th>Status</th><th>Ownership</th><th>Hybrid User Limit</th><th>Updates Until</th></tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="snap['licensed_applications']" t-as="a">
+                                        <tr>
+                                            <td t-esc="a['app_name']"/>
+                                            <td><code t-esc="a['app_code']"/></td>
+                                            <td>
+                                                <span t-att-class="'pill ' + ('ok' if a['is_enabled'] else 'err')" t-esc="'Licensed' if a['is_enabled'] else 'Disabled'"/>
+                                                <span class="pill info" t-if="a['is_installed']">Installed</span>
+                                            </td>
+                                            <td t-esc="a['ownership'].title()"/>
+                                            <td>
+                                                <t t-if="a['max_app_users']"><t t-esc="a['assigned_users']"/> / <t t-esc="a['max_app_users']"/> users</t>
+                                                <t t-else="">Global pool</t>
+                                            </td>
+                                            <td t-esc="(a['update_until'] or 'Per license')[:10]"/>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+                        <t t-else="">
+                            <p style="color:#64748b;font-size:13px;margin:0;">No commercial applications activated yet. Upload a signed <code>.klic</code> file above.</p>
+                        </t>
+                    </div>
+
+                    <!-- Immutable License History -->
+                    <div class="card">
+                        <h2>License Version History &amp; Audit Trail</h2>
+                        <t t-if="snap.get('history')">
+                            <table>
+                                <thead>
+                                    <tr><th>Timestamp</th><th>Event</th><th>Source</th><th>Version</th><th>Summary</th></tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="snap['history']" t-as="h">
+                                        <tr>
+                                            <td style="white-space:nowrap;" t-esc="(h['date'] or '')[:19]"/>
+                                            <td><code t-esc="h['event_type']"/></td>
+                                            <td t-esc="h['source']"/>
+                                            <td>v<t t-esc="h['license_version'] or 0"/></td>
+                                            <td t-esc="h['summary']"/>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+                        <t t-else="">
+                            <p style="color:#64748b;font-size:13px;margin:0;">No licensing events recorded yet.</p>
+                        </t>
+                    </div>
+                </div>
+                    </div>
+                </div>
+
+                <script>
+                    var currentPreviewToken = null;
+                    var isOfflineUi = <t t-esc="'true' if is_offline_ui else 'false'"/>;
+                    var inp = document.getElementById('klic-input');
+                    var dz = document.getElementById('dropzone');
+                    function showBox(id, cls, html) {
+                        var el = document.getElementById(id);
+                        if (!el) return;
+                        el.className = 'alert ' + cls;
+                        el.innerHTML = html;
+                    }
+                    function esc(s) {
+                        return String(s == null ? '' : s).replace(/[&amp;&lt;&gt;&quot;]/g, function(c){
+                            return {'&amp;':'&amp;amp;','&lt;':'&amp;lt;','&gt;':'&amp;gt;','&quot;':'&amp;quot;'}[c];
+                        });
+                    }
+                    function uploadPreview(file) {
+                        var fd = new FormData();
+                        fd.append('activation_file', file);
+                        showBox('feedback', 'warn', 'Validating Ed25519 signature &amp; policy server-side...');
+                        document.getElementById('preview-box').classList.add('hidden');
+                        fetch('/my/license-activation/preview', { method:'POST', body:fd, credentials:'same-origin' })
+                            .then(function(r){ return r.json(); })
+                            .then(function(d){
+                                if (!d.valid) {
+                                    currentPreviewToken = null;
+                                    var jh = document.getElementById('jwks-helper');
+                                    var hint = '';
+                                    if (d.error_code === 'INVALID_SIGNATURE') {
+                                        if (jh) jh.classList.remove('hidden');
+                                        hint = '&lt;div style="margin-top:6px;font-size:12px;"&gt;Use the &lt;strong&gt;Fetch Public Keys from Authority&lt;/strong&gt; button below (or paste the verify-only JWKS JSON), then re-upload your &lt;code&gt;.klic&lt;/code&gt; file.&lt;/div&gt;';
+                                    }
+                                    showBox('feedback', 'err', '<strong>Validation Rejected [' + esc(d.error_code) + ']:</strong> ' + esc(d.message) + hint);
+                                    return;
+                                }
+                                currentPreviewToken = d.preview_token;
+                                var s = d.summary || {};
+                                var warns = (d.warnings || []).map(function(w){ return '&lt;li&gt;' + esc(w) + '&lt;/li&gt;'; }).join('');
+                                showBox('feedback', 'ok', '<strong>Signature Verified:</strong> ' + esc(d.message) + (warns ? '&lt;ul style="margin:6px 0 0 18px;"&gt;' + warns + '&lt;/ul&gt;' : ''));
+                                document.getElementById('preview-grid').innerHTML =
+                                    '&lt;table&gt;' +
+                                    '&lt;tr&gt;&lt;th&gt;License ID / Ver&lt;/th&gt;&lt;td&gt;&lt;code&gt;' + esc(s.license_id) + '&lt;/code&gt; (v' + esc(s.license_version) + ' — ' + esc(d.action_kind) + ')&lt;/td&gt;&lt;/tr&gt;' +
+                                    '&lt;tr&gt;&lt;th&gt;Organization&lt;/th&gt;&lt;td&gt;' + esc(s.organization_name) + '&lt;/td&gt;&lt;/tr&gt;' +
+                                    '&lt;tr&gt;&lt;th&gt;Type / Billing&lt;/th&gt;&lt;td&gt;' + esc(s.license_type) + ' / ' + (s.is_perpetual ? '&lt;strong&gt;Perpetual (No Expiry)&lt;/strong&gt;' : esc(s.billing_model)) + '&lt;/td&gt;&lt;/tr&gt;' +
+                                    '&lt;tr&gt;&lt;th&gt;User Allowance&lt;/th&gt;&lt;td&gt;' + esc(s.total_users) + (s.starter_quantity ? ' (Starter ' + esc(s.starter_quantity) + ')' : '') + ' | Portal: ' + esc(s.portal_users || 0) + '&lt;/td&gt;&lt;/tr&gt;' +
+                                    '&lt;tr&gt;&lt;th&gt;Installations&lt;/th&gt;&lt;td&gt;' + esc(s.max_installations) + (s.is_agency ? ' (Agency Multi-Site)' : ' (Single Bound)') + '&lt;/td&gt;&lt;/tr&gt;' +
+                                    '&lt;tr&gt;&lt;th&gt;Licensed Apps (' + esc(s.licensed_app_count) + ')&lt;/th&gt;&lt;td&gt;' + esc((s.licensed_applications || []).join(', ')) + '&lt;/td&gt;&lt;/tr&gt;' +
+                                    '&lt;tr&gt;&lt;th&gt;Expiry / Updates / Support&lt;/th&gt;&lt;td&gt;License: ' + (s.is_perpetual ? 'Perpetual' : esc(s.expires_at || 'N/A')) + ' | Updates: ' + esc(s.update_until || 'N/A') + ' | Support: ' + esc(s.support_until || 'N/A') + '&lt;/td&gt;&lt;/tr&gt;' +
+                                    '&lt;tr&gt;&lt;th&gt;Purchase Channel&lt;/th&gt;&lt;td&gt;' + esc(s.purchase_channel) + ' (' + esc(s.channel_url) + ')&lt;/td&gt;&lt;/tr&gt;' +
+                                    '&lt;/table&gt;';
+                                document.getElementById('preview-box').classList.remove('hidden');
+                            })
+                            .catch(function(e){ showBox('feedback', 'err', 'Upload error: ' + esc(e)); });
+                    }
+                    if (inp) {
+                        inp.addEventListener('change', function(){ if (inp.files &amp;&amp; inp.files[0]) uploadPreview(inp.files[0]); });
+                    }
+                    if (dz) {
+                        dz.addEventListener('dragover', function(e){ e.preventDefault(); dz.classList.add('drag'); });
+                        dz.addEventListener('dragleave', function(){ dz.classList.remove('drag'); });
+                        dz.addEventListener('drop', function(e){ e.preventDefault(); dz.classList.remove('drag'); if (e.dataTransfer.files &amp;&amp; e.dataTransfer.files[0]) uploadPreview(e.dataTransfer.files[0]); });
+                    }
+                    function cancelPreview() { currentPreviewToken = null; document.getElementById('preview-box').classList.add('hidden'); }
+                    function confirmActivation() {
+                        if (!currentPreviewToken) return;
+                        var btn = document.getElementById('btn-confirm');
+                        btn.disabled = true;
+                        fetch('/my/license-activation/confirm', {
+                            method:'POST', credentials:'same-origin',
+                            headers:{'Content-Type':'application/json'},
+                            body:JSON.stringify({ preview_token: currentPreviewToken, note: document.getElementById('confirm-note').value, offline_ui: isOfflineUi })
+                        }).then(function(r){ return r.json(); }).then(function(d){
+                            btn.disabled = false;
+                            if (!d.valid) { showBox('feedback', 'err', 'Activation failed [' + esc(d.error_code) + ']: ' + esc(d.message)); return; }
+                            showBox('feedback', 'ok', '<strong>Activated!</strong> ' + esc(d.message) + ' Reloading...');
+                            setTimeout(function(){ window.location.reload(); }, 900);
+                        }).catch(function(e){
+                            btn.disabled = false;
+                            showBox('feedback', 'err', 'Network error while activating license: ' + esc(e));
+                        });
+                    }
+                    function fetchPublicJwks() {
+                        var btn = document.getElementById('btn-fetch-jwks');
+                        if (btn) btn.disabled = true;
+                        showBox('jwks-out', 'warn', 'Fetching verify-only public Ed25519 keyset from authority...');
+                        fetch('/my/license-activation/fetch-jwks', {
+                            method:'POST', credentials:'same-origin',
+                            headers:{'Content-Type':'application/json'},
+                            body:JSON.stringify({})
+                        }).then(function(r){ return r.json(); }).then(function(d){
+                            if (btn) btn.disabled = false;
+                            showBox('jwks-out', d.ok ? 'ok' : 'err', esc(d.message || JSON.stringify(d)));
+                            if (d.ok &amp;&amp; inp &amp;&amp; inp.files &amp;&amp; inp.files[0]) { uploadPreview(inp.files[0]); }
+                        }).catch(function(e){
+                            if (btn) btn.disabled = false;
+                            showBox('jwks-out', 'err', 'Fetch error: ' + esc(e));
+                        });
+                    }
+                    function savePublicJwks() {
+                        var val = (document.getElementById('jwks-json-input').value || '').trim();
+                        if (!val) { showBox('jwks-out', 'err', 'Paste the verify-only JWKS JSON or Ed25519 public key first.'); return; }
+                        showBox('jwks-out', 'warn', 'Validating and saving verify-only public key...');
+                        fetch('/my/license-activation/save-jwks', {
+                            method:'POST', credentials:'same-origin',
+                            headers:{'Content-Type':'application/json'},
+                            body:JSON.stringify({ jwks: val })
+                        }).then(function(r){ return r.json(); }).then(function(d){
+                            showBox('jwks-out', d.ok ? 'ok' : 'err', esc(d.message || JSON.stringify(d)));
+                            if (d.ok &amp;&amp; inp &amp;&amp; inp.files &amp;&amp; inp.files[0]) { uploadPreview(inp.files[0]); }
+                        }).catch(function(e){
+                            showBox('jwks-out', 'err', 'Save error: ' + esc(e));
+                        });
+                    }
+                    function syncNow() {
+                        showBox('action-out', 'warn', 'Checking license status &amp; syncing entitlements...');
+                        fetch('/my/license-activation/sync', { method:'POST', credentials:'same-origin' })
+                            .then(function(r){ return r.json(); })
+                            .then(function(d){
+                                showBox('action-out', d.ok ? 'ok' : 'err', esc(d.message || JSON.stringify(d)));
+                                if (d.mode === 'online_updated') { setTimeout(function(){ window.location.reload(); }, 900); }
+                            })
+                            .catch(function(e){ showBox('action-out', 'err', 'Sync error: ' + esc(e)); });
+                    }
+                    function deactivateNow() {
+                        if (!confirm('Deactivate this installation? Your business data and user accounts will NOT be deleted. A signed .kdeact receipt will be generated for transfer.')) return;
+                        fetch('/my/license-activation/deactivate', { method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body:JSON.stringify({reason:'Customer transfer via portal'}) })
+                            .then(function(r){ return r.json(); })
+                            .then(function(d){
+                                if (!d.ok) { showBox('action-out', 'err', esc(d.message)); return; }
+                                var blob = new Blob([d.proof_json], {type:'application/json'});
+                                var a = document.createElement('a');
+                                a.href = URL.createObjectURL(blob);
+                                a.download = d.proof_filename || 'deactivation.kdeact';
+                                a.click();
+                                showBox('action-out', 'ok', 'Deactivated cleanly. Customer data preserved. Signed transfer receipt downloaded.');
+                                setTimeout(function(){ window.location.reload(); }, 1500);
+                            })
+                            .catch(function(e){ showBox('action-out', 'err', 'Deactivation error: ' + esc(e)); });
+                    }
+                </script>
+            </body>
+        </html>
+    </template>
+</kornte>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <!-- Ultra-Demark Internal Offline License Batch Generator -->
+    <record id="view_kornte_license_batch_list" model="ir.ui.view">
+        <field name="name">kornte.license.batch.list</field>
+        <field name="model">kornte.license.batch</field>
+        <field name="arch" type="xml">
+            <list string="License Generation Batches">
+                <field name="name"/>
+                <field name="classification"/>
+                <field name="effective_user_limit_display"/>
+                <field name="licensing_term"/>
+                <field name="quantity"/>
+                <field name="issued_count"/>
+                <field name="state" widget="badge"/>
+                <field name="generated_at"/>
+                <field name="generated_by"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_kornte_license_batch_form" model="ir.ui.view">
+        <field name="name">kornte.license.batch.form</field>
+        <field name="model">kornte.license.batch</field>
+        <field name="arch" type="xml">
+            <form string="Internal Offline License Generator">
+                <header>
+                    <button name="action_preview" type="object" string="Preview Generation" class="btn-secondary" invisible="state == 'generated'"/>
+                    <button name="action_generate_licenses" type="object" string="Generate Signed Licenses" class="btn-primary" invisible="state == 'generated'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,previewed,generated"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="state == 'generated'"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Entitlement Configuration">
+                            <field name="include_all_apps" readonly="state == 'generated'"/>
+                            <field name="app_ids" widget="many2many_tags" invisible="include_all_apps" readonly="state == 'generated'"/>
+                            <field name="classification" readonly="state == 'generated'"/>
+                            <field name="user_limit_preset" readonly="state == 'generated'"/>
+                            <field name="custom_user_limit" invisible="user_limit_preset != 'custom'" readonly="state == 'generated'"/>
+                            <field name="effective_user_limit_display"/>
+                        </group>
+                        <group string="Batch &amp; Policy">
+                            <field name="licensing_term" readonly="state == 'generated'"/>
+                            <field name="validity_days" invisible="licensing_term != 'time_limited'" readonly="state == 'generated'"/>
+                            <field name="quantity" readonly="state == 'generated'"/>
+                            <field name="installation_entitlement" readonly="state == 'generated'"/>
+                            <field name="customer_identifier" readonly="state == 'generated'"/>
+                            <field name="domain_binding" readonly="state == 'generated'"/>
+                        </group>
+                    </group>
+                    <group string="Preview" invisible="not preview_summary">
+                        <field name="preview_summary" nolabel="1"/>
+                    </group>
+                    <notebook invisible="state != 'generated'">
+                        <page string="Generated Inventory (Secrets Never Retained)">
+                            <field name="issued_ids" readonly="1">
+                                <list>
+                                    <field name="key_ref"/>
+                                    <field name="license_id"/>
+                                    <field name="apps_summary"/>
+                                    <field name="unlimited_users"/>
+                                    <field name="user_limit"/>
+                                    <field name="state"/>
+                                    <field name="secret_hash"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_kornte_license_batch" model="ir.actions.act_window">
+        <field name="name">Internal License Generator</field>
+        <field name="res_model">kornte.license.batch</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Issued License Inventory (No Plaintext Secrets) -->
+    <record id="view_kornte_license_issued_list" model="ir.ui.view">
+        <field name="name">kornte.license.issued.list</field>
+        <field name="model">kornte.license.issued</field>
+        <field name="arch" type="xml">
+            <list string="Issued License Inventory" create="0" delete="0">
+                <field name="key_ref"/>
+                <field name="license_id"/>
+                <field name="batch_id"/>
+                <field name="customer_identifier"/>
+                <field name="apps_summary"/>
+                <field name="unlimited_users"/>
+                <field name="user_limit"/>
+                <field name="state" widget="badge"/>
+                <field name="delivered_at"/>
+                <field name="activated_at"/>
+                <button name="action_reissue" type="object" string="Reissue" class="btn-link" invisible="state in ('revoked', 'reissued')"/>
+                <button name="action_generate_revocation_record" type="object" string="Revoke" class="btn-link text-danger" invisible="state in ('revoked', 'reissued')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_kornte_license_issued" model="ir.actions.act_window">
+        <field name="name">License Inventory</field>
+        <field name="res_model">kornte.license.issued</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- One-Time Delivery Wizard -->
+    <record id="view_kornte_license_delivery_wizard_form" model="ir.ui.view">
+        <field name="name">kornte.license.delivery.wizard.form</field>
+        <field name="model">kornte.license.delivery.wizard</field>
+        <field name="arch" type="xml">
+            <form string="One-Time License Delivery">
+                <div class="alert alert-info" role="alert">
+                    <strong>One-Time Visibility:</strong> Copy or download these signed license credentials now.
+                    Once you close this window, plaintext license keys cannot be revealed again.
+                </div>
+                <group>
+                    <field name="batch_name"/>
+                    <field name="zip_archive" filename="zip_filename" invisible="not zip_archive"/>
+                    <field name="zip_filename" invisible="1"/>
+                    <field name="csv_inventory" filename="csv_filename" invisible="not csv_inventory"/>
+                    <field name="csv_filename" invisible="1"/>
+                </group>
+                <group string="Generated Signed Tokens / Keys">
+                    <field name="one_time_tokens_text" nolabel="1"/>
+                </group>
+                <footer>
+                    <button name="action_acknowledge_and_purge" type="object" string="I Have Saved These Licenses (Close &amp; Purge)" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</kornte>

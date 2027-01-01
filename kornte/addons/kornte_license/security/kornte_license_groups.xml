@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <data noupdate="0">
+        <!-- Strictly isolated internal Ultrademark software-company role.
+             MUST NOT be implied by base.group_system or assigned to customer admins.
+             Guards global trial rules, trial extensions, cross-instance allocations,
+             identity migrations, revocation/suspicion overrides, vendor release catalog
+             writes, dependency registry edits, and internal enforcement audit logs. -->
+        <record id="group_ultrademark_platform_admin" model="res.groups">
+            <field name="name">Ultrademark Internal Platform Operator (Restricted)</field>
+            <field name="comment">Internal software-company operator access for Ultrademark platform controls. Never assign to customer ERP administrators.</field>
+        </record>
+
+        <!-- Customer-safe read-only installation license status viewer.
+             Implied by base.group_system so customer admins can view their OWN
+             installation status, seat counts, and expiry without internal vendor rights. -->
+        <record id="group_kornte_license_viewer" model="res.groups">
+            <field name="name">Installation License Status Viewer</field>
+            <field name="comment">Allows viewing this installation's own license status, entitlements, and activation controls (no vendor-internal controls).</field>
+        </record>
+
+        <record id="base.group_system" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('kornte_license.group_kornte_license_viewer'))]"/>
+        </record>
+    </data>
+</kornte>

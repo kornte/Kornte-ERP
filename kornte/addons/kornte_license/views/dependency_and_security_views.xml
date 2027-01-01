@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <!-- ── Auditable Application Dependency Registry ───────────────────── -->
+    <record id="view_kornte_app_dependency_registry_list" model="ir.ui.view">
+        <field name="name">kornte.app.dependency.registry.list</field>
+        <field name="model">kornte.app.dependency.registry</field>
+        <field name="arch" type="xml">
+            <list create="false" delete="false" decoration-success="independence_status in ('independent','platform_engine','oss_independent')" decoration-warning="independence_status == 'shared_premium_dep'" decoration-danger="independence_status == 'missing_kornte_engine'">
+                <header>
+                    <button name="action_sync_registry" type="object" string="Sync Dependency Registry" class="btn-primary"/>
+                </header>
+                <field name="module_name"/>
+                <field name="display_name_label"/>
+                <field name="license_code"/>
+                <field name="installed_state" widget="badge"/>
+                <field name="declares_kornte_engine"/>
+                <field name="kornte_engine_compatible"/>
+                <field name="cross_premium_count"/>
+                <field name="cross_premium_dependencies"/>
+                <field name="independence_status" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_kornte_app_dependency_registry_form" model="ir.ui.view">
+        <field name="name">kornte.app.dependency.registry.form</field>
+        <field name="model">kornte.app.dependency.registry</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <header>
+                    <button name="action_sync_registry" type="object" string="Re-Sync Registry" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="display_name_label"/></h1>
+                        <p class="text-muted"><field name="module_name"/></p>
+                    </div>
+                    <separator string="Classification &amp; Kornte Engine Requirement"/>
+                    <group>
+                        <group>
+                            <field name="license_code"/>
+                            <field name="module_version"/>
+                            <field name="is_application"/>
+                            <field name="is_premium"/>
+                            <field name="installed_state"/>
+                        </group>
+                        <group>
+                            <field name="declares_kornte_engine"/>
+                            <field name="min_kornte_engine_version"/>
+                            <field name="kornte_engine_compatible"/>
+                            <field name="independence_status"/>
+                            <field name="last_synced_at"/>
+                        </group>
+                    </group>
+                    <separator string="Hard Dependencies"/>
+                    <field name="hard_dependencies" nolabel="1"/>
+                    <separator string="Core Platform Dependencies (LGPL-3)"/>
+                    <field name="core_dependencies" nolabel="1"/>
+                    <separator string="Cross-Premium Hard Dependencies"/>
+                    <field name="cross_premium_dependencies" nolabel="1"/>
+                    <separator string="Optional Integrations (Runtime / Non-Compulsory)"/>
+                    <field name="optional_integrations_json" nolabel="1"/>
+                    <separator string="Shared Services &amp; External Dependencies"/>
+                    <group>
+                        <field name="shared_platform_services"/>
+                        <field name="external_integrations"/>
+                    </group>
+                    <separator string="Audit Notes"/>
+                    <field name="notes" nolabel="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_kornte_app_dependency_registry" model="ir.actions.act_window">
+        <field name="name">Dependency Registry</field>
+        <field name="res_model">kornte.app.dependency.registry</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ── Application Lifecycle Audit Events ──────────────────────────── -->
+    <record id="view_kornte_app_lifecycle_event_list" model="ir.ui.view">
+        <field name="name">kornte.app.lifecycle.event.list</field>
+        <field name="model">kornte.app.lifecycle.event</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false" decoration-danger="status == 'rejected'" decoration-success="status in ('approved','completed')">
+                <field name="occurred_at"/>
+                <field name="module_name"/>
+                <field name="action" widget="badge"/>
+                <field name="status" widget="badge"/>
+                <field name="actor_user_id"/>
+                <field name="reason"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_kornte_app_lifecycle_event" model="ir.actions.act_window">
+        <field name="name">Lifecycle Audit Events</field>
+        <field name="res_model">kornte.app.lifecycle.event</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- ── Optional Cross-App Integration Matrix ───────────────────────── -->
+    <record id="view_kornte_optional_integration_list" model="ir.ui.view">
+        <field name="name">kornte.optional.integration.list</field>
+        <field name="model">kornte.optional.integration</field>
+        <field name="arch" type="xml">
+            <list create="false" delete="false" decoration-success="state == 'active'" decoration-muted="state == 'inactive'">
+                <field name="name"/>
+                <field name="primary_module"/>
+                <field name="primary_installed"/>
+                <field name="secondary_module"/>
+                <field name="secondary_installed"/>
+                <field name="state" widget="badge"/>
+                <field name="enabled_by_company" widget="boolean_toggle"/>
+                <field name="integration_contract"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_kornte_optional_integration" model="ir.actions.act_window">
+        <field name="name">Optional Integrations</field>
+        <field name="res_model">kornte.optional.integration</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- ── Unified Security Event Bus ──────────────────────────────────── -->
+    <record id="view_kornte_security_event_list" model="ir.ui.view">
+        <field name="name">kornte.security.event.list</field>
+        <field name="model">kornte.security.event</field>
+        <field name="arch" type="xml">
+            <list create="false" delete="false" decoration-danger="severity in ('high','critical')" decoration-warning="severity == 'medium'">
+                <field name="event_timestamp"/>
+                <field name="event_uid"/>
+                <field name="source_app" widget="badge"/>
+                <field name="event_category"/>
+                <field name="severity" widget="badge"/>
+                <field name="summary"/>
+                <field name="site_name"/>
+                <field name="related_door_code"/>
+                <field name="related_camera_code"/>
+                <field name="footage_available"/>
+                <field name="acknowledgment_state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_kornte_security_event_form" model="ir.ui.view">
+        <field name="name">kornte.security.event.form</field>
+        <field name="model">kornte.security.event</field>
+        <field name="arch" type="xml">
+            <form create="false" delete="false">
+                <header>
+                    <button name="action_acknowledge" type="object" string="Acknowledge" class="btn-primary" invisible="acknowledgment_state != 'new'"/>
+                    <button name="action_start_investigation" type="object" string="Investigate" class="btn-secondary" invisible="acknowledgment_state in ('investigating','resolved')"/>
+                    <button name="action_resolve" type="object" string="Mark Resolved" class="btn-success" invisible="acknowledgment_state == 'resolved'"/>
+                    <field name="acknowledgment_state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="summary"/></h1>
+                        <p class="text-muted"><field name="event_uid"/></p>
+                    </div>
+                    <separator string="Event Source &amp; Classification (Immutable)"/>
+                    <group>
+                        <group>
+                            <field name="event_timestamp"/>
+                            <field name="server_received_at"/>
+                            <field name="source_app"/>
+                            <field name="event_category"/>
+                            <field name="severity"/>
+                        </group>
+                        <group>
+                            <field name="site_name"/>
+                            <field name="building_name"/>
+                            <field name="floor_name"/>
+                            <field name="zone_name"/>
+                            <field name="location_code"/>
+                        </group>
+                    </group>
+                    <separator string="Device, Subject &amp; Cross-App Correlation"/>
+                    <group>
+                        <group>
+                            <field name="device_code"/>
+                            <field name="device_name"/>
+                            <field name="subject_label"/>
+                            <field name="credential_ref"/>
+                        </group>
+                        <group>
+                            <field name="related_door_code"/>
+                            <field name="related_camera_code"/>
+                            <field name="footage_available"/>
+                            <field name="footage_status_note"/>
+                            <field name="footage_reference_url" widget="url"/>
+                        </group>
+                    </group>
+                    <separator string="Investigation &amp; Response"/>
+                    <group>
+                        <field name="acknowledged_by"/>
+                        <field name="acknowledged_at"/>
+                        <field name="incident_ref"/>
+                    </group>
+                    <notebook>
+                        <page string="Investigation Notes">
+                            <field name="investigation_notes" nolabel="1"/>
+                        </page>
+                        <page string="Response Actions">
+                            <field name="response_actions" nolabel="1"/>
+                        </page>
+                        <page string="Evidence References">
+                            <field name="evidence_refs" nolabel="1"/>
+                        </page>
+                        <page string="Raw Payload (JSON)">
+                            <field name="payload_json" nolabel="1" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_kornte_security_event" model="ir.actions.act_window">
+        <field name="name">Unified Security Events</field>
+        <field name="res_model">kornte.security.event</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_kornte_security_alert_rule" model="ir.actions.act_window">
+        <field name="name">Security Alert Rules</field>
+        <field name="res_model">kornte.security.alert.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menus under Kornte Engine Runtime Root -->
+    <menuitem id="menu_kornte_engine_dependency_registry"
+              name="Dependency Registry"
+              parent="menu_kornte_license_root"
+              action="action_kornte_app_dependency_registry"
+              sequence="65"
+              groups="base.group_system"/>
+    <menuitem id="menu_kornte_engine_optional_integrations"
+              name="Optional Integrations"
+              parent="menu_kornte_license_root"
+              action="action_kornte_optional_integration"
+              sequence="70"
+              groups="base.group_system"/>
+    <menuitem id="menu_kornte_engine_lifecycle_events"
+              name="Lifecycle Audit Log"
+              parent="menu_kornte_license_root"
+              action="action_kornte_app_lifecycle_event"
+              sequence="75"
+              groups="base.group_system"/>
+    <menuitem id="menu_kornte_engine_security_events"
+              name="Unified Security Events"
+              parent="menu_kornte_license_root"
+              action="action_kornte_security_event"
+              sequence="80"
+              groups="base.group_system"/>
+</kornte>

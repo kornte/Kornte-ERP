@@ -1,0 +1,4 @@
+<kornte>
+  <record id="rule_kornte_security_event_company" model="ir.rule"><field name="name">Unified security events: allowed companies</field><field name="model_id" ref="model_kornte_security_event"/><field name="domain_force">[('company_id','in',company_ids)]</field></record>
+  <record id="rule_kornte_security_alert_rule_company" model="ir.rule"><field name="name">Unified security alert rules: allowed companies</field><field name="model_id" ref="model_kornte_security_alert_rule"/><field name="domain_force">['|',('company_id','=',False),('company_id','in',company_ids)]</field></record>
+</kornte>

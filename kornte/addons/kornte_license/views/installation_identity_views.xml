@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <!-- Persistent Device & Installation Identity Registry Views (kornte_engine v2.2.0) -->
+    <record id="view_kornte_installation_identity_list" model="ir.ui.view">
+        <field name="name">kornte.installation.identity.list</field>
+        <field name="model">kornte.installation.identity</field>
+        <field name="arch" type="xml">
+            <list string="Registered Installations &amp; Devices" create="false" delete="false"
+                  decoration-success="state == 'active' and suspicious_indicator == 'none'"
+                  decoration-warning="state in ('pending_review', 'reassociated') or suspicious_indicator == 'shared_ip_notice'"
+                  decoration-danger="state in ('flagged', 'revoked')">
+                <header>
+                    <button name="action_sync_local_button" type="object" string="Sync Local Installation" class="btn-primary"/>
+                </header>
+                <field name="installation_id"/>
+                <field name="organization_name"/>
+                <field name="company_id" optional="show"/>
+                <field name="product_edition" optional="show"/>
+                <field name="os_type" string="OS"/>
+                <field name="cpu_architecture" string="Arch" optional="show"/>
+                <field name="platform_type" string="Env" optional="show"/>
+                <field name="last_public_ip" string="Public IP"/>
+                <field name="mac_collection_status" optional="hide"/>
+                <field name="entitled_apps_summary" string="Trials / Entitlements"/>
+                <field name="reinstall_detections" string="Reinstalls"/>
+                <field name="suspicious_indicator" widget="badge"
+                       decoration-success="suspicious_indicator == 'none'"
+                       decoration-info="suspicious_indicator == 'shared_ip_notice'"
+                       decoration-danger="suspicious_indicator in ('repeat_installation','multi_trial_attempt','clock_rollback','token_mismatch')"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'active'"
+                       decoration-warning="state in ('pending_review','reassociated')"
+                       decoration-danger="state in ('flagged','revoked')"/>
+                <field name="last_validated_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_kornte_installation_identity_search" model="ir.ui.view">
+        <field name="name">kornte.installation.identity.search</field>
+        <field name="model">kornte.installation.identity</field>
+        <field name="arch" type="xml">
+            <search string="Installations &amp; Devices">
+                <field name="installation_id"/>
+                <field name="organization_name"/>
+                <field name="company_id"/>
+                <field name="device_fingerprint"/>
+                <filter name="f_active" string="Active" domain="[('state', '=', 'active')]"/>
+                <filter name="f_local" string="Local Instance" domain="[('is_local_instance', '=', True)]"/>
+                <filter name="f_flagged" string="Flagged / Review" domain="[('state', 'in', ('flagged', 'pending_review'))]"/>
+                <filter name="f_revoked" string="Revoked" domain="[('state', '=', 'revoked')]"/>
+                <filter name="f_shared_ip" string="Shared Network / NAT" domain="[('shared_network_detected', '=', True)]"/>
+                <group>
+                    <filter name="g_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="g_company" string="Company" context="{'group_by': 'company_id'}"/>
+                    <filter name="g_edition" string="Edition" context="{'group_by': 'product_edition'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_kornte_installation_identity_form" model="ir.ui.view">
+        <field name="name">kornte.installation.identity.form</field>
+        <field name="model">kornte.installation.identity</field>
+        <field name="arch" type="xml">
+            <form string="Installation &amp; Device Identity" create="false" delete="false">
+                <header>
+                    <button name="action_revalidate" type="object" string="Revalidate" class="btn-primary"
+                            invisible="state == 'revoked'"/>
+                    <button name="action_rotate_token" type="object" string="Rotate Identity Token" class="btn-secondary"
+                            invisible="state == 'revoked'"/>
+                    <button name="action_open_admin_wizard" type="object" string="Review / Revoke / Correct" class="btn-warning"/>
+                    <field name="state" widget="statusbar" statusbar_visible="active,pending_review,flagged,revoked"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <span class="text-muted text-uppercase small fw-bold">Kornte Engine &#183; Persistent Installation Identity</span>
+                        <h1><field name="installation_id" readonly="1"/></h1>
+                        <div class="text-muted small"><field name="entitled_apps_summary" nolabel="1" readonly="1"/></div>
+                    </div>
+                    <div class="alert alert-info py-2 px-3 small" role="status">
+                        <strong>Privacy &amp; Data Protection (Kenya DPA 2019 — <field name="privacy_notice_version" nolabel="1" readonly="1"/>):</strong>
+                        Raw machine IDs and MAC addresses are never stored in plaintext; keyed HMAC-SHA256 digests are used exclusively
+                        for licensing verification and trial anti-reset protection. Shared corporate/NAT/VPN public IP addresses alone never auto-block legitimate customers.
+                    </div>
+                    <group>
+                        <group string="Organization &amp; Deployment">
+                            <field name="organization_name" readonly="1"/>
+                            <field name="company_id" readonly="1"/>
+                            <field name="partner_id" readonly="1"/>
+                            <field name="db_uuid"/>
+                            <field name="is_local_instance"/>
+                            <field name="kornte_version"/>
+                            <field name="product_edition"/>
+                            <field name="infrastructure_ownership"/>
+                        </group>
+                        <group string="Verification &amp; Risk Signals">
+                            <field name="created_at"/>
+                            <field name="last_validated_at"/>
+                            <field name="token_version"/>
+                            <field name="suspicious_indicator" widget="badge"/>
+                            <field name="suspicion_score"/>
+                            <field name="reinstall_detections"/>
+                            <field name="device_revoked"/>
+                            <field name="shared_network_detected"/>
+                            <field name="retention_until"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Device Signals (Hashed)" name="device_signals">
+                            <group>
+                                <group string="Hardware &amp; OS">
+                                    <field name="hardware_manufacturer"/>
+                                    <field name="device_model"/>
+                                    <field name="os_type"/>
+                                    <field name="os_version"/>
+                                    <field name="cpu_architecture"/>
+                                    <field name="platform_type"/>
+                                    <field name="tpm_attested"/>
+                                </group>
+                                <group string="Cryptographic Digests">
+                                    <field name="device_fingerprint" class="text-monospace"/>
+                                    <field name="machine_id_hash" class="text-monospace"/>
+                                    <field name="mac_collection_status"/>
+                                    <field name="mac_address_hash" class="text-monospace" invisible="not mac_address_hash"/>
+                                    <field name="last_public_ip"/>
+                                    <field name="public_ip_hash" class="text-monospace"/>
+                                </group>
+                            </group>
+                            <group string="Latest Administrative Explanation" invisible="not admin_explanation">
+                                <field name="admin_explanation" nolabel="1" colspan="2"/>
+                            </group>
+                        </page>
+                        <page string="Public IP History" name="ip_history">
+                            <field name="ip_history_ids" nolabel="1">
+                                <list string="Observed Public IPs" create="false" edit="false" delete="false">
+                                    <field name="masked_ip"/>
+                                    <field name="first_seen_at"/>
+                                    <field name="last_seen_at"/>
+                                    <field name="observation_count"/>
+                                    <field name="source"/>
+                                    <field name="shared_network"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Audit History (Hash-Chained)" name="audit_events">
+                            <field name="event_ids" nolabel="1">
+                                <list string="Tamper-Evident Audit Chain" create="false" edit="false" delete="false">
+                                    <field name="occurred_at"/>
+                                    <field name="event_type" widget="badge"/>
+                                    <field name="actor_user_id"/>
+                                    <field name="summary"/>
+                                    <field name="reason"/>
+                                    <field name="chain_hash" optional="hide" class="text-monospace"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_kornte_installation_identity" model="ir.actions.act_window">
+        <field name="name">Installations &amp; Device Identities</field>
+        <field name="res_model">kornte.installation.identity</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Administrative Review / Revoke / Correction Wizard -->
+    <record id="view_kornte_installation_admin_wizard_form" model="ir.ui.view">
+        <field name="name">kornte.installation.admin.wizard.form</field>
+        <field name="model">kornte.installation.admin.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Installation Identity Action">
+                <group>
+                    <field name="installation_rec_id"/>
+                    <field name="action_type"/>
+                    <field name="organization_name" invisible="action_type != 'correct_association'" required="action_type == 'correct_association'"/>
+                    <field name="company_id" invisible="action_type != 'correct_association'"/>
+                    <field name="reason" placeholder="Record audit explanation (required for tamper-evident log)..."/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm &amp; Audit" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Trial Eligibility Rules Views -->
+    <record id="view_kornte_runtime_trial_rule_list" model="ir.ui.view">
+        <field name="name">kornte.runtime.trial.rule.list</field>
+        <field name="model">kornte.runtime.trial.rule</field>
+        <field name="arch" type="xml">
+            <list string="Trial Eligibility Rules">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="scope" widget="badge"/>
+                <field name="app_technical_name"/>
+                <field name="bundle_app_codes" optional="show"/>
+                <field name="trial_eligible" widget="boolean_toggle"/>
+                <field name="duration_days"/>
+                <field name="allow_extension"/>
+                <field name="max_extension_days"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_kornte_runtime_trial_rule_form" model="ir.ui.view">
+        <field name="name">kornte.runtime.trial.rule.form</field>
+        <field name="model">kornte.runtime.trial.rule</field>
+        <field name="arch" type="xml">
+            <form string="Trial Eligibility Rule">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="scope"/>
+                            <field name="app_technical_name" invisible="scope != 'application'"/>
+                            <field name="bundle_app_codes" invisible="scope != 'bundle'"/>
+                            <field name="subscription_tier" invisible="scope != 'subscription'"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="trial_eligible"/>
+                            <field name="duration_days"/>
+                            <field name="allow_extension"/>
+                            <field name="max_extension_days" invisible="not allow_extension"/>
+                            <field name="flag_shared_signals"/>
+                        </group>
+                    </group>
+                    <group string="Policy Notes">
+                        <field name="notes" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_kornte_runtime_trial_rule" model="ir.actions.act_window">
+        <field name="name">Trial Eligibility Rules</field>
+        <field name="res_model">kornte.runtime.trial.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Trial Extension Wizard -->
+    <record id="view_kornte_runtime_trial_extend_wizard_form" model="ir.ui.view">
+        <field name="name">kornte.runtime.trial.extend.wizard.form</field>
+        <field name="model">kornte.runtime.trial.extend.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Extend 14-Day Trial">
+                <group>
+                    <field name="trial_id"/>
+                    <field name="app_technical_name"/>
+                    <field name="current_expires_at"/>
+                    <field name="extra_days"/>
+                    <field name="reason" placeholder="Ticket ID or commercial approval reason (recorded in immutable audit log)..."/>
+                </group>
+                <footer>
+                    <button name="action_extend" type="object" string="Grant Extension" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Multi-Company Tenant Isolation Rule for Installation Identity -->
+    <record id="rule_kornte_installation_identity_company" model="ir.rule">
+        <field name="name">Installation Identity: company tenant scope</field>
+        <field name="model_id" ref="model_kornte_installation_identity"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(5, 0, 0)]"/>
+    </record>
+
+    <!-- Default Global 14-Day Free Trial Policy Seed -->
+    <record id="trial_rule_global_30_day" model="kornte.runtime.trial.rule" forcecreate="True">
+        <field name="name">Standard 14-Day Free Trial (All Premium Apps)</field>
+        <field name="sequence">100</field>
+        <field name="scope">global</field>
+        <field name="trial_eligible" eval="True"/>
+        <field name="duration_days">14</field>
+        <field name="allow_extension" eval="True"/>
+        <field name="max_extension_days">30</field>
+        <field name="flag_shared_signals" eval="True"/>
+        <field name="notes">Default Kornte Engine policy: each eligible organization/installation receives one non-resettable 14-day free trial per premium application.</field>
+    </record>
+</kornte>
